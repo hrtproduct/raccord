@@ -1,0 +1,77 @@
+import '@fontsource-variable/lexend/wght.css';
+import './styles.css';
+import { Component, render, type ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { getContent, pickLocale, setLocale, t, type UiKey } from './i18n';
+import { getState, useStore } from './lib/store';
+import { Icon } from './ui/icons';
+import { Home, ThemePage } from './pages/home';
+import { LessonPage } from './pages/lesson';
+import { About, Glossary, NoSave, Progress, Review, Settings } from './pages/others';
+
+const NAV: [string, string, UiKey][] = [['accueil', 'home', 'home'], ['reviser', 'review', 'review'], ['lexique', 'glossary', 'glossary'], ['progres', 'progress', 'progress']];
+const read = () => decodeURIComponent(location.hash.slice(1)) || 'accueil';
+
+function route(r: string): { title: string; view: ComponentChildren; focus?: boolean } {
+  const { themes, lessons } = getContent();
+  if (r.startsWith('theme-')) { const x = themes.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <ThemePage theme={x} /> }; }
+  if (r.startsWith('lecon-')) { const x = lessons.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <LessonPage key={x.id} lesson={x} />, focus: true }; }
+  switch (r) {
+    case 'accueil': return { title: t('home'), view: <Home /> };
+    case 'reviser': return { title: t('review'), view: <Review /> };
+    case 'lexique': return { title: t('glossary'), view: <Glossary /> };
+    case 'progres': return { title: t('progress'), view: <Progress /> };
+    case 'reglages': return { title: t('settings'), view: <Settings /> };
+    case 'apropos': return { title: t('about'), view: <About /> };
+  }
+  return { title: t('notFoundTitle'), view: <><h1>{t('notFoundTitle')}</h1><p>{t('notFoundText')}</p><a class="btn" href="#accueil">{t('backHome')}</a></> };
+}
+
+class Guard extends Component<{ children: ComponentChildren }, { broken: boolean }> {
+  override state = { broken: false };
+  override componentDidCatch(e: unknown) { console.error(e); this.setState({ broken: true }); }
+  override render() {
+    return this.state.broken
+      ? <div role="alert"><h1>{t('crashTitle')}</h1><p>{t('crashText')}</p><button type="button" class="btn" onClick={() => location.reload()}>{t('reload')}</button></div>
+      : this.props.children;
+  }
+}
+
+function App() {
+  const { prefs } = useStore();
+  const [r, setR] = useState(read);
+  const [online, setOnline] = useState(navigator.onLine);
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  const { title, view, focus } = route(r);
+
+  useEffect(() => {
+    const h = () => { if (location.hash !== '#contenu') setR(read()); };
+    const n = () => setOnline(navigator.onLine);
+    addEventListener('hashchange', h); addEventListener('online', n); addEventListener('offline', n);
+    return () => { removeEventListener('hashchange', h); removeEventListener('online', n); removeEventListener('offline', n); };
+  }, []);
+  useEffect(() => {
+    document.title = t('metaTitle', { page: title });
+    if (first.current) first.current = false;
+    else { main.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  }, [r]);
+  useEffect(() => { const d = document.documentElement.dataset; d.mode = prefs.mode; d.size = prefs.size; }, [prefs.mode, prefs.size]);
+
+  return <>
+    <a class="skip" href="#contenu" onClick={e => { e.preventDefault(); main.current?.focus(); }}>{t('skip')}</a>
+    <header class={`bar ${focus ? 'quiet' : ''}`}>
+      <a class="brand" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h9a8 8 0 0 1 8 8v9" /><path class="n" d="M2 6v10M16 27h10" /></svg>{t('appName')}</a>
+      <nav aria-label={t('navLabel')}>{NAV.map(([id, icon, k]) => <a key={id} href={`#${id}`} aria-current={r === id ? 'page' : undefined}><Icon n={icon} />{t(k)}</a>)}</nav>
+      <a class="round" href="#reglages" aria-label={t('settings')} aria-current={r === 'reglages' ? 'page' : undefined}><Icon n="settings" /></a>
+    </header>
+    {!online && <p class="banner" role="status">{t('offline')}</p>}
+    <NoSave />
+    <main id="contenu" ref={main} tabIndex={-1} class={focus ? 'narrow' : r === 'accueil' ? '' : 'mid'}><Guard key={r}>{view}</Guard></main>
+  </>;
+}
+
+void setLocale(pickLocale(getState().prefs.locale, navigator.languages)).then(() => render(<App />, document.getElementById('app')!));
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !document.documentElement.dataset.single)
+  addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Hors connexion indisponible', e)); });

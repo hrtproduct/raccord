@@ -1,0 +1,26 @@
+{
+  "name": "raccord",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node scripts/service-worker.mjs",
+    "build:single": "npm run build && node scripts/single-file.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "e2e": "node e2e/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^6.0.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
