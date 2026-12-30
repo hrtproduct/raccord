@@ -1,22 +1,36 @@
-import type { Content } from '../../lib/types';
+import type { Content, Theme } from '../../lib/types';
 import { typo } from '../../i18n/typo';
 import { plomberie } from './plomberie';
 import { chauffage } from './chauffage';
 import { electricite } from './electricite';
 import { froid } from './froid';
+import { plomberie2 } from './plomberie2';
+import { chauffage2 } from './chauffage2';
+import { energie2 } from './energie2';
+import { ventilation } from './ventilation';
+import { bases } from './bases';
+import { memos } from './memos';
 import { figs } from './figs';
 import { terms } from './lexique';
 
+export const all = [...plomberie, ...plomberie2, ...chauffage, ...chauffage2, ...electricite, ...froid, ...energie2, ...ventilation, ...bases];
+
+const themes: Theme[] = [
+  { id: 'plomberie', title: 'Plomberie', blurb: 'Tubes, évacuations, sanitaires, eau chaude', families: ['Tubes et raccords', 'Réseau d’eau', 'Évacuations', 'Sanitaire', 'Eau chaude', 'Traitement et pompage', 'Dépannage'] },
+  { id: 'chauffage', title: 'Chauffage', blurb: 'Radiateurs, chaudière, plancher, bois, solaire', families: ['Comprendre le circuit', 'Radiateurs', 'Plancher chauffant', 'Régulation', 'Chaudière murale', 'Chaufferie', 'Énergies et combustion', 'Bois et solaire', 'Entretien et pannes'] },
+  { id: 'electricite', title: 'Électricité', blurb: 'Sécurité, circuits, mesures, raccordements', families: ['Sécurité', 'Circuits', 'Salle de bains', 'Raccorder un équipement', 'Mesurer et dépanner'] },
+  { id: 'pac', title: 'Pompe à chaleur', blurb: 'Le cycle, la pose, les réglages, les pannes', families: ['Comprendre', 'Installer', 'Entretien et pannes'] },
+  { id: 'clim', title: 'Climatisation', blurb: 'Le split, les fluides, l’entretien', families: ['Comprendre', 'Le split', 'Entretien et pannes'] },
+  { id: 'ventilation', title: 'Ventilation', blurb: 'Air intérieur, VMC simple et double flux', families: ['Comprendre', 'VMC', 'Entretien et pannes'] },
+  { id: 'bases', title: 'Bases du métier', blurb: 'Sécurité, calculs, plans, outils, client', families: ['Sécurité', 'Calculs et physique', 'Plans et chantier', 'Entreprise et client'] },
+];
+
 export const content: Content = typo({
-  themes: [
-    { id: 'plomberie', title: 'Plomberie', blurb: 'Tubes, raccords, évacuations, sanitaires' },
-    { id: 'chauffage', title: 'Chauffage', blurb: 'Radiateurs, chaudière murale, chaufferie' },
-    { id: 'electricite', title: 'Électricité', blurb: 'Sécurité, circuits, salle de bains' },
-    { id: 'pac', title: 'Pompe à chaleur', blurb: 'Le cycle, la pose, la mise en service' },
-    { id: 'clim', title: 'Climatisation', blurb: 'Le split, de la pose au premier froid' },
-  ],
-  lessons: [...plomberie, ...chauffage, ...electricite, ...froid],
+  themes,
+  // Les fiches suivent l'ordre des rubriques : « Fiche suivante » reste logique.
+  lessons: themes.flatMap(t => t.families.flatMap(f => all.filter(l => l.theme === t.id && l.family === f))),
   terms,
+  memos,
   figs,
   sources: {
     capmis: { title: 'Référentiel du CAP Monteur en installations sanitaires (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/seminaires/10635/10635-referentiel-cap-mis.docx' },
@@ -31,6 +45,19 @@ export const content: Content = typo({
     christaud: { title: 'Guide des équivalences de dimensions (Christaud)', url: 'https://www.christaud.com/media/pages/Catalogues/Guide_E_quivalences_de_dimensions_XS.pdf' },
     castorama: { title: 'Démonter un radiateur à eau chaude (Castorama)', url: 'https://www.castorama.fr/idees-et-conseils/comment-deplacer-un-radiateur-eau-chaude/CF_CPRD_npcart_100462.art' },
     mines: { title: 'Principe de la pompe à chaleur (Mines Paris)', url: 'https://direns.minesparis.psl.eu/Sites/Thopt/fr/res/PresPAC2.pdf' },
+    'inrs-amiante': { title: 'Amiante et plombiers (DREETS Hauts-de-France)', url: 'https://hauts-de-france.dreets.gouv.fr/sites/hauts-de-france.dreets.gouv.fr/IMG/pdf/amiante_-_plombiers_v5_a5_4_pages.pdf' },
+    'xpair-formules': { title: 'Puissances en génie climatique, cours (Xpair)', url: 'https://media.xpair.com/pdf/formation/cours/questions-puissances-genie-climatique.pdf' },
+    aqc: { title: 'VMC simple flux : fiche qualité réglementaire (AQC, 2024)', url: 'https://qualiteconstruction.com/wp-content/uploads/2024/05/Fiche-Qualite-Reglementaire-D01-VMC-Simple-Flux-Autoreglable-Hygroreglable-Types-A-B-AQC.pdf' },
+    'selectra-vmc': { title: 'Débits d’une VMC simple flux (Selectra)', url: 'https://climate.selectra.com/fr/renovation-energetique/ventilation/vmc-simple-flux' },
+    'sp-entretien': { title: 'Entretien annuel de la chaudière (Service-Public)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F20760' },
+    aubade: { title: 'WC et accessibilité : dimensions (Espace Aubade)', url: 'https://www.espace-aubade.fr/blog/wc/norme-pmr-wc-dimensions-accessibilite-handicap.html' },
+    'castorama-wc': { title: 'Poser un WC suspendu (Castorama)', url: 'https://www.castorama.fr/idees-et-conseils/comment-poser-un-wc-suspendu/CF_CC_npcart_100280.art' },
+    ars: { title: 'Prévenir les légionelles (ARS Bretagne)', url: 'https://www.bretagne.ars.sante.fr/media/91790/download' },
+    'groupe-secu': { title: 'À quoi sert le groupe de sécurité (izi by EDF)', url: 'https://www.izi-by-edf-renov.fr/blog/a-quoi-sert-le-groupe-de-securite' },
+    'engie-th': { title: 'Dureté de l’eau et adoucisseur (Engie)', url: 'https://particuliers.engie.fr/economies-energie/conseils-equipements-chauffage/conseils-installation-adoucisseur-eau/tout-savoir-adoucisseur-eau.html' },
+    'aqc-plancher': { title: 'Chauffage par le sol à eau chaude : pathologies (AQC, 2024)', url: 'https://qualiteconstruction.com/wp-content/uploads/2024/05/Fiche-Pathologie-Batiment-E04-Chauffage-Sol-Eau-Chaude-AQC.pdf' },
+    'ffb-pac': { title: 'Pompes à chaleur et chauffe-eau thermodynamiques (FFB)', url: 'https://www.ffbatiment.fr/techniques-batiment/equipements-techniques/chauffage-ventilation-climatisation/dossier-bam/dimensionnement-et-mise-en-oeuvre-des-pompes-a-chaleur-et-chauffe-eau-thermodynamiques' },
+    'fluides-loi': { title: 'Fluides frigorigènes : FAQ du ministère de l’Écologie', url: 'https://www.ecologique-solidaire.gouv.fr/sites/default/files/FAQ%20%20vf.pdf' },
     metier: { title: 'Pratique courante du métier : à confirmer avec ton formateur et la notice du fabricant' },
   },
 });

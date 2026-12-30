@@ -3,7 +3,8 @@ import { canSave, resetProgress, setPrefs, useStore, type Mode, type Size } from
 import { dueIds } from '../lib/review';
 import { shuffle, startSession, type Session } from '../lib/session';
 import { statusOf } from '../lib/progress';
-import type { ThemeId } from '../lib/types';
+import type { Theme, ThemeId } from '../lib/types';
+import { plain } from '../lib/search';
 import { getContent, getLocale, LOCALES, setLocale, t } from '../i18n';
 import { Icon } from '../ui/icons';
 import { Pipe } from '../ui/pipe';
@@ -41,7 +42,6 @@ export function Review() {
   </>;
 }
 
-const plain = (x: string) => x.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function Glossary() {
   const [q, setQ] = useState('');
@@ -54,6 +54,19 @@ export function Glossary() {
     <input id="q" type="search" autocomplete="off" value={q} onInput={e => setQ(e.currentTarget.value)} />
     <p class="muted" role="status">{found.length ? t('glossaryCount', { n: found.length }) : t('glossaryNone', { q: q.trim() })}</p>
     <dl class="terms">{found.map(x => <div key={x.term}><dt>{x.term}<small class={`dot c-${x.theme}`}>{themes.find(y => y.id === x.theme)?.title}</small></dt><dd>{x.def}</dd></div>)}</dl>
+  </>;
+}
+
+export function MemoPage({ theme }: { theme?: Theme }) {
+  const list = getContent().memos.filter(m => !theme || m.theme === theme.id);
+  return <>
+    <a class="back" href={theme ? `#theme-${theme.id}` : '#accueil'}><Icon n="back" />{theme ? theme.title : t('home')}</a>
+    <h1>{t('memoTitle')}</h1><p class="note">{t('memoWarn')}</p>
+    {list.map(m => <div key={m.id} class={`memo c-${m.theme}`}><table><caption>{m.title}</caption>
+      <thead><tr>{m.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+      <tbody>{m.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j ? <td key={j}>{c}</td> : <th key={j} scope="row">{c}</th>)}</tr>)}</tbody></table>
+      {m.note && <p class="note">{m.note}</p>}</div>)}
+    {theme && <div class="stack"><a class="btn ghost" href="#memo">{t('memoAll')}</a></div>}
   </>;
 }
 

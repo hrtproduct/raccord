@@ -15,4 +15,12 @@ export const figs: Record<FigName, Fig> = {
   cycle: { alt: 'Le cycle de la pompe à chaleur : évaporateur, compresseur, condenseur et détendeur, en boucle.', labels: { evaporateur: 'Évaporateur', compresseur: 'Compresseur', condenseur: 'Condenseur', detendeur: 'Détendeur', dehors: 'Dehors', dedans: 'Dedans' } },
   pac: { alt: 'Une unité extérieure sur plots, avec son lit de cailloux et sa liaison vers la maison.', labels: { unite: 'Unité extérieure', support: 'Support', plots: 'Plots', condensats: 'Lit de cailloux', liaison: 'Liaisons' } },
   split: { alt: 'Un climatiseur split : unité intérieure, liaisons à travers le mur, unité extérieure et tuyau de condensats.', labels: { interieure: 'Unité intérieure', exterieure: 'Unité extérieure', liaisons: 'Liaisons', condensats: 'Condensats' } },
+  ballon: { alt: 'Coupe d’un chauffe-eau électrique : cuve, résistance, anode, arrivée froide, sortie chaude et groupe de sécurité.', labels: { cuve: 'Cuve', resistance: 'Résistance', anode: 'Anode', froide: 'Eau froide', chaude: 'Eau chaude', groupe: 'Groupe de sécurité' } },
+  wc: { alt: 'Un WC au sol : réservoir, cuvette, évacuation et robinet d’arrêt.', labels: { reservoir: 'Réservoir', cuvette: 'Cuvette', pipe: 'Évacuation Ø 100', robinet: 'Robinet d’arrêt' } },
+  plancher: { alt: 'Coupe d’un plancher chauffant : dalle, isolant, tubes, chape, carrelage et bande de bord.', labels: { dalle: 'Dalle', isolant: 'Isolant', tube: 'Tubes', chape: 'Chape', carrelage: 'Carrelage', bande: 'Bande de bord' } },
+  vmc: { alt: 'Une maison en coupe avec entrée d’air, passage sous la porte, bouche, gaine, caisson et sortie en toiture.', labels: { entree: 'Entrée d’air', porte: 'Passage', bouche: 'Bouche', gaine: 'Gaine', caisson: 'Caisson', rejet: 'Rejet dehors' } },
+  pression: { alt: 'Un réservoir en hauteur, un tuyau qui descend et un manomètre en bas.', labels: { hauteur: '10 m = 1 bar', mano: 'Manomètre' } },
+  symboles: { alt: 'Six symboles : vanne, clapet, pompe, soupape, vase d’expansion et manomètre.', labels: { vanne: 'Vanne', clapet: 'Clapet', pompe: 'Pompe', soupape: 'Soupape', vase: 'Vase', mano: 'Manomètre' } },
+  melange: { alt: 'Une vanne qui mélange une arrivée chaude et une arrivée froide.', labels: { chaud: 'Chaud', froid: 'Froid ou tiède', vanne: 'Vanne de mélange', sortie: 'Bonne température' } },
+  solaire: { alt: 'Un capteur solaire relié par une boucle et une pompe au serpentin d’un ballon avec appoint.', labels: { capteur: 'Capteur', boucle: 'Circuit solaire', pompe: 'Pompe', ballon: 'Ballon', appoint: 'Appoint' } },
 };

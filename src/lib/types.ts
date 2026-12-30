@@ -1,7 +1,8 @@
-export type ThemeId = 'plomberie' | 'chauffage' | 'electricite' | 'pac' | 'clim';
+export type ThemeId = 'plomberie' | 'chauffage' | 'electricite' | 'pac' | 'clim' | 'ventilation' | 'bases';
 export type FigName =
   | 'tubes' | 'brasure' | 'evacuation' | 'receveur' | 'radiateur' | 'circuit' | 'chaudiere'
-  | 'ventouse' | 'mano' | 'volumes' | 'tableau' | 'cycle' | 'pac' | 'split';
+  | 'ventouse' | 'mano' | 'volumes' | 'tableau' | 'cycle' | 'pac' | 'split'
+  | 'ballon' | 'wc' | 'plancher' | 'vmc' | 'pression' | 'symboles' | 'melange' | 'solaire';
 
 export interface Step {
   title: string;
@@ -39,7 +40,9 @@ export interface Lesson {
   reviewed: boolean;
 }
 
-export interface Theme { id: ThemeId; title: string; blurb: string }
+/** `families` donne l'ordre des rubriques. */
+export interface Theme { id: ThemeId; title: string; blurb: string; families: string[] }
+export interface Memo { id: string; theme: ThemeId; title: string; head: string[]; rows: string[][]; note?: string }
 export interface Term { term: string; def: string; theme: ThemeId }
 export interface Source { title: string; url?: string }
 export interface Fig { alt: string; labels: Record<string, string> }
@@ -48,6 +51,7 @@ export interface Content {
   themes: Theme[];
   lessons: Lesson[];
   terms: Term[];
+  memos: Memo[];
   sources: Record<string, Source>;
   figs: Record<FigName, Fig>;
 }

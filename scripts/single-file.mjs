@@ -14,7 +14,7 @@ let js = '';
 html = html.replace(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g, (_, p) => { js = file(p).toString(); return ''; })
   .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>|<link rel="(?:icon|manifest|apple-touch-icon)"[^>]*>/g, '')
   .replace('<html lang="fr">', '<html lang="fr" data-single="1">')
-  .replace('</title>', '</title>\n<meta name="claude:search" content="Application de révision pour apprendre la théorie du métier de plombier-chauffagiste. On suit des fiches illustrées en étapes courtes, puis on répond à des QCM, devinettes et exercices de remise en ordre. Plomberie, chauffage, électricité, pompe à chaleur, climatisation.">')
+  .replace('</title>', '</title>\n<meta name="claude:search" content="Application de révision pour apprendre la théorie du métier de plombier-chauffagiste. On suit des fiches illustrées en étapes courtes, puis on répond à des QCM, devinettes et exercices de remise en ordre. Plomberie, chauffage, électricité, pompe à chaleur, climatisation, ventilation, calculs, sécurité, lecture de plans. Recherche, lexique et aide-mémoire en tableaux.">')
   .replace('</body>', () => `<script type="module">${js.replace(/<\/script/g, '<\\/script')}</script>\n</body>`);
 mkdirSync('dist-single', { recursive: true });
 writeFileSync('dist-single/index.html', html);

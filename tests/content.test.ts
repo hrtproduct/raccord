@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { content } from '../src/content/fr';
+import { all, content } from '../src/content/fr';
 import { ui } from '../src/i18n/fr';
 
-const { lessons, themes, sources, figs, terms } = content;
+const { lessons, themes, sources, figs, terms, memos } = content;
 const exercises = lessons.flatMap(l => l.exercises);
 const dup = (a: string[]) => a.filter((x, i) => a.indexOf(x) !== i);
 
@@ -21,6 +21,14 @@ describe('contenus', () => {
       if (s.fig) for (const h of s.hl ?? []) expect(figs[s.fig].labels[h], `${s.fig}.${h}`).toBeDefined();
     }
   });
+  it('range chaque fiche dans une rubrique de son thème, sans rubrique vide', () => {
+    expect(lessons.length).toBe(all.length);
+    for (const x of themes) for (const f of x.families) expect(lessons.some(l => l.theme === x.id && l.family === f), `${x.id} ${f}`).toBe(true);
+  });
+  it('a des tableaux d’aide-mémoire réguliers', () => {
+    expect(dup(memos.map(m => m.id))).toEqual([]);
+    for (const m of memos) for (const r of m.rows) expect(r.length, m.id).toBe(m.head.length);
+  });
   it('a des exercices sans ambiguïté', () => {
     for (const e of exercises) {
       expect(e.explain.length, e.id).toBeGreaterThan(10);
@@ -30,7 +38,7 @@ describe('contenus', () => {
     }
   });
   it('met un avertissement sur le gaz, l’électricité et les fluides', () => {
-    for (const l of lessons) if (l.theme === 'electricite' || /^chaudiere|^pac-pose|^clim/.test(l.id)) expect(l.safety, l.id).toBeTruthy();
+    for (const l of lessons) if (l.theme === 'electricite' || /^chaudiere|^pac-(pose|entretien)|^clim|^cet$|^dudgeon|^fluides|^combustion|^reseau-gaz|^entretien-chaudiere|^panne-chauff|^chauffe-eau-pose|^ventilation-gaz|^amiante|^poele/.test(l.id)) expect(l.safety, l.id).toBeTruthy();
   });
   it('dessine chaque repère mis en avant', () => {
     const src = readFileSync('src/ui/figures.tsx', 'utf8');
@@ -44,6 +52,13 @@ describe('calculs enseignés', () => {
   it('pente de 1 cm/m sur 3 m', () => expect(ex('ev-2')).toBe(`${3 * 1} cm`));
   it('COP = chaleur ÷ électricité', () => expect(ex('pc-3')).toBe(String(8 / 2)));
   it('remplissage = vase + 0,2 bar', () => expect(ex('pp-4')).toBe(`${(1 + 0.2).toLocaleString('fr')} bar`));
+  const n = (id: string) => Number(ex(id).replace(/[^\d,]/g, '').replace(',', '.'));
+  it('pression, débit et volume', () => { expect(n('pression-debit-1')).toBe(20 / 10); expect(n('pression-debit-2')).toBe(10 / 0.5); expect(0.6 * 1000 / 60).toBeCloseTo(10); });
+  it('puissance = 1,16 × débit × ΔT', () => { expect(n('puissance-chaleur-1')).toBeCloseTo(1.16 * 1 * 10); expect(n('puissance-chaleur-2')).toBe(55 - 40); expect(n('puissance-chaleur-3')).toBe(1.5 * 4); expect(1.16 * 0.5 * 20).toBeCloseTo(11.6); expect(5.8 / (1.16 * 5)).toBeCloseTo(1); });
+  it('dilatation', () => { expect(n('dilatation-1')).toBeCloseTo(0.017 * 10 * 50); expect(0.15 * 10 * 35).toBeCloseTo(52.5); });
+  it('échelles de plan', () => { expect(n('lire-plan-1')).toBe(4 * 50 / 100); expect(n('lire-plan-2')).toBe(500 / 100); });
+  it('électricité : P = U × I', () => { expect(n('elec-grandeurs-2')).toBe(4600 / 230); expect(n('elec-grandeurs-3')).toBe(230 * 16); });
+  it('dureté, cintrage, essai du plancher, devis, COP', () => { expect(n('adoucisseur-2')).toBe(30 * 10); expect(n('cintrer-1')).toBe(7 * 14); expect(n('plancher-chauffant-4')).toBe(Math.max(2 * 2, 6)); expect(n('client-devis-1')).toBe(4 * 250); expect(n('cet-3')).toBe(6 / 2); expect(n('reseau-gaz-4')).toBe(0.02 * 1000); });
   it('le PER s’allonge près de 9 fois plus que le cuivre', () => expect(Math.round(0.15 / 0.017)).toBe(9));
 });
 

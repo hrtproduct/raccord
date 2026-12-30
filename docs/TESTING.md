@@ -1,11 +1,11 @@
-# Tests et audit (2026-12-29, version 0.1.0)
+# Tests et audit (2026-12-30, version 0.2.0)
 | Test | Résultat |
 |---|---|
-| Unitaires et contenus (`npm test`) | 44 réussis sur 44 |
-| Parcours dans Chromium (`npm run e2e`) | 8 réussis sur 8 |
-| Accessibilité automatique axe (WCAG A et AA) | 0 défaut sur 13 écrans, 5 tailles d'écran, clair ou sombre |
+| Unitaires et contenus (`npm test`) | 127 réussis sur 127, dont les calculs enseignés |
+| Parcours dans Chromium (`npm run e2e`) | 9 réussis sur 9, dont les 92 fiches du début à la fin |
+| Accessibilité automatique axe (WCAG A et AA) | 0 défaut sur 15 écrans et la recherche, 5 tailles d'écran, clair ou sombre |
 | Débordement de 320 à 1920 px, portrait et paysage | aucun |
-| Téléphone lent simulé (`node e2e/perf.mjs`, médiane de 5) | LCP 776 ms, interaction la plus longue 56 ms, CLS 0 |
+| Téléphone lent simulé (`node e2e/perf.mjs`, médiane de 5) | LCP 1020 ms, interaction la plus longue 56 ms, CLS 0 |
 | Failles connues (`npm audit`) | 0 |
 
 **Non exécutés** : Safari, Firefox, vrais téléphones, lecteur d'écran, lecture à voix haute (pas de voix dans l'environnement), essai avec de vrais utilisateurs, mesures terrain.
@@ -16,11 +16,11 @@ Hors connexion inopérant (en-tête `Vary`) ; étiquettes lues différemment de 
 ## Ouverts
 | Niveau | Problème | Solution |
 |---|---|---|
-| P1 avant le public | Contenus non relus par un professionnel | relecture, en commençant par gaz et électricité |
+| P1 avant le public | 92 fiches non relues par un professionnel | relecture, en commençant par gaz et électricité |
 | P1 avant le public | Pas de mentions légales | à écrire avec le nom de l'éditeur |
 | P2 | Safari, Firefox et vrais téléphones non testés | bêta |
 | P2 | Progression perdue si le navigateur est effacé | export ou compte facultatif |
-| P2 | Couverture du programme encore partielle | voir PROGRESS |
+| P2 | Quelques points du programme non traités | voir PROGRESS |
 | P3 | Fiches non référencées une par une | vraies adresses par fiche |
 
 ## Note provisoire : 81/100

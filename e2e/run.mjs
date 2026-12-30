@@ -28,7 +28,7 @@ async function reply(p, right = true) {
   must(await btn(p, 'Vérifier').isDisabled(), 'Vérifier doit être bloqué sans réponse');
   const pick = t => p.locator('.choice', { has: p.locator(`span:text-is(${JSON.stringify(t)})`) }).first().click();
   if (e.type === 'vf') await pick(e.good === right ? 'Vrai' : 'Faux');
-  else if (e.type === 'ordre') for (const i of right ? e.items : [...e.items].reverse()) await p.locator('.choices .choice', { hasText: i }).first().click();
+  else if (e.type === 'ordre') for (const i of right ? e.items : [...e.items].reverse()) await p.locator('.choices .choice', { has: p.locator(`span:text-is(${JSON.stringify(i)})`) }).first().click();
   else if (e.type === 'paires') { const r = p.locator('.pairs > div').nth(1); const v = e.pairs.map(x => x[1]); for (const b of right ? v : [...v.slice(1), v[0]]) await r.locator('.choice', { has: p.locator(`span:text-is(${JSON.stringify(b)})`) }).click(); }
   else await pick(right ? e.good : e.bad[0]);
   await btn(p, 'Vérifier').click();
@@ -45,10 +45,10 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - in
 const finish = async (p) => { must(!p.errors.length, `erreurs console : ${p.errors.join(' | ')}`); await p.context().close(); };
 
 const tests = {
-  async 'les 17 fiches se suivent de la première étape au résultat'() {
-    await Promise.all([0, 1, 2, 3].map(async w => {
+  async 'toutes les fiches se suivent de la première étape au résultat'() {
+    await Promise.all([0, 1, 2, 3, 4, 5].map(async w => {
       const p = await open();
-      for (const l of content.lessons.filter((_, i) => i % 4 === w)) {
+      for (const l of content.lessons.filter((_, i) => i % 6 === w)) {
         await p.goto(`${URL_}#lecon-${l.id}`); await p.waitForFunction(t => document.querySelector('.intro h1')?.textContent === t, l.title);
         await p.locator('.stack .btn').first().click();
         for (let i = 0; i < l.steps.length; i++) { must(await p.locator('.step h1').innerText() === l.steps[i].title, `${l.id} étape ${i}`); await p.locator('.actions .btn:not(.ghost)').click(); }
@@ -81,12 +81,18 @@ const tests = {
     const p = await open({}, '#reviser');
     for (const c of await p.locator('.chip').all()) await c.click(); must(await btn(p, 'Lancer la série').isDisabled(), 'série sans thème');
     await p.locator('.chip').first().click(); await btn(p, 'Lancer la série').click(); for (let i = 0; i < 10; i++) await reply(p); await p.waitForSelector('text=10 sur 10');
-    await p.goto(`${URL_}#lexique`); await p.fill('#q', 'equilibrage'); must(await p.locator('dt').count() === 1, 'recherche sans accent');
+    await p.goto(`${URL_}#lexique`); await p.fill('#q', 'equilibrage'); must((await p.locator('dt').allInnerTexts()).some(x => x.startsWith('Équilibrage')), 'recherche sans accent');
     await p.fill('#q', '<b>zzz'); await p.waitForSelector('text=Aucun mot trouvé pour « <b>zzz »');
     await p.goto(`${URL_}#progres`); must((await p.locator('.stats').innerText()).includes('10'), 'compteur');
     await p.goto(`${URL_}#reglages`); await p.getByLabel('Sombre').check(); await p.getByLabel('Très grande').check(); await p.reload(); must(await p.evaluate(() => document.documentElement.dataset.mode + document.documentElement.dataset.size) === 'darktres-grand', 'préférences');
     await btn(p, 'Tout effacer').click(); await btn(p, 'Annuler').click(); await btn(p, 'Tout effacer').click(); await btn(p, 'Oui, tout effacer').click();
     await p.goto(`${URL_}#progres`); await p.waitForSelector('text=Finis une première fiche'); await finish(p);
+  },
+  async 'recherche générale et aide-mémoire'() {
+    const p = await open(); await p.fill('#tout', 'legionelle douche'); must(await p.locator('.found a[href="#lecon-legionelles"]').count() === 1, 'fiche introuvable');
+    await p.fill('#tout', 'wc suspendu'); must((await p.locator('.found b').first().innerText()).includes('suspendu'), 'le titre doit passer en premier'); await a11y(p, 'recherche');
+    await p.fill('#tout', '<i>zzz'); await p.waitForSelector('text=Rien trouvé pour « <i>zzz »'); await p.fill('#tout', 'filetages'); await p.locator('.found a[href="#memo-plomberie"]').click();
+    await p.waitForSelector('caption:has-text("Filetages")'); must(await p.locator('caption:has-text("Formules")').count() === 0, 'filtre par thème'); await p.getByText('Tout l’aide-mémoire').click(); await p.waitForSelector('caption:has-text("Formules")'); await finish(p);
   },
   async 'fonctionne sans internet'() {
     const p = await open({ serviceWorkers: 'allow' }); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller);
@@ -109,7 +115,7 @@ const tests = {
     await p.keyboard.press('Enter'); await p.waitForSelector('.verdict'); must(await p.evaluate(() => document.activeElement?.classList.contains('btn')), 'focus perdu après Vérifier'); await finish(p);
   },
   async 'accessibilité axe et absence de débordement, clair et sombre, 320 à 1920 px'() {
-    const pages = ['accueil', 'theme-chauffage', 'lecon-chaudiere-2', 'reviser', 'lexique', 'progres', 'reglages', 'apropos'];
+    const pages = ['accueil', 'theme-chauffage', 'theme-bases', 'memo', 'lecon-chaudiere-2', 'reviser', 'lexique', 'progres', 'reglages', 'apropos'];
     await Promise.all([['light', 320, 640, 'tres-grand'], ['dark', 390, 844, 'normal'], ['light', 820, 1180, 'normal'], ['dark', 1920, 1080, 'grand'], ['light', 740, 360, 'normal']].map(async ([colorScheme, width, height, size]) => {
       const p = await open({ colorScheme, viewport: { width, height }, reducedMotion: 'reduce' });
       await p.evaluate(s => localStorage.setItem('raccord.v1', JSON.stringify({ v: 1, lessons: { evacuations: { step: 0, phase: 'steps', at: 1, best: 4, total: 5 }, 'lavabo-pose': { step: 2, phase: 'steps', at: 2 } }, cards: { 'ev-1': { box: 0, due: 1 } }, days: ['2026-01-01'], answered: 5, prefs: { mode: 'auto', size: s } })), size);

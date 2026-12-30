@@ -135,6 +135,62 @@ const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
     <g class={c('exterieure')}><rect class="china" x="222" y="100" width="122" height="88" rx="8" /><circle class="nut" cx="300" cy="144" r="34" /><circle class="paper" cx="300" cy="144" r="28" /><path class="blade" d="M300 144q-3-20 10-24 6 12-10 24zM300 144q19 6 16 19-13 0-16-19zM300 144q-16 13-26 3 7-11 26-3z" /></g>
     <L k="interieure" x={90} y={28} /><L k="exterieure" x={284} y={90} /><L k="liaisons" x={228} y={50} a="start" /><L k="condensats" x={160} y={206} a="end" />
   </>,
+  ballon: ({ c, L }) => <>
+    <rect class="wall" x="0" y="0" width="24" height="220" /><path class={c('chaude', 'pipe thin red')} d="M168 60v150" /><path class={c('froide', 'pipe thin blue')} d="M132 158v52" />
+    <g class={c('cuve')}><rect class="china" x="90" y="8" width="120" height="148" rx="26" /><path class="flame2" d="M92 70h116V40q0-30-26-30h-64q-26 0-26 30z" opacity=".55" /><path class="pipe thin red" d="M168 26v128" /></g>
+    <path class={c('anode', 'rod')} d="M190 64v84" /><path class={c('resistance', 'pipe thin copperline')} d="M144 152v-46h-24v46" />
+    <g class={c('groupe')}><rect class="brass" x="118" y="172" width="28" height="22" rx="3" /><circle class="hot" cx="110" cy="183" r="7" /></g>
+    <L k="cuve" x={222} y={34} a="start" /><L k="anode" x={222} y={104} a="start" /><L k="resistance" x={84} y={130} a="end" /><L k="froide" x={104} y={212} a="end" /><L k="chaude" x={180} y={200} a="start" /><L k="groupe" x={222} y={178} a="start" />
+  </>,
+  wc: ({ c, L }) => <>
+    <rect class="wall" x="0" y="0" width="40" height="220" /><rect class="wood" x="40" y="194" width="320" height="26" />
+    <g class={c('reservoir')}><rect class="china" x="86" y="34" width="62" height="78" rx="6" /><rect class="nut" x="108" y="26" width="18" height="8" rx="2" /><path class="line cold" d="M92 62h50" /></g>
+    <g class={c('cuvette')}><path class="china" d="M90 112h150q0 44-46 54v28h-74v-40q-30-10-30-42z" /><rect class="nut" x="140" y="104" width="104" height="9" rx="4" /></g>
+    <path class={c('pipe', 'pipe big grey')} d="M112 158H40" /><path class={c('robinet', 'pipe thin blue')} d="M40 74h22v-20h24" /><rect class={c('robinet', 'brass')} x="54" y="66" width="16" height="16" rx="3" />
+    <L k="reservoir" x={158} y={56} a="start" /><L k="cuvette" x={252} y={134} a="start" /><L k="pipe" x={48} y={188} a="start" /><L k="robinet" x={48} y={20} a="start" />
+  </>,
+  plancher: ({ c, L }) => <>
+    <rect class="wall" x="0" y="0" width="30" height="220" /><rect class={c('dalle', 'nut')} x="30" y="168" width="330" height="52" /><rect class={c('isolant', 'zone-2')} x="30" y="132" width="330" height="36" />
+    <rect class={c('chape', 'zone-hv')} x="40" y="78" width="320" height="54" /><rect class={c('carrelage', 'wood')} x="40" y="66" width="320" height="12" /><rect class={c('bande', 'hot')} x="30" y="62" width="10" height="70" />
+    {[70, 120, 170, 220, 270, 320].map((x, i) => <g key={x} class={c('tube')}><circle class={i % 2 ? 'glass' : 'hot'} cx={x} cy="116" r="13" /><circle class="paper" cx={x} cy="116" r="7" /></g>)}
+    {[95, 195, 295].map(x => <path key={x} class="line" d={`M${x} 52V26m-6 7l6-7 6 7`} />)}
+    <L k="tube" x={196} y={96} /><L k="isolant" x={196} y={155} /><L k="dalle" x={196} y={200} /><L k="chape" x={316} y={96} /><L k="carrelage" x={240} y={56} /><L k="bande" x={46} y={52} a="start" />
+  </>,
+  vmc: ({ c, L }) => <>
+    <path class="zone-hv" d="M20 84L180 14l160 70v130H20z" /><path class="line" d="M20 214V84L180 14l160 70v130zM20 84h320M190 84v98" />
+    <g class={c('entree')}><rect class="glass" x="14" y="112" width="12" height="56" /><path class="line cold" d="M4 102h38m-8-6l8 6-8 6" /></g>
+    <g class={c('porte')}><path class="line cold" d="M120 200h130m-8-6l8 6-8 6" /></g>
+    <g class={c('bouche')}><rect class="nut" x="272" y="82" width="34" height="9" rx="3" /><path class="line" d="M289 134v-32m-6 8l6-8 6 8" /></g>
+    <path class={c('gaine', 'pipe grey')} d="M289 82V68h-84" /><g class={c('caisson')}><rect class="china" x="150" y="50" width="56" height="30" rx="5" /><circle class="nut" cx="178" cy="65" r="9" /></g>
+    <path class={c('rejet', 'pipe grey')} d="M166 50V8" />
+    <L k="entree" x={46} y={106} a="start" /><L k="porte" x={110} y={192} a="end" /><L k="bouche" x={270} y={150} /><L k="gaine" x={262} y={62} /><L k="caisson" x={140} y={76} a="end" /><L k="rejet" x={154} y={18} a="end" />
+  </>,
+  pression: ({ c, L }) => <>
+    <rect class="wood" x="0" y="200" width="360" height="20" /><path class="line" d="M96 70v130M184 70v130" /><rect class="glass" x="84" y="14" width="112" height="56" rx="6" />
+    <path class="pipe blue" d="M140 70v112h110" /><g class={c('mano')}><circle class="china" cx="272" cy="150" r="34" /><path class="needle" d="M272 150l-14-20" /><circle class="nut" cx="272" cy="150" r="5" /></g>
+    <path class={c('hauteur', 'line')} d="M40 40v142m-6-134l6-8 6 8m-12 126l6 8 6-8" /><L k="hauteur" x={52} y={118} a="start" /><L k="mano" x={272} y={106} />
+  </>,
+  symboles: ({ c, L }) => <>
+    {[60, 180, 300].flatMap(x => [58, 158].map(y => <path key={`${x}${y}`} class="line" d={`M${x - 46} ${y}h92`} />))}
+    <path class={c('vanne', 'china')} d="M38 42l44 32V42L38 74z" /><g class={c('clapet')}><path class="china" d="M162 42l34 16-34 16z" /><path class="needle" d="M199 40v36" /></g>
+    <g class={c('pompe')}><circle class="china" cx="300" cy="58" r="22" /><path class="nut" d="M290 44l24 14-24 14z" /></g>
+    <g class={c('soupape')}><path class="china" d="M42 158h36l-18-26z" /><path class="line" d="M60 132l-8-6 16-6-16-6 8-6" /></g>
+    <g class={c('vase')}><path class="line" d="M180 158v-8" /><circle class="china" cx="180" cy="128" r="22" /><path class="line" d="M158 128h44" /></g>
+    <g class={c('mano')}><path class="line" d="M300 158v-8" /><circle class="china" cx="300" cy="128" r="22" /><path class="line" d="M292 140l16-24" /></g>
+    <L k="vanne" x={60} y={98} /><L k="clapet" x={180} y={98} /><L k="pompe" x={300} y={98} /><L k="soupape" x={60} y={184} /><L k="vase" x={180} y={184} /><L k="mano" x={300} y={184} />
+  </>,
+  melange: ({ c, L }) => <>
+    <path class={c('chaud', 'pipe red')} d="M20 96h140" /><path class={c('froid', 'pipe blue')} d="M180 206v-90" /><g class={c('sortie')}><path class="pipe copperline" d="M200 96h110" /><path class="line" d="M318 96h24m-8-8l8 8-8 8" /></g>
+    <g class={c('vanne')}><path class="china" d="M150 74l30 22-30 22zM210 74l-30 22 30 22zM158 126l22-30 22 30z" /><rect class="nut" x="160" y="34" width="40" height="28" rx="4" /><path class="line" d="M180 62v34" /></g>
+    <L k="chaud" x={74} y={78} /><L k="froid" x={196} y={178} a="start" /><L k="vanne" x={180} y={24} /><L k="sortie" x={278} y={72} />
+  </>,
+  solaire: ({ c, L }) => <>
+    <circle class="flame2" cx="36" cy="22" r="16" /><path class={c('capteur', 'glass')} d="M44 122l62-74 30 22-62 76z" /><path class="line" d="M66 118l42-50M80 128l42-50" />
+    <path class={c('boucle', 'pipe thin red')} d="M124 62h96v84h22" /><path class={c('boucle', 'pipe thin blue')} d="M66 138v56h176v-18" />
+    <g class={c('ballon')}><rect class="china" x="232" y="30" width="88" height="160" rx="20" /></g><path class="pipe thin copperline" d="M242 146h56v14h-48v16h48" /><path class={c('appoint', 'pipe thin red')} d="M318 62h-52v18h52" />
+    <g class={c('pompe')}><circle class="brass" cx="150" cy="194" r="14" /><path class="line" d="M156 187l-12 7 12 7z" /></g>
+    <L k="capteur" x={66} y={62} a="end" /><L k="boucle" x={170} y={50} /><L k="ballon" x={276} y={22} /><L k="appoint" x={276} y={104} /><L k="pompe" x={150} y={172} />
+  </>,
 };
 
 export function Figure({ name, hl = [] }: { name: FigName; hl?: string[] }) {

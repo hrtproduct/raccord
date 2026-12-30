@@ -12,7 +12,7 @@
 Hypothèse de différenciation : les gestes de chantier en étapes courtes, en français simple, pour toute la filière.
 
 ## Version 1 et critères d'acceptation
-1. Choisir parmi 5 thèmes. 2. Suivre une fiche illustrée étape par étape. 3. S'entraîner avec 5 types d'exercices. 4. Lire une explication après chaque réponse. 5. Revoir ses erreurs (tout de suite, puis 1, 3 et 7 jours) et voir ses progrès. Plus : série mélangée, lexique, réglages.
+1. Choisir parmi 7 thèmes ou chercher partout. 2. Suivre une fiche illustrée étape par étape. 3. S'entraîner avec 5 types d'exercices. 4. Lire une explication après chaque réponse. 5. Revoir ses erreurs (tout de suite, puis 1, 3 et 7 jours) et voir ses progrès. Plus : série mélangée, lexique, aide-mémoire, réglages.
 
 **Prêt quand** un débutant suit les parcours chaudière murale et radiateur, réussit le QCM, comprend ses erreurs et reprend plus tard, sur téléphone et PC, même sans internet. Vérifié par `npm run e2e` ; la compréhension réelle reste à vérifier avec des personnes.
 

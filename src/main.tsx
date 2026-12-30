@@ -7,7 +7,7 @@ import { getState, useStore } from './lib/store';
 import { Icon } from './ui/icons';
 import { Home, ThemePage } from './pages/home';
 import { LessonPage } from './pages/lesson';
-import { About, Glossary, NoSave, Progress, Review, Settings } from './pages/others';
+import { About, Glossary, MemoPage, NoSave, Progress, Review, Settings } from './pages/others';
 
 const NAV: [string, string, UiKey][] = [['accueil', 'home', 'home'], ['reviser', 'review', 'review'], ['lexique', 'glossary', 'glossary'], ['progres', 'progress', 'progress']];
 const read = () => decodeURIComponent(location.hash.slice(1)) || 'accueil';
@@ -15,10 +15,12 @@ const read = () => decodeURIComponent(location.hash.slice(1)) || 'accueil';
 function route(r: string): { title: string; view: ComponentChildren; focus?: boolean } {
   const { themes, lessons } = getContent();
   if (r.startsWith('theme-')) { const x = themes.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <ThemePage theme={x} /> }; }
+  if (r.startsWith('memo-')) { const x = themes.find(y => y.id === r.slice(5)); if (x) return { title: `${t('memoTitle')} · ${x.title}`, view: <MemoPage theme={x} /> }; }
   if (r.startsWith('lecon-')) { const x = lessons.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <LessonPage key={x.id} lesson={x} />, focus: true }; }
   switch (r) {
     case 'accueil': return { title: t('home'), view: <Home /> };
     case 'reviser': return { title: t('review'), view: <Review /> };
+    case 'memo': return { title: t('memoTitle'), view: <MemoPage /> };
     case 'lexique': return { title: t('glossary'), view: <Glossary /> };
     case 'progres': return { title: t('progress'), view: <Progress /> };
     case 'reglages': return { title: t('settings'), view: <Settings /> };
