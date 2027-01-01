@@ -1,0 +1,907 @@
+# circuit-chauffage
+The heating circuit, part by part
+Before you touch a boiler, you need to know who does what.
+A loop
+Hot water leaves the boiler: this is the flow (départ). It gives its heat to the radiators, then comes back less hot: this is the return (retour).
+The same water goes round and round.
+The circulator
+It is the pump. It moves the water around the loop.
+If it stops, the boiler heats but the radiators stay cold.
+The expansion vessel
+When water heats, it takes up more room. The vessel, with its membrane and air, absorbs that volume. It goes on the return.
+Flat vessel = the pressure rises fast when hot and drops when cold.
+The safety valve
+If the pressure gets too high, the valve opens and lets water out. On home heating, it is usually set to 3 bar.
+Never put a valve between the boiler and the safety valve.
+The backflow preventer
+It sits on the filling line, between drinking water and heating.
+It stops dirty heating water from getting back into the water we drink.
+Filter and bleed valves
+The filter or sludge trap, on the return, catches the dirt. The bleed valves, at the top, let the air out.
+Sludge blocks the heat exchanger, the heart of the boiler.
+Match each part to its job.
+Circulator
+Moves the water around
+Expansion vessel
+Absorbs expanding water
+Safety valve
+Opens if pressure is too high
+Backflow preventer
+Protects drinking water
+Each part has a precise job: movement, volume, safety, drinking water.
+Pressure rises to 3 bar when hot and drops to 0.5 when cold. You first look at…
+The expansion vessel
+The thermostat
+The thermostatic head
+The water meter
+A flat vessel no longer absorbs the volume: the pressure goes up and down like a yo-yo.
+You can put a valve between the boiler and the safety valve.
+Never. If that valve were closed, nothing would protect the boiler.
+I have a membrane.
+Water on one side, gas on the other.
+I work when the water heats up.
+The expansion vessel
+The hot water cylinder
+The sludge trap
+The burner
+The gas compresses when hot water takes up more room.
+Where do you put the filter or sludge trap?
+On the return, before the boiler
+On the gas supply
+In the radiator
+On the flue
+It stops the sludge just before it enters the boiler.
+# radiateur-remplacer
+Replacing a water radiator
+Isolate, release the pressure, drain, swap, bleed. You will follow every move.
+Heating water can burn. Wait until everything is cold. A cast iron or steel radiator is heavy: carry it with two people.
+Switch off and let it cool
+Turn off the heating and wait until the radiator is cold. Protect the floor, get a basin, cloths and two spanners ready.
+No need to turn off the house water: heating is a separate closed circuit.
+Isolate the radiator
+Close the valve on one side and the lockshield valve (té de réglage) on the other. Count the turns of the lockshield and write them down.
+You will use the same setting at the end. Careful: a thermostatic head can reopen if it gets cold. Fit the closing cap instead.
+Release the pressure
+Hold a glass under the bleed valve and open it gently. Water comes out, then stops.
+If the water doesn't stop, a valve isn't closing properly. Close it again; you will have to drain the circuit.
+Drain the radiator
+With the basin in place, gently loosen the nut on the lockshield side. Open the bleed valve fully.
+Air enters at the top, water leaves at the bottom. Without air, nothing flows. The water is black: mind the floor.
+Remove the old one
+Loosen the other nut. With two people, lift the radiator and tilt it to finish emptying it.
+There is always some water left at the bottom.
+Prepare the new one
+Check the power and the distance between the connections. Fit the bleed valve and the plugs. Fix the brackets level.
+Same distance between connections = no pipe to change.
+Connect
+Redo the seal (hemp or PTFE tape on threads, new washer if the fitting has one). Tighten with two spanners.
+One spanner tightens, the other holds. Otherwise you twist the pipe.
+Refill and bleed
+Open the lockshield by the same number of turns, then the valve. Bleed until you get a stream of water without bubbles.
+Air trapped at the top stops the radiator from heating.
+Restore the pressure and check
+Bring the cold pressure back, usually between 1 and 1.5 bar (see the manual). Switch on and check: no leaks, and heat everywhere.
+Bleeding lowered the pressure.
+You are changing a radiator. In what order?
+Switch off and let it cool
+Close the valve and the lockshield
+Open the bleed valve to release pressure
+Drain into the basin
+Remove the old radiator
+Fix and connect the new one
+Bleed and restore the pressure
+Isolate first, then drain, and always finish with bleeding and pressure.
+Why count the turns when closing the lockshield valve?
+To get the same setting back
+To know if it is worn
+To measure the pressure
+To drain faster
+The lockshield sets the radiator's flow. Use the same number of turns to keep the balance.
+You open the bleed valve and the water never stops. That means…
+A valve isn't closing properly
+The radiator is empty
+The radiator is blocked
+Everything is normal
+The radiator is still being fed. Close it and drain the circuit.
+You must turn off the cold water for the whole house to change a radiator.
+No: heating is a closed circuit. You close the radiator's two valves.
+I am at the very top of the radiator.
+You open me with a small key.
+I let the air out.
+The bleed valve
+The lockshield valve
+The thermostatic head
+The circulator
+Air rises: that's why the bleed valve is at the top.
+The top of the radiator stays cold, the bottom is hot. What do you do?
+I bleed the air
+I change the boiler
+I close the lockshield
+I lower the pressure
+Air is trapped at the top: hot water can't get there.
+Normal cold pressure, usually?
+From 1 to 1.5 bar
+From 0 to 0.5 bar
+From 3 to 4 bar
+From 6 to 7 bar
+Between 1 and 1.5 bar for most houses. The boiler manual gives the right value.
+# chaudiere-1
+Wall-hung boiler 1: preparing and hanging
+A gas condensing boiler in a private home. Everything is decided before you drill.
+Gas can kill. Here you learn the theory. In real life, you work with a qualified professional. Smell of gas: touch no switch, open the windows, turn off the gas, get out and call from outside.
+Read the plate and the manual
+Check the CE mark, the FR marking and the type of gas. Keep the manual open: it gives the distances and diameters.
+The installer is responsible for making the installation compliant.
+Choose the place
+A room-sealed boiler takes its air from outside. It can go in almost any room, even a cupboard, if it can be serviced.
+Against an outside wall, the flue is shorter and simpler.
+Check where the flue will come out
+At least 0.40 m from a window that opens.\nAt least 0.60 m from an air inlet.\nLess than 1.80 m above the ground, it needs a guard.
+Fumes must never get back into a home.
+Make it safe
+Switch off the electricity at the board, turn off the gas and water. Drain the circuit if you are removing an old boiler.
+Always check it is really off before dismantling.
+Flush the old pipework
+Flush the pipes and radiators. If there is a lot of sludge, do a power flush.
+Sludge from the old installation can quickly block the new boiler.
+Mark, drill, hang
+Fix the template to the wall, level. Drill the fixings and the flue hole. Fit the bracket, then hang the boiler with two people.
+The template gives the exact place of each pipe.
+Put the preparation in order.
+Read the manual and the plate
+Choose the place and the flue outlet
+Turn off electricity, gas and water
+Flush the pipework
+Mark with the template and drill
+Hang the boiler
+Think, make it safe, clean, and only then hang it.
+Minimum distance between the flue and a window that opens?
+0.40 m
+0.10 m
+0.15 m
+2 m
+0.40 m from a window and 0.60 m from a ventilation air inlet.
+A room-sealed boiler takes the air it needs from the room.
+No: it takes it from outside, through the balanced flue. That's why it can go in a cupboard.
+Why flush the pipework before fitting the new boiler?
+To remove the sludge
+To heat the water
+To test the gas
+To inflate the vessel
+Sludge damages the heat exchanger and the circulator.
+You smell gas. What must you avoid doing?
+Switching on the light
+Opening the windows
+Turning off the gas
+Leaving the house
+A switch makes a spark. No light, no doorbell, no phone indoors.
+# chaudiere-2
+Wall-hung boiler 2: connecting
+Five pipes under the boiler, plus the safety valve, the condensate and the flue. One at a time, it's simple.
+Gas can kill. Here you learn the theory. In real life, you work with a qualified professional. Smell of gas: touch no switch, open the windows, turn off the gas, get out and call from outside.
+The five pipes
+Often, from left to right: heating flow, hot water, gas, cold water, heating return. The order varies by brand: the manual decides.
+Swap two, and the boiler won't work.
+Heating flow and return
+Often in 3/4" (20/27). Fit a valve on each and a filter or sludge trap on the return.
+With the valves, you can repair the boiler without draining the whole house.
+Cold and hot water
+Often in 1/2" (15/21). Fit a stop valve on the cold water supply.
+Cold water is used to make hot water and to fill the heating, through the backflow preventer.
+Safety valve and condensate
+Connect the safety valve outlet to the drain. Connect the condensate too, with a trap, in a material that resists it, such as PVC.
+Condensate is acidic: it attacks some metals.
+The balanced flue
+Push the parts fully together. Give a slight slope, about 3%, towards the boiler. Don't seal the duct into the wall.
+Condensate runs back to the boiler, which drains it. The duct must stay removable.
+Gas
+The connection is made in rigid pipe or a metal hose with unlimited lifespan. The seal is then checked with foaming liquid, never with a flame.
+This is the work of a qualified professional. You watch and learn.
+Electricity
+With the board off, connect the boiler and room thermostat as shown in the manual's diagram. Earthing is compulsory.
+Match each pipe to what runs through it.
+Heating flow
+Hot water to the radiators
+Heating return
+Lukewarm water coming back
+Cold water
+Drinking water coming in
+Condensate
+Acidic water from the fumes
+Flow and return = closed circuit. Cold water = drinking water network. Condensate = water from cooled fumes.
+Which way does the flue slope when the boiler drains the condensate?
+Towards the boiler
+Towards the neighbour
+Towards the ceiling
+It stays flat
+About 3% towards the appliance: the water comes back and goes to the drain.
+How do you check a gas joint?
+With foaming liquid
+With a lighter
+With your hand
+With a bucket of water
+If there is a leak, it makes bubbles. Never a flame.
+You can drain condensate through any metal pipe.
+No: it is acidic. Use a resistant material, such as PVC.
+Why fit valves on the flow and return?
+To repair without draining the house
+To heat more
+To look nice
+To replace the safety valve
+You isolate the boiler, and the water stays in the radiators.
+I go through the wall.
+I let fumes out and air in.
+You can see me from outside.
+The balanced flue
+The expansion vessel
+The cooker hood
+The ventilation unit
+Two ducts in one: fresh air comes in, fumes go out.
+# chaudiere-3
+Wall-hung boiler 3: commissioning
+Fill, bleed, check, explain to the customer. The part that shows you are serious.
+Gas can kill. Here you learn the theory. In real life, you work with a qualified professional. Smell of gas: touch no switch, open the windows, turn off the gas, get out and call from outside.
+Check the vessel
+Before filling, check the vessel's air pressure and compare it with the manual.
+When the circuit is full, the reading is wrong.
+Fill slowly
+Open the filling valve gently. Go up to between 1 and 1.5 bar, or as the manual says. Close it properly.
+By filling slowly, the air has time to get out.
+Bleed everywhere
+Bleed each radiator and the boiler. Add a little water if the pressure has dropped.
+Air makes noise and blocks the heat.
+Look for leaks
+Run dry paper over each water joint. The professional checks the gas.
+Switch on and adjust
+Fill the condensate trap, switch on the power and follow the start-up in the manual. The professional checks the combustion.
+An empty trap lets fumes through.
+Certificate and explanations
+In France, a gas installation needs a certificate of conformity, stamped by an approved body. Show the customer the pressure, the thermostat and the off switch. Leave them the manual.
+A customer who can top up the pressure won't call you on a Sunday.
+Put the commissioning steps in order.
+Check the expansion vessel
+Fill slowly
+Bleed the radiators
+Look for leaks
+Switch on and adjust
+Explain to the customer
+First the water, then the air, then the leaks. Only switch on when everything is fine.
+When do you check the vessel's air pressure?
+Before filling the circuit
+When the water is hot
+After a year
+Never
+With a full circuit, water pushes on the membrane and gives a wrong reading.
+After bleeding, the gauge shows 0.6 bar. What do you do?
+I add a little water
+I switch on anyway
+I drain everything
+I inflate the radiators
+Bleeding lowers the pressure. Bring it back to between 1 and 1.5 bar.
+After fitting a gas boiler in France, a certificate of conformity is required.
+Yes, stamped by an approved body.
+Why fill the condensate trap before switching on?
+To block the fumes
+To heat faster
+To cool the flame
+To clean the gas
+The water in the trap stops fumes from going through the drain.
+# chaufferie
+Discovering a boiler room
+A block of flats, a big installation… but the same ideas as in a house.
+A boiler room is a hazardous place. You only enter and touch things with permission.
+One boiler for all
+The boiler room is a closed, ventilated room. One or more boilers heat the whole building.
+With two boilers, if one breaks down, the other carries on.
+Primary and secondary
+The primary circuit stays near the boilers. The secondary circuits go out to the homes.
+Each circuit has its own pump and flow, without disturbing the others.
+The three-way valve
+It mixes the very hot flow water with the lukewarm return water.
+You get the right temperature for each circuit.
+Find the safety devices
+Outside or near the entrance: the gas and electricity shut-offs. Inside: safety valves, expansion vessels, backflow preventer.
+When you go in, always find the exit and the shut-offs.
+What is a three-way valve for?
+Mixing flow and return
+Bleeding the air
+Shutting off the gas
+Filtering the sludge
+It doses hot and lukewarm water to get the right temperature.
+The primary circuit is the one that stays near the boilers.
+Yes. The secondary circuits go out to the homes.
+What do you do first when entering a boiler room?
+Find the exit and the shut-offs
+Open a valve
+Turn up the temperature
+Close the vents
+If something goes wrong, every second counts.
+Why are there often two boilers?
+If one breaks down, the other heats
+One for summer, one for winter
+It is cheaper to fit
+One per floor
+The building keeps its heating during the repair.
+# emetteurs
+Radiators, towel rails, floors: heat emitters
+An emitter gives heat to the room. There are several ways to do it.
+Convection and radiation
+Convection: warm air rises and circulates. Radiation: heat reaches you directly, like the sun.
+Radiant heat is more comfortable at the same temperature.
+Steel
+Light, heats fast, cools fast. The most common.
+Cast iron
+Heavy, heats slowly, stays warm for a long time.
+We say it has thermal inertia.
+Aluminium
+Light and very fast. The water in the circuit must be properly treated.
+Aluminium reacts with unsuitable water and makes gas.
+Low temperature
+Large radiators or underfloor heating: they heat with water at 35-50 °C.
+Perfect for a heat pump or a condensing boiler.
+Fan coil unit
+A fan blows over a water coil. It heats, and can cool.
+For cooling, it needs a condensate drain.
+Match each material to its character.
+Cast iron
+Stays warm for a long time
+Steel
+The most common
+Aluminium
+Very fast and light
+The choice depends on how the room is used.
+Which emitter suits a heat pump best?
+Underfloor heating
+A small, very hot radiator
+A stove
+It heats with water that isn't very hot.
+Radiation mainly heats the air.
+No: it heats bodies and objects. Convection heats the air.
+What does “thermal inertia” mean?
+Keeping heat for a long time
+Heating very fast
+Making little noise
+Cast iron and heated floors have a lot of it.
+# radiateur-implanter
+Putting a new radiator in the right place
+Under the window, level, with air around it.
+Under the window
+It warms the cold air coming down from the glass.
+With very well insulated windows, this matters less.
+Leave some air
+About 10 cm below the radiator and 10 cm above. No furniture or curtain in front.
+A sofa in front, and the room stays cold.
+Mark
+Centre line of the radiator, height of the brackets, level. Follow the manual for your model.
+Fix
+Brackets suited to the wall and to the weight when full of water.
+Fit the parts
+Valve at the top or bottom depending on the model, lockshield on the other side, bleed valve at the top, plug.
+Choose the power
+It depends on the room, the insulation and the region. A proper heat loss calculation gives the right figure.
+The “100 W per m²” rule is very rough: too much for a well-insulated house.
+Why put a radiator under the window?
+To warm the cold air coming down
+To save space
+To dry the glass
+It avoids a cold draught.
+Furniture right up against the radiator makes no difference.
+It blocks the warm air and the radiant heat.
+Put the fitting steps in order.
+Choose the power
+Mark it level
+Fix the brackets
+Fit the radiator's parts
+Hang and connect
+Fill and bleed
+Fit the parts on the floor, then hang it.
+How much space do you leave under the radiator?
+About 10 cm
+1 cm
+50 cm
+Air must come in from below.
+# plancher-chauffant
+Water underfloor heating
+Dozens of metres of pipe under your feet.
+The principle
+Water at 30-40 °C runs through pipes buried in the screed. The whole floor warms gently.
+The floor surface does not go above 28 °C.
+The layers
+From bottom to top: slab, insulation, fixed pipe, screed, tiles or suitable wood floor. A soft strip all around.
+The strip lets the screed expand without cracking.
+Laying the pipe
+In single-piece loops, with no joint in the screed. Closer together near windows. At least 5 cm from the walls.
+The manifold
+Each loop leaves from and returns to the manifold, with its own valve and flow meter.
+This is where you balance: a short loop needs slowing down.
+The test
+Before the screed: test at 2 times the working pressure, with 6 bar minimum. Keep the pressure on while pouring.
+A pipe pierced by a tool shows up at once.
+First heating
+Wait for the screed to dry, then raise the temperature little by little.
+Too fast, and the screed cracks.
+From bottom to top, in what order?
+Slab
+Insulation
+Pipe
+Screed
+Tiles
+The insulation is underneath: the heat goes up.
+Maximum temperature at the floor surface?
+28 °C
+18 °C
+45 °C
+60 °C
+Above that, it is bad for legs and comfort.
+You can hide a pipe joint in the screed.
+No: each loop is a single piece.
+Working pressure 2 bar. At what pressure do you test?
+6 bar
+2 bar
+4 bar
+12 bar
+2 × 2 = 4, but the minimum is 6 bar.
+What is the strip around the room for?
+To let the screed move
+To decorate
+To heat the walls
+The screed gets longer as it heats.
+# thermostatique
+The thermostatic radiator valve
+It closes by itself when the room is warm enough.
+How it works
+In the head, a liquid or gas expands with heat and pushes a pin. Less water gets through.
+No battery, no electricity.
+The numbers
+3 is about 20 °C. The star is frost protection.
+Setting it to 5 doesn't heat faster: it heats for longer.
+Fit it properly
+Head horizontal, not behind a curtain or in a recess.
+Otherwise it thinks it's warm and closes too early.
+Not everywhere
+In the room with the thermostat, leave the radiator open, without a thermostatic head.
+The two would fight: the boiler would never stop, or the house would stay cold.
+The radiator stays cold
+Head on 5 but cold? The pin is often stuck after summer. Remove the head and gently move the pin.
+Don't pull it: it can come out with the water.
+What temperature is 3, roughly?
+20 °C
+7 °C
+15 °C
+28 °C
+It is a good value for the living room.
+Setting the head to 5 heats the room faster.
+No: it opens the same, but stops later.
+In October, one radiator stays cold. First idea?
+The pin is stuck
+The boiler is too big
+The wall is damp
+It hasn't moved all summer.
+Where do you not fit a thermostatic head?
+In the room with the thermostat
+In the bedroom
+In the study
+Only one boss per room.
+# equilibrage
+Balancing the radiators
+The first is scorching, the last is cold: water takes the easiest path.
+The problem
+Water prefers the nearby radiators. The furthest ones don't get enough.
+The solution
+Slow the water in the near ones with the lockshield valve. That leaves some for the others.
+The simple method
+Open everything. Note the order in which they heat up. Close the fastest ones a little, leave the slowest open.
+Measure
+Measure flow and return on each radiator. Aim for about the same difference everywhere.
+Too little difference: too much flow. Too much difference: not enough.
+Be patient
+Change one setting, wait half an hour, measure again. Write down the turns.
+Don't mix them up
+Radiator cold at the top: air. Cold at the bottom: sludge. Cold all over at the end of the line: balancing.
+Match each sign to its cause.
+Cold at the top
+Air
+Cold at the bottom
+Sludge
+Last radiator cold
+Balancing
+The right sign gives the right move.
+What do you adjust to balance?
+The lockshield valve
+The bleed valve
+The safety valve
+It sets the flow of each radiator.
+Which radiator do you slow down?
+The nearest and hottest
+The furthest and coldest
+None
+It leaves water for the others.
+You can adjust everything in five minutes.
+You must wait between each adjustment.
+# regulation
+Thermostat, sensor and heating curve
+The controls are the brain of the heating.
+The room thermostat
+It measures the room and tells the boiler to run or not. At 1.50 m above the floor, away from sun, radiators and draughts.
+Badly placed, it gets it wrong for the whole house.
+Programming
+Less heat at night and when no one is in.
+Going down by 1 °C saves around 7%.
+The outdoor sensor
+On a north wall, in the shade. It warns the boiler that it's going to get cold.
+The heating curve (loi d'eau)
+The colder it is outside, the hotter the heating water.\nExample: 10 °C outside → water at 35 °C. −5 °C outside → water at 50 °C.
+The water is always just hot enough: comfort and savings.
+The three-way valve
+It mixes the hot flow and the lukewarm return to give the right temperature.
+Adjusting the slope
+Cold only when it freezes: raise the slope. Too hot all the time: lower the curve. One small change a day.
+Where do you put the outdoor sensor?
+North side, in the shade
+South side, in the sun
+In the garage
+The sun would give a wrong reading.
+With a heating curve, when it gets colder outside…
+The heating water is hotter
+The water is colder
+Nothing changes
+The house loses more heat, so we give it more.
+A thermostat above a radiator measures well.
+It thinks it's warm and switches off too early.
+I have three openings.
+I mix hot and lukewarm.
+A small motor turns me.
+The three-way valve
+The safety valve
+The lockshield valve
+The check valve
+It sets the flow temperature.
+# reseaux-chauffage
+One-pipe, two-pipe, manifold
+Three ways to connect radiators.
+One-pipe (monotube)
+A single pipe goes all around. Water goes from one radiator to the next and cools down.
+The last radiator must be bigger. You see this in older houses.
+Two-pipe (bitube)
+One pipe for the flow, one for the return. Each radiator gets equally hot water.
+The most common.
+Manifold (pieuvre)
+Each radiator has its own two pipes to the manifold.
+No hidden joint, easy to adjust.
+Recognising them
+One big pipe running under all the radiators: one-pipe. Two pipes side by side: two-pipe.
+Good to know before changing a radiator or fitting a heat pump.
+High points, low points
+Bleed valve at the top, drain at the bottom.
+Air rises, water falls: that's the whole logic.
+Match each network to its phrase.
+One-pipe
+One pipe in a loop
+Two-pipe
+Separate flow and return
+Manifold
+Everything starts at the manifold
+Three layouts to recognise.
+In a one-pipe system, which radiator gets the least hot water?
+The last
+The first
+All the same
+Water cools down at each radiator.
+Where do you put a bleed valve?
+At the high point
+At the low point
+On the meter
+Air rises.
+In a two-pipe system, all radiators get water at about the same temperature.
+Yes, the return doesn't go through the next radiator.
+# generateurs
+Gas, oil, wood, electricity: choosing the energy
+Each energy has its machine, its strengths and its limits.
+The heat generator
+It is the machine that makes heat: boiler, stove, heat pump.
+Gas
+Natural gas from the street, or propane in a tank. Compact machine, yearly service.
+Heating oil
+A tank, a burner. Since July 2022 you can no longer install a new standard oil boiler in France.
+Old ones are still serviced, then replaced by another energy.
+Wood
+Logs, pellets or chips. Renewable energy, but you must store it and sweep the flue.
+Electricity
+Electric heaters: 1 kWh gives 1 kWh. Heat pump: 1 kWh gives about 3.
+Condensing
+Fumes contain steam. By cooling it, we recover more heat. The return must be cool enough, below about 55 °C.
+The colder the water comes back, the better it works.
+When does a condensing boiler work best?
+With a cool return
+With a very hot return
+With the window open
+Steam in the fumes condenses on the cold heat exchanger.
+Match each energy to its storage.
+Heating oil
+Tank
+Pellets
+Silo or bags
+Natural gas
+None, it comes from the street
+Storage matters in the choice.
+An electric heater gives 3 kWh of heat for 1 kWh of electricity.
+No, 1 for 1. It's the heat pump that gives about 3.
+I recover the heat in the fumes.
+I make acidic water.
+My return must be lukewarm.
+The condensing boiler
+The log stove
+The electric heater
+Underfloor heating
+Hence the condensate pipe.
+# combustion
+Burners, flame and fumes
+A fuel, some air, a spark. And fumes to get out.
+Gas can kill. Here you learn the theory. In real life, only a qualified professional works on it. Smell of gas: touch no switch, open up, turn off the gas, get out and call from outside.
+The fire triangle
+Fuel + air + heat. Take away one side, and the fire stops.
+The atmospheric burner
+The gas draws in air from the room by itself. Simple, on older appliances.
+The forced-air burner
+A fan sends the air. It is adjusted with an analyser. Oil or large gas units.
+Good combustion
+It makes steam and CO₂. Badly adjusted, it makes CO, a poison.
+CO₂: the gas we breathe out. CO: deadly danger. One small digit changes everything.
+Measuring
+The analyser gives CO, CO₂, flue gas temperature and efficiency.
+Getting the fumes out
+Chimney (natural draught) or balanced flue. The chimney is swept.
+A bird's nest in the flue can kill a family.
+Which gas is a poison?
+CO
+CO₂
+Steam
+Oxygen
+Carbon monoxide: invisible and odourless.
+Match each side of the fire triangle.
+Fuel
+Gas or wood
+Oxidiser
+Air
+Heat
+Spark
+Oxidiser is the technical word for the air of the fire.
+An atmospheric burner has a fan.
+No: that's the forced-air burner.
+Which device checks combustion?
+The flue gas analyser
+The multimeter
+The pressure gauge
+It measures CO, CO₂ and temperature.
+# reseau-gaz
+Gas in the home
+From the meter to the appliance: few parts, many rules.
+Gas can kill. Here you learn the theory. In real life, only a qualified professional works on it. Smell of gas: touch no switch, open up, turn off the gas, get out and call from outside.
+The gases
+Natural gas: lighter than air, it rises. Butane and propane: heavier, they stay at floor level.
+A propane leak builds up in a cellar.
+The pressures
+In the home, they are very low: about 20 mbar for natural gas, 28 for butane, 37 for propane.
+1 bar = 1,000 mbar.
+The shut-off valve
+Near the appliance, visible and easy to reach. Another one near the meter.
+The pipes
+Copper or steel made for gas, joined according to the rules. A boiler is connected in rigid pipe or a metal hose with unlimited lifespan.
+Never PEX or ordinary plumbing fittings.
+Changing gas
+Going from natural gas to propane needs a kit and adjustment by a professional.
+Wrong gas = dangerous flame.
+Checking
+Tightness test, leak search with foaming liquid, certificate of conformity.
+Propane leak in a cellar. Where is the gas?
+On the floor
+On the ceiling
+Nowhere
+It is heavier than air.
+Match each gas to its pressure.
+Natural gas
+20 mbar
+Butane
+28 mbar
+Propane
+37 mbar
+These values are on the appliance's plate.
+You can supply a gas boiler with PEX pipe.
+Never. It isn't made for gas.
+0.02 bar is…
+20 mbar
+2 mbar
+200 mbar
+2,000 mbar
+0.02 × 1,000 = 20.
+# poele-granules
+Wood stoves and boilers
+A renewable energy that needs a perfect flue.
+Risk of fire and poisoning. Fitting a wood appliance and its flue is a job for a qualified professional.
+Logs or pellets
+Logs: simple, no electricity, needs reloading. Pellets: automatic, adjustable, but needs power.
+Dry wood
+Less than 20% moisture.
+Wet wood smokes, clogs the flue and heats badly.
+The safety distance
+The flue and stove stay away from anything that burns. The plates on the appliance and flue give the distances.
+A beam that is too close can catch fire years later.
+The flue
+Suited to wood, with an information plate. The outlet rises above the roof, usually 40 cm above the ridge.
+Air
+Air intake from outside, direct if possible. A cooker hood can pull fumes back in.
+Sweeping
+At least once a year, often twice depending on local rules. Keep the certificate.
+A chimney fire starts in the soot.
+Maximum moisture of good firewood?
+20%
+50%
+80%
+It often needs two years of drying.
+A pellet stove works without electricity.
+Most have an electric feed screw and fan.
+Why keep a distance from a beam?
+It can catch fire
+It makes noise
+It absorbs the heat
+Wood heated for a long time catches fire more easily.
+Match each fuel to its phrase.
+Logs
+Loaded by hand
+Pellets
+Fed by a screw
+Wet wood
+Clogs the flue
+The choice depends on your lifestyle.
+# solaire
+Solar water heating
+The sun heats water. Not to be confused with panels that make electricity.
+Thermal or photovoltaic
+Thermal: it heats a liquid. Photovoltaic: it makes electricity.
+The collector
+A black plate under glass, with a pipe running through it. Facing south if possible, without shade.
+The solar circuit
+A liquid with antifreeze goes from the collector to the coil in the cylinder.
+Without antifreeze, the collector bursts in winter.
+The cylinder
+Solar coil at the bottom, backup at the top.
+Cold water is at the bottom: that's what we preheat.
+The controls
+The pump only runs if the collector is hotter than the bottom of the cylinder.
+Otherwise, at night, we would cool the cylinder.
+Safety
+In summer, the liquid can go above 100 °C. Vessel, safety valve and mixing valve are essential.
+A thermal panel makes electricity.
+No: it heats a liquid.
+Where is the solar coil in the cylinder?
+At the bottom
+At the top
+Outside
+Where the water is coldest.
+When should the solar pump run?
+When the collector is hotter than the cylinder
+All night
+When it freezes
+The controls compare two sensors.
+Why antifreeze?
+So the collector doesn't break in winter
+To heat faster
+To avoid scale
+The collector is outside all year.
+# entretien-chaudiere
+The yearly boiler service
+One visit a year, one document, and fewer breakdowns.
+Gas can kill. Here you learn the theory. In real life, only a qualified professional works on it. Smell of gas: touch no switch, open up, turn off the gas, get out and call from outside.
+A legal duty in France
+Every year for a boiler from 4 to 400 kW: gas, oil, wood. By a qualified professional.
+In rented homes, the tenant arranges it for an individual boiler, unless the lease says otherwise.
+Before dismantling
+Talk to the customer, note the faults, switch off electricity and gas, let it cool.
+Clean
+Burner, heat exchanger, fan, condensate trap.
+Check
+Seals, circuit pressure, expansion vessel, safety valve, safety devices, flue.
+Measure the CO
+For an appliance that takes its air from the room.\nUnder 10 ppm: normal.\nFrom 10 to 50: a fault, look for it.\n50 or more: danger, stop the appliance.
+The certificate
+To be given within 15 days. The customer keeps it.
+The insurer may ask for it.
+The room air is at 60 ppm of CO. What do you do?
+I stop the appliance
+I note it and leave
+I turn up the heating
+From 50 ppm, serious and immediate danger.
+How often is the service?
+Every year
+Every 3 years
+Every 10 years
+It is compulsory from 4 to 400 kW.
+Put the visit in order.
+Talk to the customer
+Switch off and let it cool
+Clean
+Check the safety devices
+Restart and measure
+Give the certificate
+Measure after cleaning, with the appliance running.
+How long do you have to give the certificate?
+15 days
+1 year
+3 months
+Fifteen days at most after the visit.
+# panne-chauffage
+The heating has stopped: the method
+Observe, think, test only one thing at a time.
+Gas can kill. Here you learn the theory. In real life, only a qualified professional works on it. Smell of gas: touch no switch, open up, turn off the gas, get out and call from outside.
+The questions
+No heating, no hot water, or both? Since when? Is a code displayed?
+Only the heating has failed: the boiler works, look elsewhere.
+The obvious things
+Power, gas open, thermostat high enough, batteries, clock, summer or winter mode.
+The pressure
+Below about 1 bar, many boilers lock out. Add water, then find out why it drops.
+The boiler heats, the radiators don't
+Stuck circulator, closed valves, air in the circuit.
+Pressure rises and the safety valve drips
+Flat expansion vessel, or filling valve not fully closed.
+The error code
+The manual says what it means. Reset once. If it comes back, don't insist.
+A safety device that trips is protecting someone.
+Match each sign to a lead.
+Pressure at 0.4 bar
+Not enough water
+Dripping safety valve
+Flat vessel
+Hot boiler, cold radiators
+Circulator
+Gurgling in the pipes
+Air
+Four faults you will often see.
+Put the method in order.
+Listen to the customer
+Check power, gas and thermostat
+Read the pressure
+Read the error code
+Test one part at a time
+The simple before the complicated.
+If the safety device trips, you reset it until it holds.
+Once. After that, look for the cause.
+The pressure drops every week. What do you look for?
+A leak
+A thermostat
+A thermostatic head
+Water is going somewhere: radiator, joint, safety valve or heat exchanger.
+# desembouage
+Sludge and power flushing
+Black water, radiators cold at the bottom: that's sludge.
+Where does sludge come from?
+Oxygen in the water eats into steel. A black, magnetic sludge forms.
+Each top-up of fresh water brings oxygen. That's why fixing leaks matters.
+The signs
+Radiators cold at the bottom, black water when bleeding, noise, stuck circulator.
+Removing the sludge
+A product is injected and circulates for several days, or a special pump is used, radiator by radiator.
+Rinse
+Until the water runs clear. The vessel is isolated during rinsing.
+Protect
+Add an inhibitor, which prevents corrosion, and fit a sludge trap on the return.
+A magnet in the trap catches the sludge.
+Put the sludge removal in order.
+Inject the product
+Let it circulate
+Rinse until the water is clear
+Add the inhibitor
+Bleed and restore the pressure
+Clean, rinse, protect.
+Radiator hot at the top, cold at the bottom. It's…
+Sludge
+Air
+A lack of gas
+Sludge is heavy and stays at the bottom.
+Where do you put the sludge trap?
+On the return
+On the flow
+On the cold water
+Just before the boiler, to protect it.
+Often adding fresh water is good for the circuit.
+No: it brings oxygen and limescale.

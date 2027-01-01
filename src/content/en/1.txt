@@ -1,0 +1,1230 @@
+# tubes-raccords
+Reading pipe and fitting sizes
+12/17, half-inch, 14×1… Three ways to write a size. After this lesson you won't get it wrong at the trade counter.
+Inches and millimetres
+A thread has two names. In inches: 1/2". In millimetres: 15/21. It is the same part.
+The first number (15) recalls the inside, the second (21) the outside of the thread. They are trade names, not exact measurements.
+The four sizes to know by heart
+3/8" = 12/17\n1/2" = 15/21\n3/4" = 20/27\n1" = 26/34
+These four cover almost every tap, radiator and fitting in a house.
+Copper: outside diameter × wall thickness
+A “14×1” pipe is 14 mm across on the outside. Its wall is 1 mm thick. So water runs through 12 mm.
+Take the wall off on both sides: 14 − 1 − 1 = 12.
+PEX (PER) and multilayer
+PEX, called PER in France, is written the same way: 16×1.5 means 16 mm outside and 13 mm inside. Multilayer adds a layer of aluminium between two layers of plastic.
+Multilayer expands much less than PEX when it heats up.
+Male or female?
+Male: the thread is on the outside. Female: it is on the inside. A male screws into a female of the same size.
+At the counter, always give both: “a female 15/21”.
+Which pipe for which fixture?
+In copper, the minimum is 12×1 for a washbasin or a toilet, 14×1 for a shower or a sink, 16×1 for a bath.
+The more water a fixture needs at once, the bigger the pipe.
+Match each size in inches to its name in millimetres.
+3/8"
+12/17
+1/2"
+15/21
+3/4"
+20/27
+1"
+26/34
+3/8" = 12/17, 1/2" = 15/21, 3/4" = 20/27 and 1" = 26/34.
+A 16×1 copper pipe: what is its inside diameter?
+14 mm
+15 mm
+16 mm
+17 mm
+Take the wall off on both sides: 16 − 1 − 1 = 14 mm.
+A female fitting has its thread on the inside.
+Yes: female = thread inside, male = thread outside.
+I am flexible and sold in coils.
+I am often red or blue.
+I get much longer when hot water runs through me.
+PEX (PER)
+Hard copper
+PVC
+Black steel
+PEX is a flexible plastic. For the same length and temperature, it expands almost 9 times more than copper.
+What is the minimum copper pipe to supply a shower?
+14×1
+10×1
+12×1
+8×1
+The site handbook asks for 12 mm inside for a shower, so a 14×1.
+Your boss asks for “a half-inch nipple”. You take…
+15/21
+12/17
+20/27
+26/34
+Half an inch is 1/2", so 15/21.
+# cuivre-assembler
+Joining two copper pipes
+Solder, tighten or press: three options, and the right moves to avoid leaks.
+A blowtorch can start a fire. Protect the area, keep an extinguisher close and keep watch afterwards. On site, a hot work permit (permis de feu) is required.
+Choose your method
+Soldering: strong and neat, but needs a flame.\nCompression fitting: two spanners are enough, and it comes apart.\nPressing: fast, with a press tool and the right jaw.
+Near wood or insulation, avoid the flame.
+Cut and deburr
+Cut straight with a pipe cutter. Then remove the burrs, inside and out.
+A burr slows the water, makes noise and damages seals.
+Clean and apply flux
+Rub the pipe end and the inside of the fitting until they shine. Apply a thin layer of flux.
+Solder does not stick to dirty copper.
+Heat the fitting, not the solder
+Push the pipe fully in. Heat the fitting all around. When the copper is hot enough, the rod melts by itself on contact.
+The liquid metal is drawn into the tiny gap between pipe and fitting. This is capillary action.
+Soft solder or brazing?
+Soft soldering: the metal melts below 450 °C (tin, around 250 °C).\nBrazing: it melts above 450 °C.
+For drinking water, lead is banned in solder.
+Let it cool and wipe
+Move nothing while it is hot. Wipe off the leftover flux. Turn the water on and check.
+Forgotten flux eats into copper over time.
+Put the soldering steps in order.
+Cut the pipe
+Deburr
+Clean and apply flux
+Push together
+Heat the fitting
+Apply the solder
+Let it cool and wipe
+Prepare everything cold, heat, apply the solder, then let it cool without moving it.
+Where do you mainly point the flame?
+At the fitting
+At the rod
+At the wall
+Inside the pipe
+The hot copper must melt the rod, not the flame.
+Which temperature separates soft soldering from brazing?
+450 °C
+100 °C
+250 °C
+900 °C
+Below 450 °C: soft soldering. Above: brazing.
+I am used right after cutting.
+I remove what sticks out.
+Without me, water whistles and seals get damaged.
+The deburring tool
+The pipe cutter
+The pipe bender
+The press tool
+The deburring tool cleans the edge of the cut pipe, inside and out.
+A compression fitting needs a flame.
+No: you tighten it with two spanners. Handy near wood.
+Copper pipe, 14 mm, horizontal: what is the maximum gap between two clips?
+1.25 m
+0.40 m
+2.50 m
+4 m
+From 10 to 22 mm, it is 1.25 m at most horizontally and 2.50 m vertically.
+# evacuations
+Draining water: PVC, slope and trap
+Dirty water runs down by itself… if the slope, the diameter and the trap are right.
+The slope
+A drain always goes down. The minimum is 1 cm per metre (1%).
+Without a slope, water sits still and deposits block the pipe.
+The right diameter
+Washbasin: 32.\nSink and shower: 40.\nBath: 40 or 50.\nToilet: 100.
+Too small, the pipe blocks. Too big, the water no longer carries the dirt away.
+The trap
+The trap always keeps a little water: this is the water seal. It blocks sewer smells.
+If a trap dries out in an empty house, it stinks.
+Venting the stack
+The soil stack goes up to open air, with the same diameter.
+Without air, falling water sucks the traps empty. You hear “glug-glug”.
+Gluing PVC
+Cut straight, deburr, dry-fit and draw a mark. Sand, degrease, glue both parts. Push in at once, without twisting.
+The glue melts the surface of the plastic. You only have a few seconds.
+Match each fixture to its drain diameter.
+Washbasin
+32
+Shower
+40
+Toilet
+100
+Washbasin 32, shower 40, toilet 100.
+Your drain is 3 m long. It must drop by at least…
+3 cm
+3 mm
+1 cm
+30 cm
+At least 1 cm per metre: 3 m × 1 cm = 3 cm.
+I live under the washbasin.
+I always keep a little water.
+Thanks to me, it doesn't smell of sewer.
+The trap
+The waste
+The check valve
+The flexible hose
+The water kept in the trap acts as a plug against smells.
+The shower goes “glug-glug” when someone flushes. First lead?
+Not enough air in the stack
+Water that is too hot
+A worn tap washer
+Too much pressure
+Without a vent, falling water sucks air through the traps.
+Put the PVC gluing steps in order.
+Cut and deburr
+Dry-fit and draw a mark
+Sand and degrease
+Glue both parts
+Push in at once
+Always check before the glue: afterwards it is too late.
+# lavabo-pose
+Fitting a washbasin
+A classic of the trade: the wall, the tap, the water, then the drain.
+Turn off the water and check the wall
+Close the water supply and open a tap to check. See what the wall is made of: concrete, brick or plasterboard.
+The fixing depends on the wall. A badly fixed basin ends up falling.
+Mark and drill
+Hold the basin at the right height, level. Mark the holes. Check there is no pipe or cable behind, then drill.
+Mark with the real basin: the holes are never exactly where you think.
+Fit the parts before hanging
+Fit the tap, its hoses and the waste while the basin is still on the floor.
+You have room and can see what you are doing.
+Fix it and connect the water
+Tighten without forcing, with the washers. Then connect the hoses with their seals: hot on the left, cold on the right.
+Ceramic breaks if you overtighten.
+Connect the drain
+Fit the trap and connect it in 32, with a slope of at least 1 cm per metre.
+Test and finish
+Turn the water on, fill the basin, empty it at once and run dry paper over each joint. Finish with the silicone seal.
+Paper shows a drop the eye cannot see.
+Put the basin fitting steps in order.
+Turn off the water
+Mark and drill
+Fit the tap and waste on the floor
+Fix the basin
+Connect water and drain
+Test, then seal
+Fit the parts on the floor, fix the basin, connect, then test before sealing.
+Which side does hot water go on?
+On the left
+On the right
+In the middle
+It doesn't matter
+Hot on the left, cold on the right, when facing the tap.
+With ceramic, it is better to tighten very hard.
+No: ceramic breaks. Use the washers and tighten without forcing.
+How do you spot a tiny leak?
+With dry paper on the joint
+By listening to the pipe
+By tightening harder
+By adding silicone
+Dry paper marks at the slightest drop.
+Why fit the tap before fixing the basin?
+You have more room
+It is the law
+Water arrives faster
+The wall dries better
+On the floor, the nuts are easy to reach.
+# receveur-pose
+Fitting a shower tray
+The secret is three words: base, slope, waterproofing.
+A badly waterproofed shower can cause major water damage. If the wall is plasterboard, plan the waterproofing under the tiles beforehand.
+Plan the drain
+Find the water outlet. You need 40 pipe and a slope of at least 1 cm per metre to the stack.
+This decides the height of the tray. Not enough room? You must raise it.
+Prepare a flat base
+The floor must be clean, solid and level.
+A tray that moves breaks its seal, and water gets through.
+Dry-fit
+Lay the tray without gluing anything. Check the level both ways and the position of the waste.
+The slope to the waste is already moulded in: the tray itself is laid level.
+Fit the waste and test
+Connect the trapped waste. Pour a bucket of water and look underneath before closing everything.
+Afterwards, you can no longer reach the waste from below.
+Fix and waterproof
+Glue or bed it as the manual says. Waterproof the walls, then fit the tiles and the silicone seal.
+Silicone alone is not enough: it wears out.
+What is the minimum diameter to drain the shower?
+40
+20
+32
+100
+A shower drains through 40.
+You tilt the tray so the water runs to the waste.
+No: lay it level. The slope is already in its shape.
+Put the fitting steps in order.
+Plan the drain
+Prepare the base
+Dry-fit
+Connect the waste and test
+Fix the tray
+Waterproof and seal
+Test the waste before fixing: afterwards your hand no longer fits.
+There isn't enough height for the slope. What do you do?
+I raise the tray
+I fit it with no slope
+I reduce the pipe to 32
+I remove the trap
+The slope and the trap are compulsory. Raising the tray gives you height.
+What really protects the wall?
+The waterproofing under the tiles
+The paint
+The silicone seal alone
+The tray adhesive
+Tiles and joints let a little water through. The waterproofing is underneath.
+# arrivee-eau
+From the meter to the tap
+Follow the water from the street: each part has its place and its job.
+The meter
+It belongs to the water company. After it, the installation is the customer's.
+Always find the main stop valve first.
+The order after the meter
+Stop valve, anti-pollution check valve, filter, pressure reducer if needed.
+The check valve stops the house water from going back to the street.
+The pressure reducer
+It lowers the pressure, usually to around 3 bar.
+Too much pressure: noise, worn seals, a safety group that keeps dripping.
+The manifold
+A big pipe with several outlets, one per fixture, each with a valve.
+You shut off the shower without shutting off the kitchen.
+Manifold or branching
+Manifold (pieuvre): one direct pipe per fixture, with no hidden joint.\nBranching (repiquage): one big pipe, with connections along the way.
+Draining
+Plan a drain valve at the lowest point.
+To empty the pipes before frost or a repair.
+Follow the water, starting from the street.
+Meter
+Stop valve
+Anti-pollution check valve
+Pressure reducer
+Manifold
+Kitchen tap
+Shut off, protect, adjust, then distribute.
+What pressure is a house often set to?
+3 bar
+0.5 bar
+7 bar
+10 bar
+Enough for the shower, not too much for the seals.
+I have one inlet and many outlets.
+Each fixture has its own line.
+My French name, nourrice, also means “nanny”.
+The manifold
+The trap
+The expansion vessel
+The nipple
+In French: nourrice or collecteur.
+Where do you put the drain valve?
+At the lowest point
+At the highest point
+After the shower
+Water runs down by itself.
+# per-multicouche
+Fitting PEX and multilayer pipe
+Fast, no flame. But each fitting has its rule.
+Choosing
+PEX: flexible, cheap, expands a lot. Multilayer: keeps the shape you give it, stiffer, expands little.
+Cutting
+Cut straight with the cutter, in one go. For multilayer, calibrate and bevel.
+Without calibration, the seal in the fitting gets cut and leaks later.
+Sliding sleeve (PEX)
+Slip the sleeve on, widen the pipe with the tool, push the fitting in, then pull the sleeve over it.
+PEX goes back to its shape and grips the fitting.
+Pressing (multilayer)
+Push the pipe up to the witness window, fit the right jaw, press all the way.
+Look at the window: if the pipe isn't fully in, it will leak.
+In a conduit
+In a slab or wall, PEX runs in a conduit. Blue for cold, red for hot. No hidden joint you can't reach.
+A pierced pipe can then be replaced without breaking anything.
+Fixing
+Ø 16 or 20, horizontal: a clip at least every 75 cm for cold water, 40 cm for hot water.
+Put the multilayer pressing steps in order.
+Cut straight
+Calibrate and bevel
+Push up to the window
+Press
+Pressure test
+Prepare the pipe before the fitting.
+What is the witness window for?
+To see if the pipe is fully in
+To measure the pressure
+To see the colour of the water
+No pipe in the window, no pressing.
+PEX bends and keeps its shape by itself.
+No: it springs back. Multilayer keeps its shape.
+Why use a conduit in the slab?
+To change the pipe without breaking the floor
+To heat the slab
+For earthing
+It also lets the pipe expand.
+Match each pipe to its joining method.
+PEX
+Sliding sleeve
+Multilayer
+Pressing
+PVC drain
+Gluing
+Each material has its method.
+# cintrer
+Bending a copper pipe
+Bend without crushing: fewer fittings, fewer leaks.
+Annealed or hard
+Annealed (recuit): soft, in coils, easy to bend. Hard (écroui): in straight lengths, needs a machine or heating.
+Heating to dark red makes copper soft: this is called annealing.
+The radius
+With a tool: 3 to 4 times the outside diameter for pipe up to 22 mm.\nBy hand: 7 times.
+Too tight, and the pipe gets crushed.
+Hand or tool
+Small annealed pipes: bending spring or hand bender. Above that: bench bender.
+Marking
+Mark the centre of the bend before bending. Practise on an offcut.
+The bender “eats” a little length.
+Checking
+No kink, no flattening, the right angle on the square.
+A crushed pipe slows the water and breaks one day.
+14 mm pipe, bent by hand. Minimum radius?
+98 mm
+14 mm
+42 mm
+200 mm
+7 × 14 = 98 mm.
+Which copper is easiest to bend?
+Annealed
+Hard
+Chrome-plated
+Annealed = soft.
+A slightly crushed bend is not a problem.
+It slows the water and weakens the pipe.
+Put the bending steps in order.
+Measure and mark
+Place the pipe in the bender
+Bend gently
+Check with the square
+Always mark first.
+# etancheite
+Hemp, PTFE tape, washers: sealing
+One drop per second means thousands of litres a year.
+Two families
+Thread against thread: hemp or PTFE tape.\nFlat face against flat face: flat washer.
+Never use hemp with a flat washer: one gets in the way of the other.
+Hemp
+Roughen the thread a little. Wind in the screwing direction, from the tip inwards. Put the paste on top.
+The wrong way round, it unwinds as you screw.
+PTFE tape
+Same direction. Several turns, pulled tight.
+If you unscrew, even a little, start again.
+The flat washer
+Fibre for hot water, rubber for cold water. Always new, only one, well centred.
+Two washers on top of each other slide and leak.
+Tighten just enough
+Two spanners: one tightens, the other holds. Flat washer: by hand, then about a quarter turn.
+Too tight, and the washer gets crushed.
+A fitting with a nut and a flat face: what do you use?
+A flat washer
+Hemp
+Silicone
+Glue
+The seal is made on the face, not on the thread.
+You wind hemp in the screwing direction.
+Yes, otherwise it comes out.
+It drips at a flat washer. What do you do?
+I change the washer
+I add a second washer
+I tighten as hard as I can
+One new washer, well centred.
+Match each seal to its use.
+Hemp
+Thread against thread
+Fibre washer
+Flat face, hot water
+Silicone
+Around a washbasin
+Silicone is never used on a pressurised joint.
+# calorifuge
+Fixing and insulating pipes
+A well-held, well-covered pipe lasts for years.
+Clips close enough together
+Copper from 10 to 22 mm: 1.25 m at most horizontally, 2.50 m vertically.
+A sagging pipe pulls on its joints.
+Against noise
+Clips with a rubber ring, and a pipe that doesn't touch the partition.
+Insulating hot water
+Foam or wool sleeves: the water stays hot in the pipe.
+Especially in a garage or cellar.
+Insulating cold water
+Against condensation, and against warming up next to a hot pipe.
+Cold water must not get lukewarm: bacteria like that.
+Against frost
+Thick insulation, pipes indoors, and drain them if the house is empty.
+Freezing water swells and splits copper.
+The order of metals
+No galvanised steel after copper in the direction of flow.
+Copper carried by the water eats into the steel.
+Why insulate cold water too?
+Against condensation
+To warm it up
+To raise the pressure
+And so that it stays cold.
+What does water do when it freezes?
+It expands
+It shrinks
+It doesn't change
+That is what splits the pipe.
+You can put galvanised steel after copper.
+No: the steel gets holes. The other way round is possible.
+Vertical 22 mm copper: maximum gap between clips?
+2.50 m
+0.50 m
+1.25 m
+5 m
+2.50 m vertically, 1.25 m horizontally.
+# protection-eau
+Protecting drinking water
+Dirty water must never get back into the water we drink.
+Backflow
+If the pressure drops in the street, the house water can be sucked backwards.
+A hose sitting in a bucket of product… and the product ends up at the tap.
+The air gap
+An empty space between the tap and the highest water level.
+No contact, no backflow. It is the safest protection.
+The check valve
+It lets water through one way only. For small risks.
+The backflow preventer
+It protects against heating water and chemicals. If there is a problem, it empties to the drain.
+If it often drips, it needs checking.
+Dead legs
+A piece of pipe where water never flows. It must be removed.
+Standing water goes bad.
+Water hammer
+Sudden closing: the water bangs. A water hammer arrester softens the shock.
+Often caused by a washing machine or a mixer tap.
+Match each risk to its solution.
+Heating water
+Backflow preventer
+Water hammer
+Arrester
+Filling a tank
+Air gap
+Each risk has its protection.
+What is a dead leg?
+A pipe where water no longer flows
+A broken tap
+A drain pipe
+Cut it off as short as possible.
+You can leave a garden hose sitting in a bucket of product.
+No: the product can be sucked into the drinking water.
+I go “bang” in the pipes.
+I come when you close too fast.
+An arrester calms me down.
+Water hammer
+Backflow
+Thermal expansion
+Cavitation
+Fit an arrester near the appliance.
+# autres-reseaux
+Rainwater, wells and other networks
+Not every pipe carries water you can drink.
+Rainwater
+It is filtered and kept in a tank, away from light. It is used for watering and, depending on the rules, for toilets.
+You don't drink it.
+Two separate networks
+No link between rainwater and drinking water. Topping up is done with an air gap.
+Labelling
+An “eau non potable” (not drinking water) plate at each tap, and marked pipes.
+Whoever comes in ten years must understand.
+The well
+Water from a well is pumped and must be declared. Its quality is not guaranteed.
+Compressed air
+In a garage or workshop. Pressure is often 6 to 8 bar. The water that forms in it is drained off.
+The fire hose reel (RIA)
+A big red hose on a drum, always under pressure.
+Never connect anything else to it.
+You can link rainwater to the drinking water network with a simple valve.
+Never. A valve can leak or be left open.
+What can rainwater be used for?
+Watering the garden
+Drinking
+Washing salad
+It is not drinking water.
+I am red and rolled up.
+I am always under pressure.
+I am taken out when there is a fire.
+The fire hose reel
+The garden hose
+The ventilation duct
+The extinguisher
+In France it is called RIA: robinet d'incendie armé.
+What do you put on a rainwater tap?
+An “eau non potable” plate
+A red sticker
+Nothing
+A child might drink from it.
+# assainissement
+Where does dirty water go?
+Waste water, soil water, rainwater: three families.
+Three waters
+Waste water (eaux usées): shower, sink, basin.\nSoil water (eaux vannes): toilet.\nRainwater (eaux pluviales): roof and terrace.
+The stacks
+One stack for waste water, one for soil water, or a single stack with a system made for it.
+The public sewer
+The house water joins the street. Rainwater often has its own pipe.
+Rain in the sewer makes the treatment plant overflow.
+The septic tank
+With no sewer, a tank keeps the sludge. The water is then cleaned in the ground or a filter.
+In France this is “assainissement non collectif”. The municipality inspects it.
+Fitting rules
+Even slope of at least 1 cm per metre. Three 90° bends at most before the stack. Access caps so you can unblock it.
+Match each water to its source.
+Waste water
+Shower
+Soil water
+Toilet
+Rainwater
+Roof
+Three waters, three names.
+An isolated house with no sewer. What does it need?
+A septic tank
+A simple well
+A fire hose reel
+And treatment after the tank.
+Gutters are always connected to the toilet sewer.
+No: rainwater is usually kept separate.
+What are the caps on a drain for?
+To be able to unblock it
+To let air in
+To measure the slope
+That is where the drain snake goes in.
+# relevage
+When water must go up: lifting stations
+A shower in the basement, lower than the sewer? You need a pump.
+The problem
+Water goes down by itself, but never back up. Below sewer level, you must pump.
+The lifting station
+A tank collects the water. A float rises, the pump starts and sends the water higher up.
+The check valve
+It stops the lifted water from coming back down into the tank.
+Without it, the pump runs non-stop.
+Air
+The tank has a vent up to the roof, otherwise you get smells and poor flow.
+The macerator toilet
+It shreds and pumps into a small pipe. Handy, but noisy, and it needs electricity.
+Only paper goes in it.
+Breakdowns
+Switch off the power, then look: stuck float, blocked pump, jammed check valve.
+Fit a high-level alarm: it warns you before the flood.
+What starts the pump?
+The float
+The thermostat
+The safety valve
+The water rises, and so does the float.
+The pump keeps restarting. First lead?
+The check valve
+The mixer tap
+The expansion vessel
+Water falls back into the tank at every stop.
+You can throw wipes into a macerator toilet.
+No: they jam the blades.
+The station is overflowing. In what order do you act?
+Stop using water
+Switch off the power
+Check the float
+Check the pump and the check valve
+Stop the water, make it safe, then look for the cause.
+# deboucher
+Unblocking a drain
+From the gentlest to the strongest.
+Find where
+One fixture blocked: it is its trap. Several: it is further along. The whole home: it is the stack or outside.
+This question saves you an hour.
+The trap
+Bucket underneath, unscrew the bottom part, clean it, put it back with a clean seal.
+The plunger
+Block the overflow with a cloth, add a little water and pump.
+If you don't block the overflow, air escapes and nothing moves.
+The drain snake
+Push while turning. When it jams, keep turning. Pull out gently and rinse.
+Avoid chemicals
+Chemical drain cleaners burn skin and eyes. Never mix them.
+With bleach, some give off a toxic gas.
+Afterwards
+Run plenty of hot water. Look for the cause: hair, grease, slope, object.
+Only the washbasin is blocked. Where do you look?
+In its trap
+In the street
+In the stack
+The other fixtures drain: the blockage is very close.
+From the gentlest to the strongest.
+Clean the trap
+Use the plunger
+Use the drain snake
+Call the high-pressure truck
+Start with what does the least damage.
+Mixing two drain cleaners works better.
+It is dangerous: toxic gas and splashes.
+Why block the overflow when using the plunger?
+To keep the pressure
+To avoid the smell
+To keep the water hot
+The air would escape through it.
+# wc-poser
+Fitting a floor-standing toilet
+The most common one. An hour and a half when all goes well.
+Check
+Outlet in the wall (horizontal) or in the floor (vertical)? Drain in 100, water supply within reach.
+With the wrong outlet, the toilet won't connect.
+Assemble the cistern
+On the floor: mechanism, seal, screws, float. Tighten by hand, one side then the other.
+Ceramic breaks.
+Dry-fit and mark
+Place the pan, check the level, mark the holes. Watch out for underfloor heating before drilling.
+Connect the drain
+Fit the pan connector with its lip seal, a little lubricant, and push it in.
+Fix it and connect the water
+Screw without forcing, with the washers. Connect the stop valve to the cistern.
+Adjust
+Set the float to the mark. Flush several times and look for leaks. Dual flush: about 3 and 6 litres.
+Put the fitting steps in order.
+Check the outlet
+Fit out the cistern
+Mark and drill
+Push in the drain
+Fix the pan
+Connect the water and test
+Assemble as much as possible on the floor.
+Drain diameter of a toilet?
+100
+32
+40
+50
+It is the biggest in the house.
+You can connect a toilet to a 40 drain.
+No, except with a macerator.
+Before drilling the floor, you mainly check…
+That there is no underfloor heating
+The colour of the tiles
+The water pressure
+One hole in a floor pipe means a big leak.
+# wc-suspendu
+Fitting a wall-hung toilet
+All the weight rests on a hidden metal frame.
+The support frame
+A steel frame with the cistern inside (bâti-support). It carries the pan and the person.
+The plasterboard carries nothing.
+Set the height
+Adjust the feet for a seat at about 40 to 45 cm above the finished floor, 45 to 50 cm for a person with reduced mobility.
+Allow for the thickness of the tiles to come.
+Fix it
+Level, with heavy-duty anchors in the floor and wall.
+It must hold several hundred kilos.
+Connect and test
+Drain, water supply, then several flushes before closing the partition.
+A leak behind tiles is very expensive.
+Cover it
+Moisture-resistant board, tiles. The opening behind the flush plate gives access.
+Hang the pan
+Insulating pad between pan and wall, nuts tightened to the right force, silicone seal around it.
+What carries the weight?
+The support frame
+The plasterboard
+The tiles
+The glue
+It is fixed to the floor and the wall.
+Put the fitting steps in order.
+Adjust and fix the frame
+Connect water and drain
+Test
+Close and tile
+Hang the pan
+Test before closing.
+The height is measured from the finished floor.
+Yes: the tiles change the height.
+How do you reach the mechanism for repairs?
+Through the flush plate
+You must break the wall
+Through the pan
+The plate comes off.
+# baignoire
+Fitting a bath
+Full with someone in it, it weighs over 250 kg.
+Prepare
+Solid, level floor. Supply ready: copper 16×1 at least. Drain in 40 or 50.
+Fit the feet and waste
+On the floor, bath upside down on a blanket. Waste, overflow, trap and seals.
+The overflow prevents a flood if someone forgets the tap.
+Level it
+Put it in place, adjust the feet. The slope to the waste is already in the shape.
+Connect and test
+Fill to the overflow, empty, look underneath.
+The weight of the water moves the joints: test it full.
+Cover it
+Side panel with an access hatch to the trap.
+Without a hatch, you will have to break things to repair.
+The seal
+Apply the silicone with the bath full of water. Empty it once dry.
+It sinks a little under the weight: the seal won't tear.
+Why seal with the bath full?
+So the seal doesn't tear
+To keep it damp
+To save time
+It has already sunk to its lowest.
+What must you never forget in the side panel?
+The access hatch
+The mirror
+The socket
+It gives access to the trap.
+The overflow is connected to the drain.
+Yes, the extra water goes to the sewer.
+Put the fitting steps in order.
+Fit feet and waste
+Place and level
+Connect
+Fill and test
+Fit the panel and seal
+Close only after the test.
+# cuisine
+Kitchen sink, dishwasher and washing machine
+The kitchen: three appliances, one single corner.
+The sink
+Water in copper 14×1 or equivalent, drain in 40. Fit the tap and wastes before installing it.
+The two-inlet trap
+It takes the sink and the dishwasher.
+The machine's hose first rises higher than the trap, otherwise dirty water flows back into it.
+Water supply for machines
+One stop valve per machine, on cold water, 3/4" thread (20/27).
+Washing machine drain
+A standpipe with a trap, and the machine's hose not pushed in too far.
+There must be air around it, otherwise the machine empties itself.
+Test
+Run a short cycle and look under the sink while it drains.
+The pump pushes hard: that is when it leaks.
+Which thread for a washing machine's water supply?
+20/27
+12/17
+15/21
+26/34
+3/4", which is 20/27.
+The washing machine empties while it fills. Why?
+The drain hose is too low
+The water is too hot
+The filter is new
+The water siphons out. The hose must go up high enough.
+The dishwasher can be connected to the sink trap.
+Yes, with a trap that has the right inlet.
+When do you look for leaks most of all?
+While it drains
+With the machine off
+When adding salt
+That is when there is the most water.
+# robinetterie
+Two-handle, mixer and thermostatic taps
+Three taps, three ways to set the temperature.
+The two-handle tap
+Two handles: one hot, one cold. Inside, a headwork with a washer or discs.
+The mixer tap
+A single lever. Inside, a ceramic cartridge.
+Dripping? Change the cartridge, not the tap.
+The thermostatic tap
+You choose the degrees. It keeps the temperature even if someone draws water elsewhere. It stops at 38 °C.
+Very good against burns, especially for children.
+The aerator
+At the end of the spout, it mixes air into the water. It unscrews and is cleaned with vinegar.
+Weak flow? Start with it.
+Change a cartridge
+Turn off the water, remove the lever, unscrew the ring, take out the cartridge. Get the same one, with the same diameter.
+Watch the centre distance
+For a wall tap, the distance between centres is usually 150 mm. Offset connectors let you adjust.
+Match each tap to its phrase.
+Two-handle tap
+Two handles
+Mixer tap
+One lever
+Thermostatic tap
+A chosen temperature
+Three families.
+A mixer tap drips. What do you change?
+The cartridge
+The aerator
+The trap
+It is worn or scaled up.
+Water flows badly at just one tap. First step?
+Clean the aerator
+Change the meter
+Bleed the heating
+Limescale blocks it.
+Put the cartridge change in order.
+Turn off the water
+Remove the lever
+Unscrew the ring
+Change the cartridge
+Put back and test
+Always turn off the water first.
+# pmr
+A bathroom for everyone (PMR)
+Wheelchair, cane, old age: a few centimetres change everything.
+PMR
+Personne à mobilité réduite: a person with reduced mobility. They need room to turn: a 1.50 m circle.
+The toilet
+Seat between 45 and 50 cm. Grab bar beside it, 70 to 80 cm above the floor.
+When it is higher, it is easier to stand up.
+The washbasin
+Empty space below for the knees, trap moved back to the wall, lever tap.
+Insulate the hot pipe: a leg with no feeling can get burned.
+The shower
+Level with the floor, no step, non-slip floor, seat and bar.
+The grab bar
+It must hold an adult's weight: fix it into something solid.
+In a partition, plan the reinforcement before closing.
+Seat height of an accessible toilet?
+45 to 50 cm
+30 to 35 cm
+60 to 70 cm
+To move easily from the wheelchair to the toilet.
+Which tap do you choose?
+With a lever
+With a cross handle
+With a key
+You can open it without closing your fingers.
+A grab bar can be fixed into plain plasterboard.
+No: it needs reinforcement.
+How much space is needed to turn a wheelchair?
+A 1.50 m circle
+A 60 cm circle
+A 3 m circle
+That is the measurement to remember.
+# ecs-types
+Making hot water: instant or stored
+In France, ECS (eau chaude sanitaire) means domestic hot water: the water at your taps.
+Instant
+Water heats when you open the tap. Takes little space, but the flow is limited. Examples: gas boiler, gas water heater.
+Storage
+A cylinder keeps the water hot. Big flow, but it can run out.
+The electric water heater, or “cumulus”, is one of these.
+Micro-storage
+A small reserve in the boiler: hot water arrives faster.
+The heat exchanger
+A coil in a cylinder, or plates. Heating water gives its heat without touching the drinking water.
+Choosing the volume
+Common guide for an electric cylinder: about 50 litres per person. 4 people: about 200 litres.
+It depends on habits: baths or showers.
+The hot water loop
+In a big building, hot water circulates in a loop with a pump.
+It reaches the tap fast and stays hot enough against legionella.
+Match each system to its phrase.
+Instant
+Heats on demand
+Storage
+Keeps it in a cylinder
+Loop
+Hot water circulates
+Three basic ideas.
+A family of 4, electric cylinder. What is the usual volume?
+200 litres
+30 litres
+50 litres
+1,000 litres
+About 50 litres per person.
+In a heat exchanger, heating water mixes with drinking water.
+No: a wall separates them.
+Why loop the hot water in a hotel?
+To get it fast and hot enough
+To lower the pressure
+To filter it
+Without a loop, you would wait a long time.
+# legionelles
+Temperature, burns and legionella
+Too lukewarm: bacteria. Too hot: burns.
+Legionella
+A bacterium that likes still, lukewarm water. You catch it by breathing in droplets, in the shower.
+It causes a serious lung infection.
+In the cylinder
+Over 55 °C at the cylinder outlet, for large volumes.
+At 60 °C, the bacterium dies in about half an hour.
+In the pipes
+At least 50 °C everywhere in the hot water network.
+At the tap
+50 °C at most in the bathroom. 60 °C at most in the kitchen.
+At 60 °C, skin burns badly within seconds.
+How can you do both?
+Keep it hot in the cylinder and mix at the last moment, right by the tap, with a thermostatic mixer.
+After the holidays
+Run the hot water for a few minutes, window open, without breathing the steam.
+Match each place to its temperature.
+Outlet of a large cylinder
+Over 55 °C
+Bathroom tap
+50 °C at most
+Kitchen tap
+60 °C at most
+Hot at the start, mixed at the end.
+Turning the cylinder down to 40 °C is a good way to save energy.
+No: it is legionella's favourite temperature.
+Where do you mix hot and cold water?
+Right by the tap
+At the meter outlet
+In the street
+As little pipe as possible filled with lukewarm water.
+How do you catch legionnaires' disease?
+By breathing in droplets
+By drinking a glass of water
+By touching a tap
+The shower is the risky place.
+# chauffe-eau-pose
+Installing an electric water heater
+From the wall to the first hot bath.
+A water heater means water, electricity and a huge weight. The electrical connection is done with the power off, by a qualified person.
+Choose the place
+Solid load-bearing wall, outside the bathroom zones, with room to change the heating element. Otherwise, a tripod stand.
+A full 200-litre cylinder weighs over 200 kg.
+Shut off and empty the old one
+Switch off the power and check. Close the cold water, open a hot tap, then the drain on the safety group.
+Opening the hot tap lets air in: the cylinder empties.
+Hang it
+Two people or a lifting tool. Nuts and lock nuts.
+Connect the water
+Blue: cold water. Red: hot water. Fit an insulating (dielectric) connector between the cylinder and the copper.
+It stops two metals from eating each other.
+Fit the safety group
+On the cold water, as close as possible to the cylinder, with no valve between the two. Its outlet goes through a trap.
+Fill, then switch on
+Open a hot tap. Fill until water runs without air. Only then switch on the power.
+A heating element switched on in an empty cylinder burns out at once.
+Put the installation steps in order.
+Shut off power and water
+Empty the old one
+Hang the new one
+Connect the water and safety group
+Fill until the air is out
+Switch on the power
+Power always comes last.
+Why fill before switching on?
+To avoid burning the heating element
+To go faster
+To save money
+It needs water to cool it.
+Where does the safety group go?
+On the cold water, against the cylinder
+On the hot water
+Near the meter
+And with no valve between the two.
+The dielectric connector is there to raise the pressure.
+No: it separates two metals to prevent corrosion.
+What colour marks the cold water inlet?
+Blue
+Red
+Green
+Yellow
+Blue: cold. Red: hot.
+# groupe-securite
+The safety group
+It drips? That's normal… as long as it's heating.
+Five functions in one part
+Cold water shut-off, check valve, safety valve, drain, outlet with an air gap.
+The 7 bar safety valve
+Water expands as it heats. At 7 bar, the valve lets a little water out.
+A few litres per heating cycle is normal. Without it, the cylinder could explode.
+Maintenance
+Once a month, open and close the drain for a few seconds.
+Limescale jams it if you never touch it.
+It drips all the time
+Either the mains pressure is too high: fit a pressure reducer. Or it is worn or scaled up: change it.
+Changing it
+Switch off the power, the water, drain a little, unscrew, reseal, refit, refill, check, then switch the power back on.
+At what pressure does the group's valve open?
+7 bar
+1.5 bar
+3 bar
+15 bar
+7 bar for the water heater, often 3 bar for the heating.
+A group that drips while heating is always broken.
+No: water expands and the excess comes out.
+It drips day and night and the pressure is 6 bar. What do you fit?
+A pressure reducer
+A second group
+A plug
+Never block the outlet of a safety group.
+How often should you operate it?
+Once a month
+Once a day
+Every ten years
+Limescale has no time to seize it.
+# adoucisseur
+Limescale and water softeners
+It blocks, it scales up, it costs more.
+Hardness
+It is measured in French degrees (°f). Above 25 to 30 °f, water is hard.
+1 °f = 10 mg of limescale per litre.
+Scale
+It mostly forms when water is heated. It covers the heating element and blocks pipes.
+The hotter it is, the more scale forms.
+How it works
+Water goes through a resin that catches the limescale and gives sodium instead. Salt cleans the resin.
+The setting
+Keep it between 8 and 15 °f.
+Water at 0 °f attacks metals.
+Fitting
+After the meter, with a filter and a bypass. Drain to the sewer with an air gap.
+The bypass lets you repair without cutting the water.
+Maintenance
+Top up the salt, change the filter, disinfect the resin.
+Dirty resin becomes a nest for bacteria.
+What is a softener usually set to?
+8 to 15 °f
+0 °f
+30 to 40 °f
+Soft enough, without being aggressive.
+Your water is at 30 °f. How much limescale per litre?
+300 mg
+3 mg
+30 mg
+3,000 mg
+30 × 10 = 300 mg per litre.
+Scale mostly forms in cold water.
+No: mostly when water is heated.
+You turn me to avoid an appliance.
+I send the water around it.
+Thanks to me, you can repair without cutting the water.
+The bypass
+The check valve
+The filter
+The safety valve
+In French: by-pass or vanne de dérivation.
+# pompage
+Pumps and boosters
+When water isn't strong enough, we help it.
+The booster
+A pump and a tank. It raises the pressure when the mains is too weak.
+The membrane tank
+Water pushes against an air bladder. For a glass of water, the pump doesn't start.
+Deflated tank = a pump that keeps starting.
+The pressure switch
+It starts the pump when the pressure is low and stops it when it is high. Example: 2 and 3.5 bar.
+Surface or submersible pump
+Surface: out of the water, it can suck from about 7 or 8 m. Submersible: at the bottom of the well, it pushes.
+You cannot suck water any higher: that's physics.
+Priming
+Fill the pump and the suction pipe before starting.
+A pump running dry is quickly damaged.
+The pump starts for every glass of water. You check…
+The air pressure in the tank
+The aerator
+The trap
+Without air, it no longer keeps a reserve.
+A 20 m well. Which pump?
+Submersible
+Surface
+Lifting station
+You can only suck from 7 to 8 m.
+A pump can run dry without risk.
+No: water cools and lubricates it.
+Match each part to its job.
+Pressure switch
+Starts and stops
+Tank
+Keeps a reserve
+Foot valve
+Keeps water in the pipe
+The valve saves you from priming every time.
+# fuites
+Finding and fixing a leak
+Stay calm, be methodical, and go for the stop valve first.
+Stop the water
+Close the fixture's valve, or the main stop valve. Switch off the power if water touches sockets.
+The meter test
+Close all the taps and note the meter. Come back an hour later: has it moved? There is a leak.
+The running toilet
+Dry paper at the back of the pan: if it gets wet, it leaks. Clean or change the mechanism's seal, adjust the float.
+It can lose hundreds of litres a day.
+The dripping tap
+Two-handle tap: change the washer or the headwork. Mixer: change the cartridge.
+The pierced pipe
+In an emergency: a repair sleeve. Then cut out the damaged part and replace it.
+Tape is not a repair.
+Tell people
+Take photos and tell the customer to contact their insurer.
+A pipe has just burst. In what order?
+Close the water
+Switch off the power if needed
+Empty the pipe
+Repair
+Turn the water on and check
+First stop the damage.
+All the taps are closed, but the meter is turning. Why?
+There is a leak
+It is normal
+The pressure is good
+Water is going somewhere.
+Which leak is often silent and expensive?
+The toilet cistern
+The radiator
+The aerator
+You can hardly hear it.
+Tape repairs a pipe for good.
+No: you replace the damaged part.
+# panne-chauffe-eau
+No hot water: what to do?
+A water heater has few parts. Check them one by one.
+There is 230 V under the cover. Power off, absence of voltage checked, and only if you are trained and authorised.
+The power
+Breaker, then off-peak contactor. Set it to forced on: it should hum or click.
+The thermostat cut-out
+A small button trips if the water is too hot. You can reset it once. If it trips again, look for the cause.
+Power off and checked before opening the cover.
+The heating element
+It is measured with an ohmmeter, power off. No reading: it is broken.
+The water is lukewarm
+Thermostat badly set, cylinder too small, or scale on the heating element.
+The anode
+A magnesium rod that corrodes instead of the tank. When worn, change it.
+Without an anode, the tank gets holes.
+The water is rusty
+The tank is corroding. If it leaks, the whole cylinder must be changed.
+A pierced tank cannot be repaired.
+No hot water. In what order do you look?
+Check the breaker
+Force the contactor on
+Check the thermostat
+Measure the heating element
+From the simplest to the longest.
+I sacrifice myself for the tank.
+I am made of magnesium.
+I am changed when I am eaten away.
+The anode
+The heating element
+The safety valve
+The waste
+Corrosion attacks me instead of the steel.
+A pierced tank can be fixed with sealant.
+No: you replace the water heater.
+The safety button trips again after a reset. You…
+Look for the cause
+Hold it down with tape
+Turn up the temperature
+Never block a safety device.
+# mise-en-eau
+Commissioning an installation
+Flush, test, check: in that order.
+Check while dry
+All joints made, all caps fitted, taps closed, drains closed.
+Flush
+Run plenty of water, with the aerators removed.
+Swarf and sand block new cartridges.
+The pressure test
+Fill, push the air out, raise the pressure, isolate and watch the gauge.
+Before closing the walls. The needle drops? There is a leak.
+Disinfect if required
+In blocks of flats and public buildings, the pipes are disinfected and the water is analysed.
+Test each fixture
+Flow, temperature, draining, flush. Look under each trap.
+Restarting after an absence
+Open gently, let the air out, run the hot water, check for leaks.
+Put the commissioning steps in order.
+Check the joints
+Flush
+Do the pressure test
+Close the walls
+Test each fixture
+Test before you hide it.
+Why remove the aerators to flush?
+So the dirt comes out
+To heat the water
+To reduce noise
+Otherwise they block straight away.
+During the test, the needle drops. Conclusion?
+There is a leak
+All is well
+The water is cold
+Find it and do the test again.
+You do the pressure test after tiling.
+Before: a hidden leak means breaking everything.
