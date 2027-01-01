@@ -117,7 +117,6 @@ export function Settings() {
     <Choice<Mode> name="mode" legend={t('mode')} value={prefs.mode} options={[['auto', t('modeAuto')], ['light', t('modeLight')], ['dark', t('modeDark')]]} onPick={mode => setPrefs({ mode })} />
     <Choice<Size> name="size" legend={t('size')} value={prefs.size} options={[['normal', t('sizeNormal')], ['grand', t('sizeBig')], ['tres-grand', t('sizeHuge')]]} onPick={size => setPrefs({ size })} />
     <Choice<string> name="lang" legend={t('language')} value={getLocale()} options={langs.map(([id, l]) => [id, `${l.flag} ${l.name}`])} onPick={async id => { await setLocale(id); setPrefs({ locale: id }); }} />
-    {langs.length === 1 && <p class="muted">{t('languageSoon')}</p>}
     <section class="panel"><h2>{t('backupTitle')}</h2><p>{t('backupText')}</p>
       <button type="button" class="btn ghost" onClick={save}>{t('backupSave')}</button>
       <label class="field" for="copie">{t('backupLoad')}</label><input id="copie" type="file" accept=".json,application/json" onChange={e => void load(e.currentTarget)} />

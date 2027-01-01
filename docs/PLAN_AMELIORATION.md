@@ -16,4 +16,3 @@
 | P3 | Schémas à compléter, erreurs à trouver dans un dessin | À faire |
 | P3 | Alléger le premier chargement | À faire |
 | P4 | Soudage, acoustique, démarches administratives | À faire |
-| P4 | Autres langues | En pause, décision du propriétaire |

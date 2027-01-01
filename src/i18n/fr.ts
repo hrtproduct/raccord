@@ -66,7 +66,7 @@ export const ui = typo({
   byTheme: 'Par thème',
   settingsTitle: 'Réglages', mode: 'Couleurs', modeAuto: 'Automatique', modeLight: 'Clair', modeDark: 'Sombre',
   size: 'Taille du texte', sizeNormal: 'Normale', sizeBig: 'Grande', sizeHuge: 'Très grande',
-  language: 'Langue', languageSoon: 'Le français d’abord. Les autres langues arriveront ensuite.',
+  language: 'Langue',
   data: 'Ma progression', dataText: 'Elle est enregistrée sur cet appareil seulement. Si tu effaces les données du navigateur, elle disparaît.',
   reset: 'Tout effacer', resetConfirm: 'Effacer toute ta progression ?', resetText: 'Tes fiches finies et tes erreurs à revoir seront perdues. On ne peut pas revenir en arrière.', resetYes: 'Oui, tout effacer', cancel: 'Annuler', resetDone: 'Ta progression est effacée.',
   aboutTitle: 'À propos',

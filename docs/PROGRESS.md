@@ -14,4 +14,4 @@ Contenu 0.7.0 : 119 fiches, 850 étapes, 676 questions, 164 mots, 17 tableaux, 2
 Suite du travail : `SUIVI_DEVELOPPEMENT.md` et `PLAN_AMELIORATION.md`. Notes : `INVENTAIRE_DES_COURS.md`. Bilan : `AUDIT_FINAL.md`.
 
 ## Idées pour plus tard
-Autres langues (en pause), photos de vrais chantiers, autres métiers du bâtiment, stores.
+Photos de vrais chantiers, autres métiers du bâtiment, stores.

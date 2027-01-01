@@ -3,6 +3,7 @@ Application web de révision du métier de plombier-chauffagiste (plomberie, cha
 
 Avant d'agir, lire `docs/PROGRESS.md`, puis selon le sujet `docs/PROJECT_SPEC.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/DECISIONS.md`. Le référentiel du propriétaire est résumé dans `docs/REFERENTIEL.md`.
 
+- Application en français seulement : ne pas traduire, sauf nouvelle demande du propriétaire.
 - Parler français au propriétaire, sans jargon. Ne jamais masquer une limite ni annoncer un test non exécuté.
 - Un seul type d'utilisateur, pas de compte, aucune donnée envoyée. Ne pas ajouter de rôle ni de compte sans validation.
 - Tout texte affiché vient de `src/i18n/` ou `src/content/`. Étapes de moins de 260 caractères, tutoiement, phrases courtes.
