@@ -11,7 +11,8 @@
 | 2026-12-30 | Compléter le programme au maximum, comme une encyclopédie | Propriétaire |
 | 2026-12-30 | Deux thèmes ajoutés, Ventilation et Bases du métier : ils sont au programme des CAP | Claude |
 | 2027-01-01 | Mise en ligne pour une dizaine d'utilisateurs, avec mises à jour. Pas un lancement grand public | Propriétaire |
-| 2027-01-01 | GitHub Pages (gratuit, HTTPS), site non référencé. L'adresse reste ouverte à qui la connaît | Claude, à confirmer |
+| 2027-01-01 | GitHub Pages (gratuit, HTTPS), site non référencé. L'adresse reste ouverte à qui la connaît | Claude, confirmé par le propriétaire |
+| 2027-01-01 | Dépôt public `hrtproduct/raccord`, sans lien avec les autres projets | Propriétaire |
 
 ## Niveau de vérification des contenus
 - **Documents lus** : calepin CAPEB/FFB/CSTB (diamètres, colliers, dilatation, pente), Cegibat n° 6 (ventouse, gaz, condensats), RAGE PAC (pose, eau, fluide), fiche salle de bain NF C 15-100, référentiel CAP MIT.

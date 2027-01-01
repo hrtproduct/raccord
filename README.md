@@ -1,6 +1,8 @@
 # Raccord (nom provisoire)
 Réviser la théorie du métier de plombier-chauffagiste : fiches illustrées, QCM, devinettes, étapes à remettre en ordre. Gratuit, sans compte, utilisable hors connexion.
 
+Site d'essai : https://hrtproduct.github.io/raccord/
+
 ```
 npm install
 npm run dev            # développement
