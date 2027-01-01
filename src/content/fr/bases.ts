@@ -2,11 +2,11 @@ import { fiche, ordre, paires, q, qui, vf } from '../build';
 
 export const bases = [
   fiche('risques-epi', 'bases', 'Sécurité', 'Les risques du métier et tes protections', 'Brûlure, coupure, chute, courant : chaque danger a sa protection.', ['capmis', 'capmit', 'metier'], [
-    ['Repérer avant de commencer', 'Regarde autour de toi : eau chaude, flamme, câbles, trou, poussière, charge lourde.', 'On prend une minute pour regarder parce que ça évite la plupart des accidents.'],
-    ['Supprimer le danger d’abord', 'L’ordre : supprimer le danger, protéger tout le monde, puis se protéger soi.', 'On protège tout le monde d’abord parce qu’un garde-corps protège toute l’équipe. Un harnais ne protège que toi.'],
+    ['Repérer avant de commencer', 'Regarde autour de toi : eau chaude, flamme, câbles, trou, poussière, charge lourde.', 'On prend une minute pour regarder parce que ça évite la plupart des accidents.', '=flamme:Flamme | eclair:Câble | trou:Trou | poids:Charge lourde'],
+    ['Supprimer le danger d’abord', 'L’ordre : supprimer le danger, protéger tout le monde, puis se protéger soi.', 'On protège tout le monde d’abord parce qu’un garde-corps protège toute l’équipe. Un harnais ne protège que toi.', '=balai:Supprimer le danger > barriere:Protéger tous > casque:Se protéger'],
     ['Les protections de tous les jours', 'Chaussures de sécurité, gants adaptés, lunettes. Casque s’il peut tomber quelque chose.', '+ Ces protections s’appellent des EPI : équipements de protection individuelle.', 'epi', ['lunettes', 'gants', 'chaussures', 'casque']],
-    ['Les protections selon la tâche', 'Meuler : lunettes ou visière, bouchons d’oreilles.\nBraser : gants chaleur, lunettes.\nDécapant ou déboucheur : gants étanches, lunettes.', 'On change de gants selon la tâche parce qu’un gant en tissu laisse passer un produit chimique.'],
-    ['Près d’une perceuse', 'Pas de gants larges, pas de manches qui pendent, pas de collier.', 'On enlève ce qui pend parce que le foret l’attrape, l’enroule et entraîne la main.'],
+    ['Les protections selon la tâche', 'Meuler : lunettes ou visière, bouchons d’oreilles.\nBraser : gants chaleur, lunettes.\nDécapant ou déboucheur : gants étanches, lunettes.', 'On change de gants selon la tâche parce qu’un gant en tissu laisse passer un produit chimique.', '=lunettes:Meuler : lunettes | gantchaleur:Braser : gants chaleur | gantetanche:Décapant : gants étanches'],
+    ['Près d’une perceuse', 'Pas de gants larges, pas de manches qui pendent, pas de collier.', 'On enlève ce qui pend parce que le foret l’attrape, l’enroule et entraîne la main.', '=!gant:Gants larges | !manche:Manches | !collier:Collier'],
   ], [
     paires('Relie chaque danger à sa protection.', [['Étincelles de meule', 'Visière'], ['Bruit', 'Bouchons d’oreilles'], ['Tuyau chaud', 'Gants chaleur'], ['Chute d’objet', 'Casque']], 'Regarde ce qui est menacé : le visage par les étincelles, les oreilles par le bruit, les mains par la chaleur, la tête par une chute.'),
     q('Que veut dire EPI ?', 'Équipement de protection individuelle', ['Entretien périodique des installations', 'Équipe de premiers intervenants'], 'Les EPI protègent la personne qui les porte.'),
@@ -15,9 +15,9 @@ export const bases = [
     q('Tu perces au plafond. Quelle protection en premier ?', 'Les lunettes', ['Le gilet jaune', 'Les genouillères'], 'Les poussières tombent droit dans les yeux.'),
   ]),
   fiche('porter-hauteur', 'bases', 'Sécurité', 'Porter lourd et travailler en hauteur', 'Un ballon, un radiateur, une échelle : ton dos et ta tête sont précieux.', ['capmis', 'metier'], [
-    ['Préparer le trajet', 'Avant de porter : dégage le passage, ouvre les portes, sais où tu poses.', 'On prépare le trajet parce qu’on se blesse surtout quand on est bloqué en route avec la charge.'],
+    ['Préparer le trajet', 'Avant de porter : dégage le passage, ouvre les portes, sais où tu poses.', 'On prépare le trajet parce qu’on se blesse surtout quand on est bloqué en route avec la charge.', '=balai:Dégager > porte:Ouvrir > cible:Savoir où poser'],
     ['Bien soulever', 'Pieds écartés, genoux pliés, dos droit, charge contre toi. Pousse avec les jambes.', 'On pousse avec les jambes parce que les cuisses sont bien plus fortes que le dos.', 'porter', ['mauvais', 'bon']],
-    ['Se faire aider', 'Diable, monte-charge, sangles ou deuxième personne. À deux, une seule voix donne les ordres.'],
+    ['Se faire aider', 'Diable, monte-charge, sangles ou deuxième personne. À deux, une seule voix donne les ordres.', undefined, '=diable:Le diable | deuxpersonnes:À deux'],
     ['L’échelle', 'Elle sert à monter, pas à travailler longtemps. Pose-la sur un sol stable, inclinée, attachée, et qui dépasse en haut.', '+ La règle : le pied à une distance d’un quart de la hauteur.', 'porter', ['echelle']],
     ['L’échafaudage roulant', 'Freins serrés, stabilisateurs sortis, garde-corps en place. Personne dessus quand on le déplace.', undefined, 'porter', ['roues']],
   ], [
@@ -54,9 +54,9 @@ export const bases = [
   fiche('pression-debit', 'bases', 'Calculs et physique', 'Pression et débit : les deux chiffres de l’eau', 'La pression pousse, le débit mesure la quantité. Il ne faut pas les confondre.', ['xpair-formules', 'capmis', 'metier'], [
     ['La pression', 'C’est la force qui pousse l’eau. On la mesure en bar avec un manomètre.', '+ Dans une maison, l’eau froide est souvent réglée vers 3 bar.', 'pression', ['mano']],
     ['10 mètres = 1 bar', 'Une colonne d’eau de 10 m de haut pèse 1 bar. Au 3e étage, tu perds environ 1 bar.', '+ 0,1 bar par mètre de hauteur.', 'pression', ['hauteur']],
-    ['Le débit', 'C’est la quantité d’eau qui passe : litres par minute, ou m³ par heure.\n1 m³ = 1 000 litres.', '+ Mesure-le avec un seau : 10 litres en 1 minute = 10 L/min.'],
-    ['Passer de m³/h à L/min', 'Multiplie par 1 000, puis divise par 60.\n1,2 m³/h = 1 200 L/h = 20 L/min.'],
-    ['Les pertes de charge', 'L’eau frotte dans les tuyaux. Tube fin, long, plein de coudes : elle perd de la pression.', '+ C’est pour ça qu’un tuyau trop fin donne une douche faible, même avec une bonne pression.'],
+    ['Le débit', 'C’est la quantité d’eau qui passe : litres par minute, ou m³ par heure.\n1 m³ = 1 000 litres.', '+ Mesure-le avec un seau : 10 litres en 1 minute = 10 L/min.', '=seau:Litres par minute | cube:1 m³~1 000 litres'],
+    ['Passer de m³/h à L/min', 'Multiplie par 1 000, puis divise par 60.\n1,2 m³/h = 1 200 L/h = 20 L/min.', undefined, '=#1,2 m³/h:Départ > #1 200 L/h:Fois 1 000 > #20 L/min:Divisé par 60'],
+    ['Les pertes de charge', 'L’eau frotte dans les tuyaux. Tube fin, long, plein de coudes : elle perd de la pression.', '+ C’est pour ça qu’un tuyau trop fin donne une douche faible, même avec une bonne pression.', '=mano:Avant > tuyaucoude:Coudes > manobas:Après'],
   ], [
     q('Une cuve est 20 m au-dessus du robinet. Quelle pression en bas ?', '2 bar', ['0,2 bar', '20 bar', '200 bar'], '10 m = 1 bar, donc 20 m = 2 bar.'),
     q('Tu remplis un seau de 10 litres en 30 secondes. Quel débit ?', '20 L/min', ['5 L/min', '10 L/min', '300 L/min'], '10 litres en une demi-minute, donc 20 litres en une minute.'),
@@ -65,11 +65,11 @@ export const bases = [
     q('Qu’est-ce qui augmente les pertes de charge ?', 'Beaucoup de coudes', ['Un tube plus gros', 'Un trajet plus court'], 'Chaque coude freine l’eau.'),
   ]),
   fiche('puissance-chaleur', 'bases', 'Calculs et physique', 'Calculer une puissance de chauffage', 'Une seule formule, et tu comprends les radiateurs, les chaudières et les pompes à chaleur.', ['xpair-formules', 'metier'], [
-    ['Puissance et énergie', 'La puissance (kW), c’est la vitesse. L’énergie (kWh), c’est la quantité.\n2 kW pendant 3 h = 6 kWh.', '+ La facture compte les kWh.'],
+    ['Puissance et énergie', 'La puissance (kW), c’est la vitesse. L’énergie (kWh), c’est la quantité.\n2 kW pendant 3 h = 6 kWh.', '+ La facture compte les kWh.', '=#2 kW:Puissance × #3 h:Temps = #6 kWh:Énergie'],
     ['Le delta T', 'ΔT, c’est la différence entre le départ et le retour.\nDépart 60 °C, retour 45 °C : ΔT = 15.', '+ Un ΔT montre combien de chaleur l’eau a laissée.', 'circuit', ['depart', 'retour']],
-    ['La formule', 'P = 1,16 × Q × ΔT\nP en kW, Q en m³/h, ΔT en °C.', '+ Il faut 1,16 kWh pour chauffer 1 m³ d’eau de 1 °C.'],
-    ['Un exemple', 'Débit 0,5 m³/h, ΔT de 20 °C.\nP = 1,16 × 0,5 × 20 = 11,6 kW.'],
-    ['À l’envers', 'Pour trouver le débit : Q = P ÷ (1,16 × ΔT).\n11,6 kW avec ΔT de 10 : Q = 1 m³/h.', '+ ΔT plus petit = plus de débit. C’est le cas des pompes à chaleur.'],
+    ['La formule', 'P = 1,16 × Q × ΔT\nP en kW, Q en m³/h, ΔT en °C.', '+ Il faut 1,16 kWh pour chauffer 1 m³ d’eau de 1 °C.', '=#P~1,16*Q*ΔT:kW~1,16*m³/h*°C'],
+    ['Un exemple', 'Débit 0,5 m³/h, ΔT de 20 °C.\nP = 1,16 × 0,5 × 20 = 11,6 kW.', undefined, '=#1,16*0,5*20:1,16*débit*ΔT = #11,6 kW:Puissance'],
+    ['À l’envers', 'Pour trouver le débit : Q = P ÷ (1,16 × ΔT).\n11,6 kW avec ΔT de 10 : Q = 1 m³/h.', '+ ΔT plus petit = plus de débit. C’est le cas des pompes à chaleur.', '=#11,6÷(1,16*10):Puissance÷(1,16*ΔT) = #1 m³/h:Débit'],
   ], [
     q('Débit 1 m³/h et ΔT de 10 °C. Quelle puissance ?', '11,6 kW', ['1,16 kW', '10 kW', '116 kW'], '1,16 × 1 × 10 = 11,6 kW.'),
     q('Départ 55 °C, retour 40 °C. Quel est le ΔT ?', '15 °C', ['40 °C', '55 °C', '95 °C'], '55 − 40 = 15.'),
@@ -78,10 +78,10 @@ export const bases = [
     q('Même puissance, ΔT deux fois plus petit. Le débit doit être…', 'Deux fois plus grand', ['Deux fois plus petit', 'Le même'], 'Moins de chaleur par litre, donc il faut plus de litres.'),
   ]),
   fiche('dilatation', 'bases', 'Calculs et physique', 'La dilatation : tout bouge quand ça chauffe', 'Un tuyau qui claque la nuit ? C’est elle.', ['calepin', 'capmis'], [
-    ['Le principe', 'Quand on chauffe, tout s’allonge ou gonfle : le tuyau, et l’eau aussi.'],
-    ['La formule', 'Allongement = coefficient × longueur × écart de température.\nCuivre : 0,017. Multicouche : 0,025. PVC pression : 0,080. PER : 0,150.', '+ En mm, pour chaque mètre et chaque degré.'],
-    ['Un exemple', 'PER de 10 m, eau qui passe de 0 à 35 °C :\n0,150 × 10 × 35 = 52,5 mm. Plus de 5 cm !'],
-    ['Laisser bouger', 'Mets des fourreaux dans les murs, des colliers qui laissent glisser, et une lyre ou un coude libre sur les longues lignes.', 'On laisse du jeu parce qu’un tube bloqué se tord, claque ou casse en chauffant.'],
+    ['Le principe', 'Quand on chauffe, tout s’allonge ou gonfle : le tuyau, et l’eau aussi.', undefined, '=tuyaucourt:Froid : court > tuyaulong:Chaud : plus long'],
+    ['La formule', 'Allongement = coefficient × longueur × écart de température.\nCuivre : 0,017. Multicouche : 0,025. PVC pression : 0,080. PER : 0,150.', '+ En mm, pour chaque mètre et chaque degré.', '=#0,017:Cuivre | #0,025:Multicouche | #0,080:PVC | #0,150:PER'],
+    ['Un exemple', 'PER de 10 m, eau qui passe de 0 à 35 °C :\n0,150 × 10 × 35 = 52,5 mm. Plus de 5 cm !', undefined, '=#0,150*10*35:Coefficient*longueur*écart = #52,5 mm:Allongement'],
+    ['Laisser bouger', 'Mets des fourreaux dans les murs, des colliers qui laissent glisser, et une lyre ou un coude libre sur les longues lignes.', 'On laisse du jeu parce qu’un tube bloqué se tord, claque ou casse en chauffant.', '=fourreau:Fourreau | collierlibre:Collier qui glisse | lyre:Lyre'],
     ['L’eau gonfle aussi', 'C’est pour ça qu’il y a un vase d’expansion au chauffage et un groupe de sécurité au chauffe-eau.', 'Il faut de la place parce que l’eau ne se comprime pas. Enfermée, elle fait monter la pression très vite.', 'circuit', ['vase']],
   ], [
     q('Cuivre de 10 m, écart de 50 °C. De combien s’allonge-t-il ?', '8,5 mm', ['0,85 mm', '85 mm', '850 mm'], '0,017 × 10 × 50 = 8,5 mm.'),
@@ -91,9 +91,9 @@ export const bases = [
   ]),
   fiche('lire-plan', 'bases', 'Plans et chantier', 'Lire un plan et une échelle', 'Un plan est une carte. Avec l’échelle, tu retrouves les vraies mesures.', ['capmis', 'capmit', 'metier'], [
     ['Vue de dessus, coupe, façade', 'Plan : on regarde de dessus, le toit enlevé.\nCoupe : on tranche la maison en deux.\nFaçade : on la regarde de face.', '+ Les hauteurs se lisent sur la coupe.', 'plan', ['dessus', 'coupe', 'facade']],
-    ['L’échelle', 'Au 1/50, 1 cm sur le plan = 50 cm en vrai.\nAu 1/100, 1 cm = 1 m.\nAu 1/20, 1 cm = 20 cm.', '+ Plus le deuxième chiffre est petit, plus c’est détaillé.'],
-    ['Calculer une vraie mesure', 'Mesure sur le plan × échelle.\n6 cm au 1/50 : 6 × 50 = 300 cm, donc 3 m.'],
-    ['Les cotes d’abord', 'Un chiffre écrit sur le plan passe avant ta règle.', 'La cote passe avant parce qu’une photocopie peut être réduite. Ta règle se trompe alors, pas la cote.'],
+    ['L’échelle', 'Au 1/50, 1 cm sur le plan = 50 cm en vrai.\nAu 1/100, 1 cm = 1 m.\nAu 1/20, 1 cm = 20 cm.', '+ Plus le deuxième chiffre est petit, plus c’est détaillé.', '=#1 cm:Sur le plan > #50 cm:En vrai, au 1/50'],
+    ['Calculer une vraie mesure', 'Mesure sur le plan × échelle.\n6 cm au 1/50 : 6 × 50 = 300 cm, donc 3 m.', undefined, '=regle:6 cm × #50:Échelle = #300 cm:Donc 3 m en vrai'],
+    ['Les cotes d’abord', 'Un chiffre écrit sur le plan passe avant ta règle.', 'La cote passe avant parce qu’une photocopie peut être réduite. Ta règle se trompe alors, pas la cote.', '=^cote:Le chiffre écrit | !regle:Ta règle'],
     ['Le cartouche', 'C’est le cadre en bas : nom du projet, échelle, date, version.', 'On regarde la version parce que travailler sur un vieux plan oblige à tout refaire.', 'plan', ['cartouche']],
   ], [
     q('4 cm sur un plan au 1/50. En vrai ?', '2 m', ['50 cm', '4 m', '20 m'], '4 × 50 = 200 cm = 2 m.'),
@@ -103,12 +103,12 @@ export const bases = [
     q('Où trouves-tu la date et la version du plan ?', 'Dans le cartouche', ['Dans la coupe', 'Sur la façade'], 'Toujours vérifier la version avant de commencer.'),
   ]),
   fiche('symboles', 'bases', 'Plans et chantier', 'Les symboles des schémas hydrauliques', 'Un schéma remplace dix pages. Voici l’alphabet.', ['capmis', 'capmit', 'metier'], [
-    ['À quoi sert un schéma', 'Il montre qui est relié à qui, et dans quel sens. Il ne montre pas les vraies distances.'],
+    ['À quoi sert un schéma', 'Il montre qui est relié à qui, et dans quel sens. Il ne montre pas les vraies distances.', undefined, 'circuit'],
     ['La vanne', 'Deux triangles qui se touchent par la pointe.', 'On la dessine comme ça parce que les deux pointes montrent le passage qui se ferme au milieu.', 'symboles', ['vanne']],
     ['Le clapet anti-retour', 'Il laisse passer l’eau dans un seul sens. Une flèche ou un triangle montre ce sens.', '+ Monté à l’envers, il bloque tout.', 'symboles', ['clapet']],
     ['La pompe', 'Un cercle avec un triangle dedans. La pointe donne le sens de l’eau.', undefined, 'symboles', ['pompe']],
     ['Soupape, vase, manomètre', 'La soupape a un ressort. Le vase est un cercle coupé par sa membrane. Le manomètre est un cercle avec une aiguille.', undefined, 'symboles', ['soupape', 'vase', 'mano']],
-    ['Les couleurs', 'Rouge : départ ou eau chaude. Bleu : retour ou eau froide.', '+ Regarde toujours la légende : chaque bureau a ses habitudes.'],
+    ['Les couleurs', 'Rouge : départ ou eau chaude. Bleu : retour ou eau froide.', '+ Regarde toujours la légende : chaque bureau a ses habitudes.', 'circuit', ['depart', 'retour']],
   ], [
     paires('Relie chaque symbole à son nom.', [['Deux triangles pointe à pointe', 'Vanne'], ['Cercle avec un triangle', 'Pompe'], ['Cercle avec une aiguille', 'Manomètre'], ['Cercle coupé en deux', 'Vase d’expansion']], 'Les deux pointes se ferment : vanne. Le triangle montre le sens : pompe. L’aiguille mesure : manomètre. Le trait au milieu est la membrane : vase.'),
     vf('Sur un schéma, les distances sont exactes.', false, 'Non : pour les distances, il faut le plan.'),
@@ -130,11 +130,11 @@ export const bases = [
   ]),
   fiche('outillage', 'bases', 'Plans et chantier', 'La caisse à outils du plombier-chauffagiste', 'Le bon outil fait la moitié du travail.', ['metier'], [
     ['Serrer', 'Clé plate ou à molette pour les écrous. Clé à griffe pour les tubes en acier. Pince multiprise pour dépanner.', 'On choisit bien sa clé parce qu’une clé à griffe marque le métal : jamais sur du chrome.', 'cles', ['plate', 'molette', 'griffe', 'multiprise']],
-    ['Couper', 'Coupe-tube pour le cuivre, pince coupe-tube pour PER et multicouche, scie à guide pour le PVC.', 'On prend le bon outil pour couper droit : une coupe droite donne un joint qui tient.'],
-    ['Former', 'Cintreuse pour plier, matrice et toupie pour les collets, ébavureur pour nettoyer, calibreur pour redonner la forme ronde.'],
-    ['Assembler', 'Chalumeau pour braser, pince à sertir pour sertir, pince à glissement pour le PER.', '+ La mâchoire doit être celle de la marque et du diamètre.'],
-    ['Mesurer et tracer', 'Mètre, niveau, laser, équerre, crayon. Manomètre pour la pression, thermomètre pour la température.'],
-    ['Entretenir', 'Nettoie, range, change ce qui est cassé. Un câble électrique abîmé : on ne l’utilise plus.'],
+    ['Couper', 'Coupe-tube pour le cuivre, pince coupe-tube pour PER et multicouche, scie à guide pour le PVC.', 'On prend le bon outil pour couper droit : une coupe droite donne un joint qui tient.', '=coupetube:Cuivre | pincecoupe:PER et multicouche | scie:PVC'],
+    ['Former', 'Cintreuse pour plier, matrice et toupie pour les collets, ébavureur pour nettoyer, calibreur pour redonner la forme ronde.', undefined, '=cintreuse:Plier | toupie:Collet | ebavureur:Nettoyer | calibreur:Arrondir'],
+    ['Assembler', 'Chalumeau pour braser, pince à sertir pour sertir, pince à glissement pour le PER.', '+ La mâchoire doit être celle de la marque et du diamètre.', '=chalumeau:Braser | pincesertir:Sertir | pinceglisse:Glissement'],
+    ['Mesurer et tracer', 'Mètre, niveau, laser, équerre, crayon. Manomètre pour la pression, thermomètre pour la température.', undefined, '=metre:Mètre | niveau:Niveau | equerre:Équerre | mano:Manomètre'],
+    ['Entretenir', 'Nettoie, range, change ce qui est cassé. Un câble électrique abîmé : on ne l’utilise plus.', undefined, '=chiffon:Nettoyer > !filcoupe:Abîmé : ne plus utiliser'],
   ], [
     paires('Relie chaque outil à son travail.', [['Coupe-tube', 'Couper le cuivre'], ['Cintreuse', 'Plier un tube'], ['Clé à griffe', 'Tenir un tube acier'], ['Niveau', 'Poser droit']], 'Le nom dit souvent le travail : coupe-tube, cintreuse. La clé à griffe mord l’acier. Le niveau montre si c’est droit.'),
     vf('On peut serrer un robinet chromé avec une clé à griffe.', false, 'Non : elle raye. On prend une clé plate ou à molette, avec un chiffon.'),
@@ -142,11 +142,11 @@ export const bases = [
     q('Le câble de ta perceuse est ouvert. Que fais-tu ?', 'Je ne l’utilise plus', ['Je mets du scotch', 'Je fais attention'], 'Risque d’électrocution : l’outil part en réparation.'),
   ]),
   fiche('murs-fixations', 'bases', 'Plans et chantier', 'Reconnaître un mur et choisir la fixation', 'Un chauffe-eau plein pèse plus de 200 kg. La cheville compte.', ['calepin', 'capmis', 'metier'], [
-    ['Taper pour savoir', 'Son plein : béton ou brique pleine. Son creux : plaque de plâtre, brique creuse ou parpaing.', '+ La poussière aide aussi : grise = béton, rouge = brique, blanche = plâtre.'],
+    ['Taper pour savoir', 'Son plein : béton ou brique pleine. Son creux : plaque de plâtre, brique creuse ou parpaing.', '+ La poussière aide aussi : grise = béton, rouge = brique, blanche = plâtre.', '=murplein:Son plein | murcreux:Son creux'],
     ['Béton et mur plein', 'Cheville à expansion ou goujon. Perceuse à percussion.', 'On enlève la poussière du trou parce qu’elle fait glisser la cheville.', 'chevilles', ['trou', 'beton']],
     ['Brique creuse', 'Cheville longue ou scellement chimique avec tamis.', 'On choisit la résine parce qu’elle remplit les vides de la brique et tient partout.', 'chevilles', ['brique']],
     ['Plaque de plâtre', 'Cheville métallique à expansion pour du léger. Pour du lourd : renfort en bois ou bâti, prévu avant de fermer la cloison.', 'On ajoute un renfort parce que la plaque seule ne tient ni un chauffe-eau ni un WC suspendu.', 'chevilles', ['plaque']],
-    ['Mur porteur', 'Il tient la maison. On ne fait pas de saignée ni de gros trou sans accord.', '+ Dans une cloison en carreaux de plâtre de 70 mm, une saignée horizontale ne dépasse pas 40 cm.'],
+    ['Mur porteur', 'Il tient la maison. On ne fait pas de saignée ni de gros trou sans accord.', '+ Dans une cloison en carreaux de plâtre de 70 mm, une saignée horizontale ne dépasse pas 40 cm.', '=!saignee:Pas de saignée sans accord'],
   ], [
     paires('Relie chaque support à sa fixation.', [['Béton', 'Goujon'], ['Brique creuse', 'Scellement chimique'], ['Plaque de plâtre', 'Cheville métallique à expansion']], 'Le béton plein retient un goujon qui s’écarte. Dans la brique creuse, la résine remplit les vides. Sur le plâtre, la cheville s’ouvre derrière.'),
     q('Tu perces et il sort une poussière rouge. C’est…', 'De la brique', ['Du béton', 'Du plâtre'], 'Rouge = brique, grise = béton, blanche = plâtre.'),

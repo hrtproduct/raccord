@@ -15,6 +15,8 @@ export interface Step {
   /** Conseil ou information, quand ce n'est pas une raison. Dans les fiches, on l'écrit à la place du pourquoi en commençant par « + ». */
   tip?: string;
   fig?: FigName;
+  /** Bande de petits dessins propre à l'étape (voir lib/scene.ts). Dans les fiches courtes, on l'écrit à la place de `fig` en commençant par « = ». */
+  scene?: string;
   /** Repères du schéma à mettre en avant. */
   hl?: string[];
 }

@@ -1,4 +1,6 @@
 # Historique
+## 0.6.0 (2027-01-01)
+Un dessin pour chaque étape : les 228 étapes sans image en ont un (226 petites bandes dessinées, 2 schémas existants). Un test refuse maintenant une étape sans dessin.
 ## 0.5.0 (2027-01-01)
 22 nouveaux schémas pour les 11 dernières fiches qui n’en avaient pas. Chaque fiche a maintenant au moins un schéma.
 ## 0.4.0 (2027-01-01)

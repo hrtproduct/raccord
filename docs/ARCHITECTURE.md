@@ -6,7 +6,7 @@ Application web statique installable (PWA) : Vite, TypeScript strict, Preact. Pa
 | `src/lib` | logique pure : séries, révision espacée, sauvegarde, progression |
 | `src/content/fr` | fiches, exercices, lexique, légendes des schémas |
 | `src/i18n` | textes d'interface, choix de langue, pluriels, typographie |
-| `src/ui` | composants : exercices, 77 schémas SVG, tuyau de progression, lecture à voix haute |
+| `src/ui` | composants : exercices, 77 schémas SVG (`figures.tsx`), bandes dessinées (`strip.tsx`, petits dessins dans `pictos.ts`, écriture expliquée dans `lib/scene.ts`), tuyau de progression, lecture à voix haute |
 | `src/pages` | écrans ; `src/main.tsx` gère les adresses en `#` |
 | `scripts` | service worker, version en une page, icônes |
 

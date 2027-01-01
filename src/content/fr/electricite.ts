@@ -13,7 +13,7 @@ export const electricite: Lesson[] = [
       { title: 'Condamner', fig: 'tableau', hl: ['cadenas'], text: 'Bloque le disjoncteur avec un cadenas et une pancarte. Garde la clé sur toi.', why: 'On met un cadenas parce que quelqu’un pourrait rallumer sans savoir que tu travailles.' },
       { title: 'Identifier', fig: 'tableau', hl: ['disjoncteur'], text: 'Assure-toi que tu as coupé le bon circuit : repères, schéma, étiquettes.', why: 'On vérifie que c’est le bon circuit parce que les étiquettes du tableau sont parfois fausses.' },
       { title: 'Vérifier l’absence de tension', fig: 'tableau', hl: ['vat'], text: 'Mesure avec un VAT, à l’endroit où tu travailles, entre tous les fils. Teste l’appareil avant et après.', why: 'On teste le VAT avant et après parce qu’un VAT en panne n’affiche rien… exactement comme un circuit coupé.' },
-      { title: 'Rallumer proprement', text: 'Quand c’est fini : range, préviens tout le monde, retire le cadenas, puis remets le courant.', why: '+ Celui qui a posé le cadenas est celui qui l’enlève.' },
+      { title: 'Rallumer proprement', scene: 'bulle:Prévenir > cadenas:Retirer le cadenas > disjon:Remettre', text: 'Quand c’est fini : range, préviens tout le monde, retire le cadenas, puis remets le courant.', why: '+ Celui qui a posé le cadenas est celui qui l’enlève.' },
     ],
     exercises: [
       { id: 'el-1', type: 'ordre', q: 'Remets les quatre gestes dans l’ordre.', items: ['Séparer', 'Condamner', 'Identifier', 'Vérifier l’absence de tension'], explain: 'Séparer, condamner, identifier, vérifier : S-C-I-V.' },
@@ -30,9 +30,9 @@ export const electricite: Lesson[] = [
     safety: ELEC, sources: ['engie', 'legrand', 'metier'],
     steps: [
       { title: 'Les couleurs', fig: 'tableau', hl: ['terre', 'neutre', 'phase'], text: 'Vert et jaune : la terre, toujours.\nBleu : le neutre.\nRouge, marron ou noir : la phase.', why: '+ Dans une vieille maison, les couleurs peuvent mentir. On vérifie toujours.' },
-      { title: 'La section', text: 'C’est la surface de cuivre, en mm². Plus l’appareil est puissant, plus le fil est gros.', why: 'On grossit le fil parce qu’un fil trop fin chauffe et peut mettre le feu.' },
+      { title: 'La section', scene: 'filfin:1,5 mm² | filmoyen:2,5 mm² | filgros:6 mm²', text: 'C’est la surface de cuivre, en mm². Plus l’appareil est puissant, plus le fil est gros.', why: 'On grossit le fil parce qu’un fil trop fin chauffe et peut mettre le feu.' },
       { title: 'Trois couples à retenir', fig: 'tableau', hl: ['disjoncteur'], text: '1,5 mm² → 16 A maximum.\n2,5 mm² → 20 A maximum.\n6 mm² → 32 A maximum.', why: 'On respecte ces couples parce que le disjoncteur protège le fil. S’il est trop fort, le fil brûle avant qu’il coupe.' },
-      { title: 'Le chauffe-eau', text: 'Il a son propre circuit : 2,5 mm² et 20 A. On l’appelle un circuit dédié.', why: 'On lui donne son propre circuit parce qu’il consomme beaucoup, et longtemps.' },
+      { title: 'Le chauffe-eau', scene: 'disjon:20 A > filmoyen:2,5 mm² > ballon:Pour lui seul', text: 'Il a son propre circuit : 2,5 mm² et 20 A. On l’appelle un circuit dédié.', why: 'On lui donne son propre circuit parce qu’il consomme beaucoup, et longtemps.' },
       { title: 'Le différentiel 30 mA', fig: 'tableau', hl: ['ddr'], text: 'Il compare le courant qui part et celui qui revient. S’il en manque, il coupe.', why: 'S’il manque du courant au retour, il passe peut-être par quelqu’un : il faut couper tout de suite. Le disjoncteur protège les fils, le différentiel protège les gens.' },
     ],
     exercises: [
@@ -53,7 +53,7 @@ export const electricite: Lesson[] = [
       { title: 'Volume 1 : au-dessus', fig: 'volumes', hl: ['v1'], text: 'Il monte à 2,25 m au-dessus du fond de la baignoire ou du receveur.' },
       { title: 'Volume 2 : 60 cm autour', fig: 'volumes', hl: ['v2'], text: 'C’est une bande de 60 cm autour du volume 1. On y met du matériel de classe II protégé par un différentiel 30 mA.', why: '+ Classe II = double isolation. Son symbole : un carré dans un carré.' },
       { title: 'Hors volumes', fig: 'volumes', hl: ['hv'], text: 'Plus loin, les prises sont permises, protégées par un différentiel 30 mA.', why: '+ Le chauffe-eau à ballon se place ici, hors volumes.' },
-      { title: 'Le code IP', text: 'IPX4, IPX5, IPX7 : plus le dernier chiffre est grand, mieux l’appareil résiste à l’eau. Volume 0 : IPX7. Volume 2 : IPX4 au moins.' },
+      { title: 'Le code IP', scene: 'ip4:IPX4 : gouttes | ip5:IPX5 : jets | ip7:IPX7 : sous l’eau', text: 'IPX4, IPX5, IPX7 : plus le dernier chiffre est grand, mieux l’appareil résiste à l’eau. Volume 0 : IPX7. Volume 2 : IPX4 au moins.' },
     ],
     exercises: [
       { id: 'sb-1', type: 'paires', q: 'Relie chaque volume à sa place.', pairs: [['Volume 0', 'Dans la baignoire'], ['Volume 1', 'Au-dessus, jusqu’à 2,25 m'], ['Volume 2', '60 cm autour'], ['Hors volumes', 'Plus loin']], explain: 'Du plus dangereux (0) au moins dangereux (hors volumes).' },

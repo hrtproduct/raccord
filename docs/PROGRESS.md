@@ -7,7 +7,7 @@
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
-Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux, 77 schémas. Chaque fiche a au moins un schéma.
+Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux, 77 schémas et 226 petites bandes dessinées. Chaque étape a un dessin. Les dessins sont simplifiés, pas à l’échelle, et n’ont pas été relus par un professionnel.
 
 | Thème | Fiches |
 |---|---|

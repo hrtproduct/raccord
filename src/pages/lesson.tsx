@@ -6,6 +6,7 @@ import { statusOf } from '../lib/progress';
 import { getContent, t } from '../i18n';
 import { ExerciseCard } from '../ui/exercise';
 import { Figure } from '../ui/figures';
+import { Strip } from '../ui/strip';
 import { Icon } from '../ui/icons';
 import { Listen } from '../ui/listen';
 import { Pipe } from '../ui/pipe';
@@ -94,7 +95,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
       <article class="step">
         <TopBar to={exit} value={i + 1} max={n} label={t('stepOf', { i: i + 1, n })} />
         <h1 ref={title} tabIndex={-1}>{s.title}</h1>
-        {s.fig && <Figure name={s.fig} hl={s.hl} />}
+        {s.fig && <Figure name={s.fig} hl={s.hl} />}{s.scene && <Strip value={s.scene} />}
         <p class="body">{s.text}</p>
         {s.why && <div class="why"><h2>{t('why')}</h2><p>{s.why}</p></div>}
         {s.tip && <div class="why"><h2>{t('tip')}</h2><p>{s.tip}</p></div>}

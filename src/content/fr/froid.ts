@@ -14,7 +14,7 @@ export const froid: Lesson[] = [
       { title: '2. Le compresseur', fig: 'cycle', hl: ['compresseur'], text: 'Il écrase le gaz. La pression monte, la température aussi.', why: '+ Comme une pompe à vélo qui chauffe. C’est lui qui consomme le plus d’électricité.' },
       { title: '3. Le condenseur', fig: 'cycle', hl: ['condenseur'], text: 'Le gaz très chaud donne sa chaleur à l’eau du chauffage. Il redevient liquide.' },
       { title: '4. Le détendeur', fig: 'cycle', hl: ['detendeur'], text: 'Il fait chuter la pression. Le fluide redevient très froid, et ça recommence.' },
-      { title: 'Le COP', text: 'COP = chaleur donnée ÷ électricité consommée.\nAvec 1 kWh d’électricité et 3 kWh de chaleur, le COP est de 3.', why: '+ Plus il fait froid dehors, plus le COP baisse.' },
+      { title: 'Le COP', scene: '#3 kWh:Chaleur donnée ÷ #1 kWh:Électricité = #COP 3:Résultat', text: 'COP = chaleur donnée ÷ électricité consommée.\nAvec 1 kWh d’électricité et 3 kWh de chaleur, le COP est de 3.', why: '+ Plus il fait froid dehors, plus le COP baisse.' },
     ],
     exercises: [
       { id: 'pc-1', type: 'ordre', q: 'Suis le fluide, en partant de dehors.', items: ['Évaporateur', 'Compresseur', 'Condenseur', 'Détendeur'], explain: 'Évaporateur, compresseur, condenseur, détendeur, et on recommence.' },
@@ -56,7 +56,7 @@ export const froid: Lesson[] = [
       { title: 'Percer et évacuer l’eau', fig: 'split', hl: ['condensats'], text: 'Perce le mur en penchant un peu vers dehors. Le tuyau des condensats descend tout du long, environ 2 cm par mètre.', why: 'Il faut une pente parce que l’air chaud laisse de l’eau sur l’évaporateur froid. Sans pente, cette eau coule dans la pièce.' },
       { title: 'Les liaisons frigorifiques', fig: 'split', hl: ['liaisons'], text: 'Deux tubes de cuivre « qualité froid », isolés chacun. On ne les plie pas trop court et on garde les bouts bouchés.', why: 'On garde les bouts bouchés parce que la poussière et l’humidité cassent le compresseur.' },
       { title: 'Tirage au vide', fig: 'split', hl: ['exterieure'], text: 'La personne attestée tire au vide, contrôle que le vide tient, puis ouvre les vannes pour libérer le fluide.', why: '+ Si le vide ne tient pas, il y a une fuite.' },
-      { title: 'Essai et entretien', text: 'Lance le froid, contrôle l’écoulement de l’eau et le bruit. Montre au client comment laver les filtres.', why: 'On lave les filtres parce qu’un filtre sale donne moins de froid et consomme plus d’électricité.' },
+      { title: 'Essai et entretien', scene: 'climmur:Lancer le froid > siphon:L’eau s’écoule ? > filtreair:Montrer les filtres', text: 'Lance le froid, contrôle l’écoulement de l’eau et le bruit. Montre au client comment laver les filtres.', why: 'On lave les filtres parce qu’un filtre sale donne moins de froid et consomme plus d’électricité.' },
     ],
     exercises: [
       { id: 'cl-1', type: 'qcm', q: 'En été, où est l’évaporateur ?', good: 'Dans la pièce', bad: ['Dehors', 'Dans le tableau', 'Dans la chaudière'], explain: 'Il prend la chaleur là où on veut du froid : dans la pièce.' },

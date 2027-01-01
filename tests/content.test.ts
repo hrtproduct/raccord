@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { all, content } from '../src/content/fr';
 import { ui } from '../src/i18n/fr';
+import { layout, parseScene } from '../src/lib/scene';
+import { pictos } from '../src/ui/pictos';
 
 const { lessons, themes, sources, figs, terms, memos } = content;
 const exercises = lessons.flatMap(l => l.exercises);
@@ -16,8 +18,8 @@ describe('contenus', () => {
   it.each(lessons.map(l => [l.id, l] as const))('%s est complète', (_, l) => {
     expect(l.steps.length).toBeGreaterThanOrEqual(4); expect(l.exercises.length).toBeGreaterThanOrEqual(4);
     expect(l.sources.length).toBeGreaterThan(0); for (const s of l.sources) expect(sources[s], s).toBeDefined();
-    expect(l.steps.some(s => s.fig), 'une fiche a au moins un schéma').toBe(true);
     for (const s of l.steps) {
+      expect(!!s.fig !== !!s.scene, `${s.title} : un dessin, et un seul`).toBe(true);
       expect(s.text.length, s.title).toBeLessThan(260); // étapes courtes : c'est une règle du produit
       if (s.fig) for (const h of s.hl ?? []) expect(figs[s.fig].labels[h], `${s.fig}.${h}`).toBeDefined();
     }
@@ -41,6 +43,18 @@ describe('contenus', () => {
   it('sépare les raisons des conseils', () => { for (const s of lessons.flatMap(l => l.steps)) { expect(s.why && s.tip, s.title).toBeFalsy(); expect(s.why ?? s.tip ?? '').not.toMatch(/^\+/); } });
   it('met un avertissement sur le gaz, l’électricité et les fluides', () => {
     for (const l of lessons) if (l.theme === 'electricite' || /^chaudiere|^pac-(pose|entretien)|^clim|^cet$|^dudgeon|^fluides|^combustion|^reseau-gaz|^entretien-chaudiere|^panne-chauff|^chauffe-eau-pose|^ventilation-gaz|^amiante|^poele/.test(l.id)) expect(l.safety, l.id).toBeTruthy();
+  });
+  it('lit l’écriture des bandes', () => {
+    expect(parseScene('!gant:Gants > #6*8:Total')).toEqual({ cells: [{ icon: 'gant', label: 'Gants', mark: 'no' }, { icon: '', text: '6 × 8', label: 'Total', mark: undefined }], ops: ['>'] });
+  });
+  it('compose des bandes lisibles, avec des dessins qui existent', () => {
+    for (const s of lessons.flatMap(l => l.steps)) {
+      if (!s.scene) continue;
+      const scene = parseScene(s.scene), { w, boxes } = layout(scene);
+      expect(scene.cells.length, s.scene).toBeLessThanOrEqual(4);
+      for (const c of scene.cells) { expect(c.label, s.scene).not.toBe(''); if (!c.text) expect(pictos[c.icon], `${s.scene} → ${c.icon}`).toBeDefined(); }
+      for (const b of boxes) { expect(b.lines.length, s.scene).toBeLessThanOrEqual(4); for (const x of b.lines) expect(x.length, `${s.scene} → ${x}`).toBeLessThanOrEqual(Math.ceil(w / 7.4)); }
+    }
   });
   it('dessine chaque repère mis en avant', () => {
     const src = readFileSync('src/ui/figures.tsx', 'utf8');
@@ -70,7 +84,7 @@ describe('calculs enseignés', () => {
 
 describe('traductions', () => {
   it('n’a aucune clé inutilisée ni texte vide', () => {
-    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'ui/exercise.tsx', 'ui/listen.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
+    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'ui/exercise.tsx', 'ui/listen.tsx', 'ui/strip.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
     const parVariable = ['todo', 'doing', 'done']; // appelées par t(état)
     for (const [k, v] of Object.entries(ui)) { if (parVariable.includes(k)) continue; expect(JSON.stringify(v).length, k).toBeGreaterThan(3); expect(code.includes(`'${k}'`), `clé inutilisée : ${k}`).toBe(true); }
   });
