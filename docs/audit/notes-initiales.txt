@@ -1,0 +1,98 @@
+# id|exactitude/25,métier/20,pédagogie/15,pratique/10,dessins/10,exercices/10,sécurité/10|défaut ou superficialité|manque principal
+tubes-raccords|21,15,12,4,7,7,8|Filetage appris par cœur, sans méthode de mesure|Mesurer un filetage inconnu, tubes acier et inox, PN
+cuivre-assembler|21,16,12,6,8,7,8|Brasure forte citée en une ligne|Brasure forte, métaux d’apport, défauts d’une brasure ratée
+per-multicouche|21,16,12,5,7,6,7|Rien sur la profondeur d’emboîture ni les profils de mâchoire|Profils de sertissage, température maximale, lumière du jour
+cintrer|21,15,11,6,8,6,7|Rayon donné sans dire où on le mesure|Longueur développée, lien avec le calcul
+cintrage-formes|21,16,13,6,9,7,7|Juste mais descriptif|Choisir la forme selon le chantier
+cintrage-outils|20,16,12,6,8,7,7|Retour élastique non chiffré|Réglage et contrôle de l’outil
+cintrer-90|22,17,13,8,9,8,7|Bonne fiche, aucune donnée variable|Exercices à valeurs tirées au hasard
+cintrer-baionnette|22,17,13,8,9,8,7|Angles 22,5° et 60° absents|Trigonométrie derrière 1,41 et 2
+chapeau-gendarme|21,17,13,8,9,7,7|Écart entre coudes laissé au dessin|Calcul de l’écart pour contrôler le dessin
+etancheite|21,16,12,6,7,7,7|Pas de limites des produits|Choix selon fluide, température et pression
+arrivee-eau|21,15,12,4,7,7,8|Réducteur survolé|Pression statique et dynamique, réglage du réducteur
+calorifuge|21,15,11,4,6,7,7|Couple cuivre et acier donné sans mécanisme|Corrosion, classes d’isolation
+protection-eau|20,16,12,4,6,7,9|Disconnecteur en deux phrases|Trois chambres du disconnecteur, essai, niveaux de risque
+autres-reseaux|19,13,11,3,6,6,8|Survol de quatre sujets|Une fiche par sujet, à terme
+evacuations|21,16,12,5,8,8,7|Diamètres sans unités de débit|Dimensionnement, pente maximale, dépression des siphons
+assainissement|20,13,11,3,6,6,7|Survol|Regard, clapet anti-reflux, lecture du réseau
+relevage|20,14,11,4,7,7,8|Pas de hauteur de refoulement|Calcul de hauteur, choix de pompe
+lavabo-pose|21,16,13,8,8,8,7|Correct|Hauteurs usuelles, contrôle final chiffré
+receveur-pose|20,16,12,7,8,7,8|Étanchéité citée sans méthode|Receveur à carreler, bandes et angles
+wc-poser|21,16,12,7,7,7,7|Correct|Pipe, décalage, fuite au joint
+wc-suspendu|21,16,12,7,8,6,7|Correct|Réglage du bâti et de la chasse
+baignoire|21,15,12,7,7,6,7|Correct|Baignoire balnéo, liaison électrique
+cuisine|21,15,11,6,6,6,7|Correct|Hauteurs et débits
+robinetterie|21,16,12,6,7,6,7|Cartouche sans fonctionnement interne|Coupe d’une cartouche, clapets du thermostatique
+pmr|20,14,11,4,6,6,8|Cotes vues par extrait seulement|Lecture du texte réglementaire
+ecs-types|20,15,11,4,7,6,8|Volume par règle du pouce|Calcul V40, puissance, bouclage
+legionelles|21,16,12,4,6,7,9|Correct|Montée en température, points d’usage à risque
+chauffe-eau-pose|21,17,12,7,8,7,9|Correct|Calcul du temps de chauffe
+groupe-securite|21,17,12,5,7,7,9|Correct|Volume d’eau rejeté, vase sanitaire
+adoucisseur|20,15,12,4,7,7,7|Régénération en une phrase|Cycle complet, réglage, essai de dureté
+pompage|20,14,11,4,7,7,7|Pas de hauteur manométrique|Calcul de HMT, NPSH simplifié
+deboucher|20,15,12,6,6,7,8|Correct|Caméra, causes de récidive
+fuites|18,16,12,6,6,7,5|ERREUR DE SÉCURITÉ : fait fermer l’eau avant le courant même si l’eau touche des prises|Ordre à corriger, méthodes de recherche
+panne-chauffe-eau|21,17,12,6,7,7,9|Ordre de contrôle sans mesure attendue|Valeurs d’ohmmètre, arbre de décision
+mise-en-eau|20,16,11,6,6,7,7|Pression d’essai non chiffrée|Procès-verbal, durée, effet de la température
+circuit-chauffage|19,16,12,3,8,7,8|Vase en une phrase : exactement le défaut signalé|Fiche complète sur le vase, pression, hauteur
+reseaux-chauffage|21,15,12,4,7,6,7|Correct|Tichelmann, série et parallèle
+radiateur-remplacer|21,18,14,9,8,9,8|Meilleure fiche|Puissance à ΔT réel
+emetteurs|20,15,11,4,6,6,7|Pas de ΔT 50|Puissance selon la température d’eau
+radiateur-implanter|20,15,12,6,7,6,7|Correct|Puissance selon ΔT
+plancher-chauffant|21,15,12,6,8,7,7|Pas de pas de pose|Débit par boucle, longueur maximale, pas
+thermostatique|21,16,12,5,7,6,7|Correct|Autorité, soupape différentielle
+equilibrage|20,16,12,6,7,7,7|Méthode qualitative|Débit cible par radiateur, pertes de charge
+regulation|20,16,12,4,7,6,7|Loi d’eau sans calcul|Interpoler la courbe, influence ambiante
+chaudiere-1|21,16,12,6,8,7,9|Correct|Types de conduits
+chaudiere-2|21,16,12,6,8,8,9|Correct|Section gaz réservée au qualifié
+chaudiere-3|21,16,12,6,7,7,9|Correct|Contrôle de combustion expliqué
+chaufferie|19,13,10,2,6,5,8|Très court pour un sujet majeur|Découplage, cascade, retour
+generateurs|20,14,11,2,6,6,7|Survol|Rendement PCI et PCS
+combustion|20,14,11,3,6,6,9|Excès d’air absent|Excès d’air, CO₂, point de rosée des fumées
+reseau-gaz|20,14,11,2,6,6,9|Correct mais court|Essai d’étanchéité, VASO, sections
+poele-granules|19,13,11,3,6,6,8|Distances renvoyées à la plaque, c’est juste|Tirage, modérateur
+solaire|19,13,11,3,7,6,8|Survol|Stagnation, débit, pression
+entretien-chaudiere|21,16,11,5,6,6,9|Correct|Relevé de mesures à interpréter
+panne-chauffage|20,17,12,4,6,7,9|Liste de causes, pas de raisonnement|Mises en situation
+desembouage|19,15,11,5,6,6,7|Cause réduite à l’oxygène|pH, arrivées d’oxygène, analyse d’eau
+elec-couper|22,17,13,5,7,7,10|Correct|Énergies résiduelles (condensateur)
+terre|21,15,12,3,7,6,9|Correct|Valeur de la terre, schéma TT
+elec-circuits|21,16,12,4,8,8,9|Correct|Courbes de disjoncteur, chute de tension
+elec-grandeurs|19,15,12,4,6,8,8|Dit que l’intensité choisit le disjoncteur : ambigu, il protège le fil|Série, parallèle, puissance active
+elec-sdb|19,16,12,3,8,7,8|Édition de la norme non précisée, or elle a changé|Vérifier l’édition en vigueur
+contacteur|21,16,12,4,7,7,9|Correct|Lecture du schéma
+raccorder-chaudiere|20,15,11,5,6,6,9|Correct|Bus, contact sec, relais
+multimetre|21,16,12,5,6,7,9|Pas de valeurs attendues|Calcul R = U² ÷ P et comparaison
+panne-elec|21,16,12,5,6,7,9|Correct|Mesure d’isolement
+pac-cycle|20,14,13,2,9,8,7|Pas de pressions ni de températures|Relation pression et température
+pac-types|20,14,11,2,6,6,7|Survol|Critères de choix
+pac-pose|20,15,11,6,6,7,8|Correct|Dégagements, acoustique, hydraulique
+cet|20,14,11,4,6,6,7|Correct|Volume soutiré, COP et conditions
+pac-dimension|19,15,11,3,6,6,7|Aucun calcul de déperditions|G·V·ΔT, bivalence, tampon
+pac-entretien|20,15,11,4,6,6,7|Correct|Mesures à interpréter
+clim-types|20,13,11,2,7,6,6|Descriptif|Choix, puissance, bruit
+fluides|19,14,11,2,6,6,8|Règles européennes 2024 non citées|Classes A1, A2L, A3 ; règlement 2024/573
+clim-split|20,16,12,6,8,7,8|Correct|Contrôle de surchauffe, charge
+dudgeon|19,16,12,7,8,6,7|Azote sans mention du détendeur : risque de surpression|Mano-détendeur, pression de la plaque
+clim-panne|20,15,11,4,6,6,7|Liste de causes|Mesures, surchauffe
+air-interieur|20,14,12,3,7,6,8|Correct|Point de rosée
+vmc-simple|20,15,12,4,7,7,7|Correct|Mesure de débit
+vmc-double|20,14,11,3,7,6,7|Correct|Équilibrage des deux flux
+vmc-pose|20,15,11,6,7,6,7|Correct|Vitesse d’air, pertes de charge
+vmc-panne|20,15,11,5,6,6,8|Correct|Mesure et interprétation
+ventilation-gaz|21,15,12,3,6,6,10|Correct|Tirage, refoulement
+risques-epi|21,16,12,5,7,7,9|Correct|Analyse de risque d’une tâche
+porter-hauteur|20,15,12,5,7,7,9|Correct|Poids réels du métier
+amiante-plomb|21,15,12,4,6,7,10|Correct|Niveaux SS3 et SS4
+feu-secours|20,15,12,4,6,7,9|Correct|Extincteurs et classes de feu
+pression-debit|21,15,12,4,7,7,6|Vitesse absente|Vitesse, statique et dynamique
+puissance-chaleur|22,16,12,4,7,7,6|Correct|Chaleur sensible et latente, données variables
+dilatation|21,15,12,4,7,6,7|Correct|Volume d’eau dilaté
+lire-plan|21,14,12,4,7,7,6|Correct|Perspectives, isométrie
+symboles|20,14,12,3,7,6,6|Peu de symboles|Symboles électriques et frigorifiques
+preparer-chantier|20,16,12,6,6,6,7|Correct|Métré
+outillage|20,15,11,4,7,6,7|Liste|Entretien et étalonnage
+murs-fixations|20,16,12,5,7,7,8|Correct|Charge admissible
+client-devis|20,15,12,5,6,7,6|Correct|Compte rendu d’intervention
+regles-acteurs|19,13,11,2,5,6,8|Sigles|Différence loi, norme, DTU, notice
+anglais-notice|21,12,11,3,5,6,5|Correct|Phrases réelles de notice

@@ -354,19 +354,21 @@ export const plomberie2 = [
     vf('Une pompe peut tourner à sec sans risque.', false, 'Non : l’eau la refroidit et la graisse.'),
     paires('Relie chaque pièce à son rôle.', [['Pressostat', 'Allume et arrête'], ['Réservoir', 'Garde une réserve'], ['Clapet de pied', 'Garde l’eau dans le tuyau']], 'Le pressostat commande la pompe. Le réservoir garde de l’eau sous pression. Le clapet empêche le tuyau de se vider.'),
   ]),
-  fiche('fuites', 'plomberie', 'Dépannage', 'Trouver et réparer une fuite', 'Calme, méthode, et le robinet d’arrêt d’abord.', ['capmis', 'metier'], [
-    ['Arrêter l’eau', 'Ferme le robinet de l’appareil, sinon l’arrêt général. Coupe le courant si l’eau touche des prises.', undefined, '=robinetarret:Fermer l’eau > disjoff:Couper le courant si besoin'],
+  fiche('fuites', 'plomberie', 'Dépannage', 'Trouver et réparer une fuite', 'D’abord ta sécurité, ensuite l’eau, et la réparation à la fin.', ['capmis', 'metier'], [
+    ['Regarder avant d’avancer', 'De l’eau près d’une prise, d’un appareil ou du tableau ? N’y marche pas. Coupe d’abord le courant général, depuis un endroit sec. Tableau mouillé : n’y touche pas, éloigne tout le monde et appelle les secours.', 'On coupe le courant avant l’eau parce que l’eau sale conduit l’électricité : marcher dedans peut électrocuter.', '=disjoff:Courant, depuis un endroit sec > robinetarret:Puis l’eau'],
+    ['Arrêter l’eau', 'Ferme le robinet de l’appareil, sinon l’arrêt général. Ouvre ensuite un robinet en bas pour vider le tuyau.', undefined, '=robinetarret:Fermer l’eau > robinetouvert:Vider le tuyau'],
     ['Le test du compteur', 'Ferme tous les robinets et note le compteur. Reviens une heure après : il a bougé ? Il y a une fuite.', undefined, '=robinetsec:Tout fermer > horloge:Attendre une heure > compteur:A-t-il bougé ?'],
     ['La chasse d’eau qui coule', 'Papier sec au fond de la cuvette : il se mouille, ça fuit. Nettoie ou change le joint du mécanisme, règle le flotteur.', '+ Elle peut perdre des centaines de litres par jour.', 'wc', ['reservoir']],
     ['Le robinet qui goutte', 'Mélangeur : change le clapet ou la tête. Mitigeur : change la cartouche.', undefined, '=melangeur:Mélangeur : clapet ou tête | mitigeur:Mitigeur : cartouche'],
     ['Le tube percé', 'En urgence : un manchon de réparation. Ensuite, on coupe la partie abîmée et on remplace.', '+ Le ruban adhésif n’est pas une réparation.', '=manchon:En urgence > coupetube:Couper > tuyauneuf:Remplacer'],
     ['Prévenir', 'Prends des photos et dis au client de prévenir son assurance.', undefined, '=photo:Prendre des photos > telephone:Le client prévient l’assurance'],
   ], [
-    ordre('Un tuyau vient de casser. Dans quel ordre ?', ['Fermer l’eau', 'Couper le courant si besoin', 'Vider le tuyau', 'Réparer', 'Remettre l’eau et contrôler'], 'On coupe l’eau d’abord, car chaque minute augmente les dégâts. On répare seulement après.'),
+    ordre('Un tuyau a cassé. L’eau arrive près d’une prise. Tu es au sec, le tableau aussi. Dans quel ordre ?', ['Couper le courant', 'Fermer l’eau', 'Vider le tuyau', 'Réparer', 'Remettre l’eau et contrôler'], 'Le courant d’abord, car l’eau près d’une prise peut électrocuter. Ensuite on ferme l’eau, puis on répare.'),
     q('Tous les robinets sont fermés, mais le compteur tourne. Pourquoi ?', 'Il y a une fuite', ['C’est normal', 'La pression est bonne'], 'Le compteur ne tourne que si de l’eau passe. Si tout est fermé, elle part par une fuite.'),
     q('Quelle fuite est souvent silencieuse et chère ?', 'La chasse d’eau', ['Le radiateur', 'Le mousseur'], 'L’eau glisse le long de la cuvette, sans bruit. Elle peut couler jour et nuit pendant des mois.'),
     vf('Le ruban adhésif répare un tuyau pour de bon.', false, 'Non : on remplace la partie abîmée.'),
-  ]),
+    q('Le tableau électrique est mouillé. Tu…', 'N’y touches pas et tu éloignes les gens', ['Coupes vite le disjoncteur', 'L’essuies avec un chiffon'], 'Un tableau mouillé peut t’électrocuter. On reste au sec, on éloigne les gens et on appelle les secours.'),
+  ], 'Eau et électricité ensemble : danger de mort. Ne marche jamais dans l’eau près d’une prise ou d’un appareil branché.'),
   fiche('panne-chauffe-eau', 'plomberie', 'Dépannage', 'Plus d’eau chaude : que faire ?', 'Un chauffe-eau a peu de pièces. On les contrôle une par une.', ['capmis', 'metier'], [
     ['Le courant', 'Disjoncteur, puis contacteur heures creuses. Mets-le sur marche forcée : il doit ronfler ou cliquer.', undefined, 'tableau', ['disjoncteur']],
     ['La sécurité du thermostat', 'Un petit bouton saute si l’eau est trop chaude. On peut le réarmer une fois. S’il saute encore, cherche la cause.', '+ Courant coupé et vérifié avant d’ouvrir le capot.', 'ballon', ['resistance']],
