@@ -1,7 +1,7 @@
 {
   "name": "raccord",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "build:single": "npm run build && node scripts/single-file.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "e2e": "node e2e/run.mjs"
+    "e2e": "node e2e/run.mjs && node e2e/update.mjs"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^6.0.1",

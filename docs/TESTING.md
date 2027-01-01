@@ -1,8 +1,9 @@
-# Tests et audit (2026-12-30, version 0.2.0)
+# Tests et audit (2026-12-30, version 0.2.1)
 | Test | Résultat |
 |---|---|
 | Unitaires et contenus (`npm test`) | 127 réussis sur 127, dont les calculs enseignés |
 | Parcours dans Chromium (`npm run e2e`) | 9 réussis sur 9, dont les 92 fiches du début à la fin |
+| Vraie mise à jour (`node e2e/update.mjs`) | réussie : annonce, progression gardée, hors connexion |
 | Accessibilité automatique axe (WCAG A et AA) | 0 défaut sur 15 écrans et la recherche, 5 tailles d'écran, clair ou sombre |
 | Débordement de 320 à 1920 px, portrait et paysage | aucun |
 | Téléphone lent simulé (`node e2e/perf.mjs`, médiane de 5) | LCP 1020 ms, interaction la plus longue 56 ms, CLS 0 |

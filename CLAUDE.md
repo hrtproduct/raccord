@@ -10,4 +10,5 @@ Avant d'agir, lire `docs/PROGRESS.md`, puis selon le sujet `docs/PROJECT_SPEC.md
 - Nouvelles fiches : utiliser `src/content/build.ts`. Les questions y sont numérotées dans l'ordre : ajouter à la fin, ne jamais intercaler ni supprimer.
 - Ne jamais changer l'identifiant d'une fiche ou d'une question : la progression des utilisateurs en dépend.
 - Mise en ligne publique, coût ou suppression : demander l'accord d'abord.
+- Le site est utilisé : tout envoi sur `main` le met à jour pour tous. Ne jamais casser le format de sauvegarde `raccord.v1`.
 - Avant de livrer : `npm test`, `npm run build`, `npm run e2e`. Puis mettre à jour PROGRESS et CHANGELOG.

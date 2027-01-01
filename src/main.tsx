@@ -43,6 +43,7 @@ function App() {
   const { prefs } = useStore();
   const [r, setR] = useState(read);
   const [online, setOnline] = useState(navigator.onLine);
+  const [fresh, setFresh] = useState(false);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
   const { title, view, focus } = route(r);
@@ -50,8 +51,9 @@ function App() {
   useEffect(() => {
     const h = () => { if (location.hash !== '#contenu') setR(read()); };
     const n = () => setOnline(navigator.onLine);
-    addEventListener('hashchange', h); addEventListener('online', n); addEventListener('offline', n);
-    return () => { removeEventListener('hashchange', h); removeEventListener('online', n); removeEventListener('offline', n); };
+    const u = () => setFresh(true);
+    addEventListener('raccord-maj', u); addEventListener('hashchange', h); addEventListener('online', n); addEventListener('offline', n);
+    return () => { removeEventListener('raccord-maj', u); removeEventListener('hashchange', h); removeEventListener('online', n); removeEventListener('offline', n); };
   }, []);
   useEffect(() => {
     document.title = t('metaTitle', { page: title });
@@ -68,6 +70,7 @@ function App() {
       <a class="round" href="#reglages" aria-label={t('settings')} aria-current={r === 'reglages' ? 'page' : undefined}><Icon n="settings" /></a>
     </header>
     {!online && <p class="banner" role="status">{t('offline')}</p>}
+    <div role="status">{fresh && <p class="banner">{t('updateReady')} <button type="button" class="btn ghost" onClick={() => location.reload()}>{t('updateNow')}</button></p>}</div>
     <NoSave />
     <main id="contenu" ref={main} tabIndex={-1} class={focus ? 'narrow' : r === 'accueil' ? '' : 'mid'}><Guard key={r}>{view}</Guard></main>
   </>;
@@ -75,5 +78,16 @@ function App() {
 
 void setLocale(pickLocale(getState().prefs.locale, navigator.languages)).then(() => render(<App />, document.getElementById('app')!));
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator && !document.documentElement.dataset.single)
-  addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Hors connexion indisponible', e)); });
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !document.documentElement.dataset.single) {
+  const sw = navigator.serviceWorker;
+  // Au premier passage, l'application se met en réserve : ce n'est pas une mise à jour.
+  // Une autre application du même compte peut aussi contrôler la page : elle ne compte pas.
+  let known = sw.controller?.scriptURL === new URL('./sw.js', location.href).href;
+  sw.addEventListener('controllerchange', () => { if (known) dispatchEvent(new Event('raccord-maj')); known = true; });
+  addEventListener('load', () => {
+    sw.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+      // Une application installée reste ouverte des jours : on cherche une nouvelle version à chaque retour dessus.
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => { /* hors connexion */ }); });
+    }).catch(e => console.warn('Hors connexion indisponible', e));
+  });
+}

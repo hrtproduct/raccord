@@ -3,7 +3,7 @@
 |---|---|
 | 0 à 5 Découverte, étude, architecture, design, fondations, développement | fait, pour la version 1 |
 | 6 Audits | fait, avec les limites notées dans TESTING.md |
-| 7 Bêta | **en cours** : à essayer par le propriétaire puis 4 ou 5 personnes |
+| 7 Bêta | **en cours** : mise en ligne pour une dizaine de personnes. Prête, attend le dépôt GitHub |
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
