@@ -18,7 +18,7 @@ export const froid: Lesson[] = [
     ],
     exercises: [
       { id: 'pc-1', type: 'ordre', q: 'Suis le fluide, en partant de dehors.', items: ['Évaporateur', 'Compresseur', 'Condenseur', 'Détendeur'], explain: 'Évaporateur, compresseur, condenseur, détendeur, et on recommence.' },
-      { id: 'pc-2', type: 'paires', q: 'Relie chaque pièce à son travail.', pairs: [['Évaporateur', 'Prend la chaleur dehors'], ['Compresseur', 'Fait monter la pression'], ['Condenseur', 'Donne la chaleur à l’eau'], ['Détendeur', 'Fait chuter la pression']], explain: 'Prendre, monter, donner, chuter.' },
+      { id: 'pc-2', type: 'paires', q: 'Relie chaque pièce à son travail.', pairs: [['Évaporateur', 'Prend la chaleur dehors'], ['Compresseur', 'Fait monter la pression'], ['Condenseur', 'Donne la chaleur à l’eau'], ['Détendeur', 'Fait chuter la pression']], explain: 'L’évaporateur prend la chaleur, le compresseur monte la pression, le condenseur donne la chaleur, le détendeur fait chuter la pression.' },
       { id: 'pc-3', type: 'qcm', q: 'Une PAC consomme 2 kWh et donne 8 kWh de chaleur. Son COP ?', good: '4', bad: ['2', '6', '16'], explain: 'On divise la chaleur par l’électricité : 8 ÷ 2 = 4.' },
       { id: 'pc-4', type: 'vf', q: 'À 0 °C dehors, il n’y a plus de chaleur à prendre dans l’air.', good: false, explain: 'Il y en a encore. Mais plus il fait froid, plus la machine travaille.' },
       { id: 'pc-5', type: 'devinette', q: 'Qui suis-je ?', clues: ['Je suis le muscle de la machine.', 'J’écrase le gaz et il devient très chaud.', 'C’est moi qui consomme le plus.'], good: 'Le compresseur', bad: ['Le détendeur', 'Le ventilateur', 'Le condenseur'], explain: 'Le compresseur fait monter la pression et la température.' },

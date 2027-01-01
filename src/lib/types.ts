@@ -3,7 +3,8 @@ export type FigName =
   | 'tubes' | 'brasure' | 'evacuation' | 'receveur' | 'radiateur' | 'circuit' | 'chaudiere'
   | 'ventouse' | 'mano' | 'volumes' | 'tableau' | 'cycle' | 'pac' | 'split'
   | 'ballon' | 'wc' | 'plancher' | 'vmc' | 'pression' | 'symboles' | 'melange' | 'solaire'
-  | 'formes' | 'outilsCintrage' | 'cote90' | 'geste90' | 'defauts' | 'coteBaio' | 'gesteBaio' | 'coteGendarme' | 'gesteGendarme';
+  | 'formes' | 'outilsCintrage' | 'cote90' | 'geste90' | 'defauts' | 'coteBaio' | 'gesteBaio' | 'coteGendarme' | 'gesteGendarme'
+  | 'etanche' | 'sertir' | 'glissement' | 'dudgeon' | 'robinets' | 'colliers' | 'chevilles' | 'porter' | 'cles' | 'plan' | 'reseaux' | 'gaz' | 'bornes' | 'poele' | 'cuisine' | 'relevage' | 'surpresseur' | 'adoucisseur' | 'doubleFlux' | 'batiSupport' | 'baignoire' | 'filetages' | 'prepaCuivre' | 'epi';
 
 export interface Step {
   title: string;

@@ -23,6 +23,7 @@ const bend = (r: number, ...p: Pt[]) => p.map(([x, y], i) => {
 }).join('');
 /** Quatre cases numérotées, pour montrer un geste étape par étape. */
 const grid = <path class="line" d="M180 8v204M8 110h344" opacity=".35" />;
+const P = ({ n, children }: { n: number; children?: ComponentChildren }) => <g transform={`translate(${n % 2 * 180} ${n > 1 ? 108 : 0})`}>{children}</g>;
 const tube = 'pipe copperline';
 
 const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
@@ -76,7 +77,7 @@ const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
     <g class={c('vase')}><path class="line" d="M130 190v-22" /><circle class="hot" cx="130" cy="150" r="19" /><path class="line" d="M111 150h38" /></g>
     <rect class={c('filtre', 'brass')} x="82" y="181" width="20" height="28" rx="3" />
     <g class={c('disconnecteur')}><path class="pipe thin blue" d="M212 190v-60" /><rect class="brass" x="199" y="144" width="26" height="18" rx="3" /></g>
-    <L k="depart" x={250} y={30} /><L k="retour" x={262} y={212} /><L k="soupape" x={99} y={14} /><L k="circulateur" x={180} y={74} /><L k="vase" x={134} y={122} /><L k="filtre" x={64} y={214} a="end" /><L k="disconnecteur" x={206} y={122} />
+    <g class={c('purgeurs')}><circle class="brass" cx="332" cy="78" r="7" /><path class="brass" d="M289 22h16v12h-16z" /></g><L k="purgeurs" x={284} y={28} a="end" /><L k="depart" x={238} y={28} /><L k="retour" x={262} y={212} /><L k="soupape" x={99} y={14} /><L k="circulateur" x={180} y={74} /><L k="vase" x={134} y={122} /><L k="filtre" x={64} y={214} a="end" /><L k="disconnecteur" x={206} y={122} />
   </>,
   chaudiere: ({ c, L }) => <>
     <rect class="wall" x="0" y="0" width="22" height="220" />
@@ -269,6 +270,172 @@ const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
     <path class={tube} d={bend(14, [12, 176], [48, 176], [90, 134], [158, 202])} /><g class={c('e3')}><path class="dash" d="M12 176h156" /><path class="needle" d="M125 183l14-14" /></g>
     <path class={tube} d={bend(12, [194, 176], [228, 176], [270, 134], [312, 176], [348, 176])} /><g class={c('e4')}><circle class="glass" cx="270" cy="172" r="12" /><path class="dash" d="M194 176h154" /></g>
     <L k="e1" x={90} y={98} /><L k="e2" x={270} y={102} /><L k="e3" x={62} y={210} /><L k="e4" x={270} y={210} />
+  </>,
+  etanche: ({ c, L }) => <>
+    {grid}
+    <P n={0}><rect class="brass" x="16" y="34" width="44" height="36" /><rect class="brass" x="60" y="38" width="78" height="28" /><path class="line" d="M68 38v28M76 38v28M130 38v28" /><g class={c('filasse')}><path class="rod" d="M86 36l8 32M96 36l8 32M106 36l8 32M116 36l8 32" /><path class="line" d="M146 74q16-22 0-44m-1 11l1-11 11 3" /></g><L k="filasse" x={88} y={94} /></P>
+    <P n={1}><rect class="brass" x="16" y="34" width="44" height="36" /><rect class="brass" x="60" y="38" width="78" height="28" /><path class={c('teflon', 'china')} d="M72 34h16l8 36H80zM92 34h16l8 36h-16zM112 34h14l8 36h-14z" /><g class={c('teflon')}><path class="line" d="M126 34l24-10" /><circle class="china" cx="154" cy="24" r="12" /><circle class="nut" cx="154" cy="24" r="4" /></g><L k="teflon" x={88} y={94} /></P>
+    <P n={2}><path class="brass" d="M12 40h48v-8h12v44H60v-8H12zM168 40h-42V26h-22v56h22V68h42z" /><rect class={c('joint', 'hot')} x="82" y="34" width="10" height="40" rx="2" /><L k="joint" x={88} y={102} /></P>
+    <P n={3}><path class="pipe big copperline" d="M10 48h160" /><path class="nut" d="M60 32h24v32H60zM94 32h24v32H94z" /><g class={c('cles')}><path class="rod" d="M72 62v34M106 34V8" /><path class="line" d="M118 20q14 4 20 16m-10-4l10 4 2-11" /></g><L k="cles" x={126} y={98} /></P>
+  </>,
+  sertir: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="pipe big grey" d="M12 52h150" /><path class="dash" d="M12 52h150" /><path class={c('e1', 'hot')} d="M84 62V16l22-8v46z" /><L k="e1" x={44} y={94} /></P>
+    <P n={1}><path class="pipe big grey" d="M12 46h92" /><g class={c('e2')}><path class="brass" d="M98 38h24l8-6h12v28h-12l-8-6H98z" /><path class="rod" d="M146 24v44" /><path class="line" d="M158 30q12 16 0 32m0-11v11h10" /></g><L k="e2" x={70} y={94} /></P>
+    <P n={2}><path class="brass" d="M104 32h44v28h-44z" /><path class="pipe big grey" d="M12 46h94" /><rect class="nut" x="74" y="30" width="36" height="32" rx="3" opacity=".8" /><g class={c('e3')}><circle class="hot" cx="102" cy="46" r="6" /><path class="line" d="M102 38V14" /></g><L k="e3" x={88} y={98} /></P>
+    <P n={3}><path class="brass" d="M104 32h44v28h-44z" /><path class="pipe big grey" d="M12 46h94" /><path class="nut" d="M68 32h10l4 4h12l4-4h10v28H98l-4-4H82l-4 4H68z" /><path class={c('e4', 'brass')} d="M66 28V10h44v18l-12 0-4 4H82l-4-4zM66 64v16h44V64H98l-4-4H82l-4 4z" /><path class="line" d="M24 12v16m-5-6l5 6 5-6M24 80V66m-5 6l5-6 5 6" /><L k="e4" x={88} y={100} /></P>
+  </>,
+  glissement: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="pipe big red" d="M12 48h130" /><g class={c('e1')}><rect class="brass" x="62" y="32" width="30" height="32" rx="2" /><path class="line" d="M134 24H98m8-6l-8 6 8 6" /></g><L k="e1" x={88} y={94} /></P>
+    <P n={1}><path class="hot" d="M12 38h74l20-8h20v36h-20l-20-8H12z" /><rect class="brass" x="30" y="32" width="30" height="32" rx="2" /><path class={c('e2', 'nut')} d="M100 42l12-6h14v24h-14l-12-6zM126 42h40v12h-40z" /><L k="e2" x={88} y={94} /></P>
+    <P n={2}><path class="hot" d="M12 38h66l16-6h28v32H94l-16-6H12z" /><rect class="brass" x="30" y="32" width="30" height="32" rx="2" /><g class={c('e3')}><path class="nut" d="M96 40h34V26h12v44h-12V56H96z" /><path class="line" d="M172 48h-22m8-6l-8 6 8 6" /></g><L k="e3" x={88} y={98} /></P>
+    <P n={3}><path class="hot" d="M12 38h72l10-3h34v26H94l-10-3H12z" /><path class="nut" d="M130 26h12v44h-12z" /><g class={c('e4')}><rect class="brass" x="96" y="30" width="33" height="36" rx="2" /><path class="line" d="M42 24h46m-8-6l8 6-8 6" /></g><L k="e4" x={88} y={98} /></P>
+  </>,
+  dudgeon: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="copper" d="M76 10h24v44H76z" /><g class={c('e1')}><path class="hot" d="M78 62h20l-10-22z" /><path class="rod" d="M88 64v10" /><circle class="flame2" cx="62" cy="70" r="3" /><circle class="flame2" cx="70" cy="62" r="3" /><circle class="flame2" cx="112" cy="68" r="3" /></g><L k="e1" x={88} y={96} /></P>
+    <P n={1}><path class="pipe big copperline" d="M12 48h128" /><g class={c('e2')}><path class="brass" d="M58 28h34v40H58zM58 38H44v20h14z" /><path class="line" d="M70 28v40M130 24H98m8-6l-8 6 8 6" /></g><L k="e2" x={88} y={94} /></P>
+    <P n={2}><path class={c('e3', 'copper')} d="M12 38h90l20-16v52l-20-16H12z" /><path class="brass" d="M44 28h34v40H44z" /><path class="nut" d="M108 48l34-26v52zM142 42h22v12h-22z" /><L k="e3" x={88} y={98} /></P>
+    <P n={3}><path class="pipe copperline" d="M10 40h160" /><path class="brass" d="M70 24h24v32H70zM96 24h20v32H96z" /><g class={c('e4')}><path class="rod" d="M82 54v20h72" /><circle class="china" cx="154" cy="74" r="13" /><path class="needle" d="M154 74l6-7" /></g><L k="e4" x={62} y={100} /></P>
+  </>,
+  robinets: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="pipe" stroke="light-dark(#aab4d6,#8f9bcb)" d="M88 70V34q0-14 14-14h20q12 0 12 12v8" /><path class="china" d="M50 64h76v12H50z" /><g class={c('melangeur')}><circle class="pipe thin red" cx="56" cy="50" r="7" /><circle class="pipe thin blue" cx="118" cy="52" r="7" /></g><L k="melangeur" x={88} y={98} /></P>
+    <P n={1}><path class="china" d="M62 78V38h36l52 8v14l-52-6v24z" /><path class="rod" d="M80 30l44-16" /><g class={c('mitigeur')}><path class="brass" d="M68 34h24v28H68z" /><path class="line" d="M68 44h24M68 54h24" /></g><L k="mitigeur" x={88} y={98} /></P>
+    <P n={2}><rect class="china" x="36" y="36" width="104" height="24" rx="8" /><path class="pipe thin red" d="M56 36V16" /><path class="pipe thin blue" d="M120 36V16" /><path class="line" d="M88 60v14" /><g class={c('thermo')}><rect class="hot" x="18" y="34" width="28" height="28" rx="5" /><text class="small" x="32" y="52">38°</text></g><rect class="nut" x="132" y="34" width="28" height="28" rx="5" /><L k="thermo" x={88} y={98} /></P>
+    <P n={3}><path class="china" d="M24 14h64q22 0 22 22v10H82v-4H24z" /><g class={c('mousseur')}><rect class="brass" x="80" y="48" width="32" height="14" rx="2" /><path class="line" d="M88 48v14M96 48v14M104 48v14" /></g><path class="dash cold" d="M88 68v16M96 68v16M104 68v16" /><L k="mousseur" x={88} y={102} /></P>
+  </>,
+  colliers: ({ c, L }) => <>
+    {grid}
+    <P n={0}><rect class="wall" x="10" y="12" width="160" height="62" /><path class={tube} d="M10 50h160" /><g class={c('hor')}><path class="nut" d="M34 40h10v20H34zM136 40h10v20h-10z" /><path class="line" d="M39 28h102m-94-6l-8 6 8 6m86-12l8 6-8 6" /></g><L k="hor" x={90} y={94} /></P>
+    <P n={1}><rect class="wall" x="10" y="8" width="160" height="70" /><path class={tube} d="M60 8v70" /><g class={c('ver')}><path class="nut" d="M50 16h20v8H50zM50 62h20v8H50z" /><path class="line" d="M88 20v46m-6-38l6-8 6 8M82 58l6 8 6-8" /></g><L k="ver" x={90} y={94} /></P>
+    <P n={2}><rect class="wall" x="10" y="12" width="26" height="70" /><path class="rod" d="M36 46h24" /><circle class="nut" cx="88" cy="46" r="32" /><circle class={c('bague', 'screen')} cx="88" cy="46" r="26" /><circle class="copper" cx="88" cy="46" r="19" /><circle class="paper" cx="88" cy="46" r="14" /><L k="bague" x={96} y={100} /></P>
+    <P n={3}><path class="pipe thin copperline" d="M10 46h160" /><g class={c('isolant')}><rect class="zone-2" x="38" y="24" width="104" height="44" rx="12" /><path class="dash" d="M38 46h104" /></g><L k="isolant" x={90} y={98} /></P>
+  </>,
+  chevilles: ({ c, L }) => <>
+    {grid}
+    <P n={0}><rect class="wall" x="70" y="10" width="100" height="72" /><path class="paper" d="M70 38h66v16H70z" /><g class={c('trou')}>{[[58, 60], [50, 70], [62, 72], [44, 62], [54, 50]].map(([x, y]) => <circle key={`${x}${y}`} class="flame2" cx={x} cy={y} r="3.5" />)}<path class="line" d="M118 46H24m9-7l-9 7 9 7" /></g><L k="trou" x={90} y={98} /></P>
+    <P n={1}><rect class="wall" x="70" y="10" width="100" height="72" /><path class="paper" d="M70 38h66v16H70z" /><g class={c('beton')}><path class="brass" d="M72 40h34l24-4v20l-24-4H72z" /><path class="rod" d="M30 46h86" /></g><rect class="nut" x="24" y="34" width="10" height="24" /><L k="beton" x={90} y={98} /></P>
+    <P n={2}><rect class="zone-1" x="70" y="10" width="100" height="70" /><path class="paper" d="M80 16h36v24H80zM124 16h36v24h-36zM80 50h36v24H80zM124 50h36v24h-36z" /><path class={c('brique', 'flame2')} d="M70 36h8q4-12 20-10 14 0 16 10h10q6-8 18-8 12 2 10 17 2 17-14 17-10 0-14-8h-10q-4 10-18 10-14 0-18-10h-8z" /><path class="rod" d="M30 45h100" /><rect class="nut" x="24" y="33" width="10" height="24" /><L k="brique" x={90} y={98} /></P>
+    <P n={3}><rect class="china" x="74" y="6" width="16" height="74" /><path class="rod" d="M30 44h106" /><rect class="nut" x="24" y="32" width="10" height="24" /><path class={c('plaque', 'brass')} d="M92 40l16-26 8 4-10 22 30 4-30 4 10 22-8 4-16-26z" /><L k="plaque" x={90} y={100} /></P>
+  </>,
+  porter: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('mauvais')}><circle class="hot" cx="62" cy="36" r="10" /><path class="needle" d="M70 42q28-14 40 4l2 32M78 42l-8 24M110 78h10" /></g><rect class="wood" x="40" y="62" width="34" height="18" /><path class="line" d="M142 20l16 16m0-16l-16 16" /><L k="mauvais" x={90} y={98} /></P>
+    <P n={1}><g class={c('bon')}><circle class="hot" cx="82" cy="18" r="10" /><path class="needle" d="M84 30l8 30-24 2 8 16h12M85 38l-12 14" /></g><rect class="wood" x="38" y="42" width="34" height="18" /><path class="line" d="M140 28l8 8 14-18" /><L k="bon" x={90} y={98} /></P>
+    <P n={2}><rect class="wall" x="120" y="6" width="50" height="74" /><path class="line" d="M10 80h160" /><g class={c('echelle')}><path class="needle" d="M102 80L120 4" /><path class="line" d="M102 90h18m-18-5v10m18-10v10" /></g><path class="line" d="M140 12v62m-5-54l5-8 5 8m-10 46l5 8 5-8" /><L k="echelle" x={10} y={102} a="start" /></P>
+    <P n={3}><path class="line" d="M50 70V14h80v56M50 42h80M50 70l80-28M50 14V4h80v10" /><rect class="wood" x="46" y="40" width="88" height="6" /><g class={c('roues')}><circle class="nut" cx="50" cy="76" r="7" /><circle class="nut" cx="130" cy="76" r="7" /><path class="hot" d="M56 66h12v6H56zM112 66h12v6h-12z" /></g><L k="roues" x={90} y={102} /></P>
+  </>,
+  cles: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('plate')}><path class="nut" d="M56 40h94v14H56l-10 10H30l-8-8 14-3V41l-14-3 8-8h16z" /></g><L k="plate" x={90} y={94} /></P>
+    <P n={1}><g class={c('molette')}><path class="nut" d="M64 40h88v14H62l-10 14H38l-12-10h22V46H26V34l14-10h12z" /><rect class="brass" x="52" y="44" width="16" height="10" rx="2" /></g><L k="molette" x={90} y={94} /></P>
+    <P n={2}><g class={c('griffe')}><path class="hot" d="M62 40h94v14H62z" /><path class="nut" d="M62 62H26V48h24V36H26V20h10v6h26z" /><path class="line" d="M28 36l4 4 4-4 4 4 4-4M28 48l4-4 4 4 4-4 4 4" /></g><L k="griffe" x={90} y={98} /></P>
+    <P n={3}><g class={c('multiprise')}><path class="nut" d="M74 44L44 26 24 34l4 6 16-4 22 18zM74 50L44 60l-18-6 2-6 14 4 24-12z" /><path class="rod" d="M72 46q50-2 84-26M72 48q50 2 84 26" /><circle class="brass" cx="72" cy="47" r="7" /></g><L k="multiprise" x={90} y={98} /></P>
+  </>,
+  plan: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('dessus')}><path class="needle" d="M40 14h100v64h-40M84 78H40V14M90 14v26M90 54v24" /><path class="line" d="M84 78a16 16 0 0 1 16-16v16" /><circle class="china" cx="124" cy="28" r="7" /></g><L k="dessus" x={90} y={98} /></P>
+    <P n={1}><g class={c('coupe')}><path class="needle" d="M44 78V38L90 10l46 28v40zM44 40h92" /><path class="line" d="M90 46v26m-5-18l5-8 5 8m-10 10l5 8 5-8" /></g><L k="coupe" x={90} y={98} /></P>
+    <P n={2}><g class={c('facade')}><path class="hot" d="M36 36L90 6l54 30z" /><path class="china" d="M44 36h92v42H44z" /><path class="glass" d="M54 46h20v16H54zM106 46h20v16h-20z" /><path class="wood" d="M82 48h16v30H82z" /></g><L k="facade" x={90} y={98} /></P>
+    <P n={3}><path class="line" d="M28 8h124v72H28z" /><path class="dash" d="M40 20h60v30H40z" /><g class={c('cartouche')}><path class="paper" d="M96 54h56v26H96z" /><path class="line" d="M102 62h30M102 71h40" /></g><L k="cartouche" x={90} y={98} /></P>
+  </>,
+  reseaux: ({ c, L }) => <>
+    <path class="line" d="M120 8v204M240 8v204" opacity=".35" />
+    <g class={c('mono')}><path class="pipe thin copperline" d="M14 190V46h40M78 46h28v56H78M54 102H30v56h24M78 158h28v32H14" /></g>
+    {[46, 102, 158].map(y => <rect key={y} class="china" x="50" y={y - 15} width="32" height="30" rx="3" />)}
+    <g class={c('bi')}><path class="pipe thin red" d="M138 190V36h34M138 92h34M138 148h34" /><path class="pipe thin blue" d="M224 190V56h-28M224 112h-28M224 168h-28" /></g>
+    {[46, 102, 158].map(y => <rect key={y} class="china" x="166" y={y - 15} width="34" height="30" rx="3" />)}
+    <g class={c('pieuvre')}><path class="pipe thin red" d="M258 168V24h34M270 168V76h24M282 168v-40h12" /><path class="pipe thin blue" d="M352 168V40h-28M340 168V92h-16M328 168v-24h-8" /><rect class="brass" x="250" y="164" width="40" height="16" rx="3" /><rect class="brass" x="320" y="164" width="38" height="16" rx="3" /></g>
+    {[32, 84, 136].map(y => <rect key={y} class="china" x="288" y={y - 14} width="32" height="28" rx="3" />)}
+    <L k="mono" x={62} y={212} /><L k="bi" x={180} y={212} /><L k="pieuvre" x={302} y={200} />
+  </>,
+  gaz: ({ c, L }) => <>
+    {[10, 186].map(x => <path key={x} class="line" d={`M${x} 22h164v150H${x}z`} />)}
+    <g class={c('naturel')}><path class="flame2" d="M12 24h160v34q-20 12-40 0t-40 0-40 0-40 0z" opacity=".85" /><path class="line" d="M90 132V84m-7 9l7-9 7 9" /></g>
+    <g class={c('propane')}><path class="flame2" d="M188 170h160v-34q-20-12-40 0t-40 0-40 0-40 0z" opacity=".85" /><path class="line" d="M268 62v48m-7-9l7 9 7-9" /></g>
+    <rect class="nut" x="82" y="134" width="16" height="36" rx="3" /><rect class="nut" x="260" y="28" width="16" height="30" rx="3" />
+    <L k="naturel" x={92} y={196} /><L k="propane" x={268} y={196} />
+  </>,
+  bornes: ({ c, L }) => <>
+    <rect class="china" x="20" y="18" width="320" height="76" rx="8" />
+    {[[52, '#L'], [94, '#N'], [136, ''], [206, '1'], [240, '2'], [294, 'S']].map(([x, n]) => <g key={x}><rect class="nut" x={Number(x) - 14} y="52" width="28" height="30" rx="3" /><circle class="paper" cx={x} cy="67" r="6" /><text class="small" x={x} y="42">{String(n).replace('#', '')}</text></g>)}
+    <path class="line" d="M136 22v8m-10 0h20m-16 5h12m-8 5h4" />
+    <path class={c('phase', 'pipe thin red')} d="M52 82v94" /><path class={c('neutre', 'pipe thin blue')} d="M94 82v94" /><path class={c('terre', 'pipe thin green')} d="M136 82v94" /><path class={c('terre', 'dash yellow')} d="M136 82v94" />
+    <g class={c('thermostat')}><path class="line" d="M206 82v40h6M240 82v40h-6" /><rect class="glass" x="204" y="116" width="38" height="38" rx="5" /><path class="line" d="M212 140l18-10" /></g><g class={c('sonde')}><path class="line" d="M290 82v56M298 82v56" /><circle class="hot" cx="294" cy="144" r="9" /></g>
+    <L k="phase" x={46} y={200} /><L k="neutre" x={94} y={214} /><L k="terre" x={140} y={200} /><L k="thermostat" x={222} y={176} /><L k="sonde" x={304} y={176} />
+  </>,
+  poele: ({ c, L }) => <>
+    <path class="needle" d="M40 204V104L180 34l140 70v100z" /><path class={c('air', 'line cold')} d="M8 184h92m-10-7l10 7-10 7" />
+    <path class="pipe big grey" d="M222 150V16" /><path class={c('sortie', 'line')} d="M242 36h34m-34-22h34M262 16v18" /><path class="dash" d="M180 34h80" />
+    <rect class="nut" x="192" y="148" width="60" height="52" rx="5" /><rect class="glass" x="202" y="160" width="40" height="24" rx="2" /><path class="flame2" d="M222 182c-10-8-6-14 0-20 6 6 10 12 0 20z" />
+    <rect class="wood" x="120" y="112" width="26" height="92" /><path class={c('distance', 'line')} d="M148 134h62m-54-6l-8 6 8 6m46-12l8 6-8 6" />
+    <L k="sortie" x={284} y={30} a="start" /><L k="distance" x={178} y={124} /><L k="air" x={48} y={172} a="start" />
+  </>,
+  cuisine: ({ c, L }) => <>
+    <path class="china" d="M20 26h130v50q0 8-8 8H34q-8 0-8-8V26z" /><path class="line" d="M84 26V8h24v8" />
+    <g class={c('siphon')}><path class="pipe thin grey" d="M84 84v52q0 20 18 20t18-20v-12h40V76" /><path class="pipe thin grey" d="M120 124h48" /></g><path class="pipe grey" d="M164 124h14v84" />
+    <path class={c('tuyau', 'rod')} d="M200 152h-12V66q0-12-14-12t-14 12v12" />
+    <rect class="china" x="200" y="62" width="130" height="140" rx="6" /><circle class="glass" cx="265" cy="140" r="36" /><path class="line" d="M214 82h40" /><circle class="nut" cx="310" cy="82" r="6" />
+    <g class={c('robinet')}><path class="pipe thin blue" d="M350 30h-60v32" /><rect class="brass" x="310" y="20" width="22" height="18" rx="3" /></g>
+    <L k="siphon" x={74} y={178} /><L k="tuyau" x={160} y={42} a="start" /><L k="robinet" x={352} y={14} a="end" />
+  </>,
+  relevage: ({ c, L }) => <>
+    <rect class="wood" x="0" y="66" width="360" height="154" opacity=".45" /><path class="line" d="M0 66h360" /><path class="paper" d="M60 86h130v120H60z" /><path class="glass" d="M60 150h130v56H60z" />
+    <path class="pipe grey" d="M0 104h62" /><g class={c('pompe')}><rect class="nut" x="130" y="164" width="44" height="40" rx="6" /><path class="line" d="M145 176l16 8-16 8z" /></g>
+    <path class="pipe thin grey" d="M152 164V36h150v28" /><path class={c('egout', 'pipe big grey')} d="M262 78h98" /><path class={c('clapet', 'brass')} d="M138 102h28v20h-28z" /><path class="line" d="M144 118l16-6" />
+    <g class={c('flotteur')}><path class="line" d="M84 100v40" /><circle class="hot" cx="84" cy="150" r="11" /></g><path class={c('event', 'pipe thin grey')} d="M106 86V10" />
+    <L k="pompe" x={204} y={188} a="start" /><L k="clapet" x={204} y={118} a="start" /><L k="flotteur" x={84} y={184} /><L k="event" x={94} y={26} a="end" /><L k="egout" x={304} y={110} />
+  </>,
+  surpresseur: ({ c, L }) => <>
+    <rect class="wood" x="0" y="128" width="360" height="92" opacity=".45" /><path class="paper" d="M34 120h50v92H34z" /><path class="glass" d="M34 182h50v30H34z" /><path class="pipe thin blue" d="M59 198V92h74" /><path class="pipe thin blue" d="M160 92h170" /><g class={c('puits')}><path class="line" d="M100 92v90m-6-82l6-8 6 8m-12 74l6 8 6-8" /></g>
+    <g class={c('pompe')}><rect class="nut" x="126" y="72" width="46" height="40" rx="6" /><path class="line" d="M141 84l16 8-16 8z" /></g><g class={c('pressostat')}><path class="line" d="M198 90V62" /><rect class="china" x="182" y="34" width="32" height="28" rx="4" /><path class="line" d="M190 54l14-10" /></g>
+    <g class={c('reservoir')}><path class="line" d="M276 90v-8" /><rect class="china" x="240" y="8" width="72" height="74" rx="22" /><path class="glass" d="M242 50q34-22 68 0v10q0 20-20 20h-28q-20 0-20-20z" /></g>
+    <L k="puits" x={114} y={152} a="start" /><L k="pompe" x={142} y={60} /><L k="pressostat" x={198} y={26} /><L k="reservoir" x={286} y={114} />
+  </>,
+  adoucisseur: ({ c, L }) => <>
+    <path class="pipe thin blue" d="M6 46h100M174 46h180" /><path class={c('bypass', 'pipe thin blue')} d="M76 46V16h132v30" /><path class={c('bypass', 'brass')} d="M130 6l22 20V6l-22 20z" />
+    <rect class="nut" x="102" y="36" width="76" height="26" rx="5" /><g class={c('resine')}><rect class="china" x="112" y="62" width="56" height="132" rx="18" />{[0, 1, 2, 3, 4].flatMap(y => [0, 1, 2].map(x => <circle key={`${x}${y}`} class="flame2" cx={125 + x * 15} cy={98 + y * 19} r="6" />))}</g>
+    <g class={c('sel')}><path class="line" d="M178 56h40v40" /><path class="china" d="M196 96h84v98h-84z" /><path class="glass" d="M198 150h80v42h-80z" /><path class="paper" d="M204 190l34-32 34 32z" /></g><rect class={c('filtre', 'brass')} x="26" y="34" width="26" height="50" rx="4" />
+    <L k="bypass" x={216} y={16} a="start" /><L k="resine" x={140} y={212} /><L k="sel" x={238} y={212} /><L k="filtre" x={40} y={104} />
+  </>,
+  doubleFlux: ({ c, L }) => <>
+    <path class={c('neuf', 'pipe blue')} d="M8 40h110l124 124h40" /><path class={c('sale', 'pipe red')} d="M352 40H242L118 164H78" /><path class="line" d="M262 164h86m-9-7l9 7-9 7M98 164H12m9-7l-9 7 9 7" />
+    <path class={c('echangeur', 'china')} d="M180 42l60 60-60 60-60-60z" opacity=".8" /><path class="line" d="M140 82l60 60M160 62l60 60M220 82l-60 60M200 62l-60 60" />
+    <g class={c('filtre')}><path class="brass" d="M62 26h14v28H62zM284 26h14v28h-14z" /></g><g class={c('condensats')}><path class="line" d="M180 164v16q0 12 9 12t9-12v-4h10v32" /></g>
+    <L k="neuf" x={10} y={22} a="start" /><L k="sale" x={350} y={22} a="end" /><L k="echangeur" x={180} y={34} /><L k="filtre" x={70} y={76} /><L k="condensats" x={216} y={206} a="start" />
+  </>,
+  batiSupport: ({ c, L }) => <>
+    <rect class="wood" x="0" y="200" width="360" height="20" /><g class={c('cadre')}><path class="needle" d="M70 200V24h104v176M70 130h104" /><path class="nut" d="M58 194h26v8H58zM162 194h26v8h-26z" /></g>
+    <g class={c('reservoir')}><rect class="glass" x="82" y="44" width="80" height="62" rx="6" /></g><rect class="china" x="190" y="10" width="12" height="190" /><rect class={c('plaque', 'hot')} x="202" y="58" width="8" height="30" rx="2" />
+    <path class={c('cuvette', 'china')} d="M204 132h112q0 40-40 44h-44q-20 0-28-14z" /><path class="pipe grey" d="M204 156h-82v44" /><path class={c('hauteur', 'line')} d="M334 130v68m-6-60l6-8 6 8m-12 52l6 8 6-8" />
+    <L k="cadre" x={62} y={18} a="start" /><L k="reservoir" x={122} y={80} /><L k="plaque" x={218} y={76} a="start" /><L k="cuvette" x={256} y={124} /><L k="hauteur" x={324} y={194} a="end" />
+  </>,
+  baignoire: ({ c, L }) => <>
+    <rect class="wood" x="0" y="204" width="360" height="16" /><rect class="wall" x="0" y="0" width="24" height="204" /><path class="china" d="M26 62h300v12h-10l-14 74q-4 16-20 16H74q-18 0-22-16L38 74H26z" /><path class="glass" d="M44 92h264l-12 54q-4 10-16 10H76q-14 0-18-10z" />
+    <path class={c('joint', 'seal')} d="M26 44v18" /><g class={c('tropplein')}><circle class="brass" cx="300" cy="84" r="6" /><path class="line" d="M306 86h28v88h-52" /></g><rect class={c('bonde', 'brass')} x="256" y="156" width="24" height="12" rx="2" />
+    <path class={c('siphon', 'pipe thin grey')} d="M268 168v16q0 12-12 12t-12-12v-4H24" /><rect class={c('trappe', 'line')} x="222" y="172" width="70" height="30" /><path class="nut" d="M80 164h10v40H80zM180 164h10v40h-10z" />
+    <L k="joint" x={36} y={40} a="start" /><L k="tropplein" x={290} y={52} /><L k="bonde" x={240} y={144} /><L k="siphon" x={136} y={170} /><L k="trappe" x={352} y={198} a="end" />
+  </>,
+  filetages: ({ c, L }) => <>
+    <g class={c('male')}><rect class="brass" x="14" y="62" width="60" height="76" /><rect class="brass" x="74" y="72" width="84" height="56" /><path class="line" d="M88 72l6 56M102 72l6 56M116 72l6 56M130 72l6 56M144 72l6 56" /></g>
+    <g class={c('femelle')}><rect class="brass" x="206" y="52" width="140" height="96" /><rect class="paper" x="208" y="72" width="90" height="56" /><path class="line" d="M214 72l6 56M228 72l6 56M242 72l6 56M256 72l6 56M270 72l6 56M284 72l6 56" /></g>
+    <path class="line" d="M166 100h30m-9-8l9 8-9 8" /><L k="male" x={86} y={180} always /><L k="femelle" x={276} y={180} always />
+  </>,
+  prepaCuivre: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class={tube} d="M10 46h160" /><g class={c('e1')}><path class="nut" d="M66 14h48v12H78v40h36v12H66z" /><circle class="brass" cx="98" cy="28" r="9" /><path class="rod" d="M114 72h34" /></g><L k="e1" x={90} y={98} /></P>
+    <P n={1}><path class={tube} d="M10 46h90" /><g class={c('e2')}><path class="hot" d="M92 36l24 10-24 10z" /><path class="rod" d="M116 46h44" /><path class="line" d="M134 28q14 18 0 36m0-11v11h10" /></g><L k="e2" x={90} y={98} /></P>
+    <P n={2}><path class={tube} d="M10 46h150" /><g class={c('e3')}><rect class="wood" x="92" y="30" width="48" height="32" rx="6" /><path class="line" d="M88 20h56m-48-6l-8 6 8 6m40-12l8 6-8 6" /></g><L k="e3" x={90} y={98} /></P>
+    <P n={3}><path class={tube} d="M10 46h110" /><g class={c('e4')}><rect class="zone-2" x="78" y="38" width="42" height="16" /><path class="brass" d="M104 32h16v28h-16z" opacity="0" /><path class="wood" d="M92 26h16v12H92z" /><path class="rod" d="M100 24l34-16" /></g><L k="e4" x={90} y={98} /></P>
+  </>,
+  epi: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('lunettes')}><path class="glass" d="M30 34h52v16q0 16-18 16H48q-18 0-18-16zM98 34h52v16q0 16-18 16h-16q-18 0-18-16z" /><path class="line" d="M82 40q8-6 16 0M30 38L16 30M150 38l14-8" /></g><L k="lunettes" x={90} y={98} /></P>
+    <P n={1}><g class={c('gants')}><path class="hot" d="M62 76V46l-16-12q-4-10 8-8l14 8V16q0-6 6-6t6 6v-4q0-6 6-6t6 6v4q0-6 6-6t6 6v6q0-5 6-5t6 5v34q0 12-8 20z" /><path class="line" d="M62 64h46M80 16v20M92 16v20M104 18v18" /></g><L k="gants" x={90} y={98} /></P>
+    <P n={2}><g class={c('chaussures')}><path class="nut" d="M50 12h34v28q10 10 36 12 16 2 16 18H50z" /><path class="brass" d="M116 51q20 2 20 19h-28q0-12 8-19z" /><path class="needle" d="M48 74h90" /></g><L k="chaussures" x={90} y={100} /></P>
+    <P n={3}><g class={c('casque')}><path class="flame2" d="M44 58q0-42 46-42t46 42z" stroke="var(--ink)" stroke-width="2" /><path class="line" d="M78 18v28M102 18v28" /><path class="needle" d="M34 60h112" /></g><L k="casque" x={90} y={96} /></P>
   </>,
 };
 

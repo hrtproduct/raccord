@@ -1,4 +1,6 @@
 # Historique
+## 0.4.0 (2027-01-01)
+Explications des quiz : 159 réponses réécrites pour dire pourquoi la réponse est la bonne. 24 nouveaux schémas ; les purgeurs apparaissent sur le circuit de chauffage. Fiches sans aucun schéma : 11, contre 28 avant.
 ## 0.3.0 (2027-01-01)
 Cintrage : 5 nouvelles fiches (formes, outils, coude à 90°, baïonnette, chapeau de gendarme), 9 schémas, 1 tableau et 6 mots. Les encadrés « Pourquoi ? » qui donnaient un conseil et non une raison s'appellent maintenant « Bon à savoir ». Toutes les raisons restantes sont réécrites pour expliquer clairement le geste.
 ## 0.2.1 (2027-01-01)

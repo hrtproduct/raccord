@@ -11,8 +11,8 @@ export const chauffage2 = [
     ['Basse température', 'Grands radiateurs ou plancher : ils chauffent avec de l’eau à 35-50 °C.', '+ Parfait pour une pompe à chaleur ou une chaudière à condensation.'],
     ['Ventilo-convecteur', 'Un ventilateur souffle sur une batterie d’eau. Il chauffe, et peut rafraîchir.', '+ En froid, il lui faut une évacuation de condensats.'],
   ], [
-    paires('Relie chaque matière à son caractère.', [['Fonte', 'Reste chaude longtemps'], ['Acier', 'Le plus courant'], ['Aluminium', 'Très rapide et léger']], 'Le choix dépend de l’usage de la pièce.'),
-    q('Quel émetteur va le mieux avec une pompe à chaleur ?', 'Le plancher chauffant', ['Un petit radiateur très chaud', 'Un poêle'], 'Il chauffe avec de l’eau peu chaude.'),
+    paires('Relie chaque matière à son caractère.', [['Fonte', 'Reste chaude longtemps'], ['Acier', 'Le plus courant'], ['Aluminium', 'Très rapide et léger']], 'La fonte est lourde : elle garde la chaleur. L’aluminium est léger : il chauffe et refroidit vite. L’acier est le plus vendu.'),
+    q('Quel émetteur va le mieux avec une pompe à chaleur ?', 'Le plancher chauffant', ['Un petit radiateur très chaud', 'Un poêle'], 'Le plancher est très grand : de l’eau à 30-40 °C suffit. C’est là que la pompe à chaleur consomme le moins.'),
     vf('Le rayonnement chauffe surtout l’air.', false, 'Non : il chauffe les corps et les objets. La convection chauffe l’air.'),
     q('Que veut dire « inertie » ?', 'Garder la chaleur longtemps', ['Chauffer très vite', 'Faire peu de bruit'], 'La fonte et les planchers en ont beaucoup.'),
   ]),
@@ -26,8 +26,8 @@ export const chauffage2 = [
   ], [
     q('Pourquoi mettre un radiateur sous la fenêtre ?', 'Pour réchauffer l’air froid qui descend', ['Pour gagner de la place', 'Pour sécher les vitres'], 'On évite un courant d’air froid.'),
     vf('Un meuble collé devant le radiateur ne change rien.', false, 'Il bloque l’air chaud et le rayonnement.'),
-    ordre('Remets la pose dans l’ordre.', ['Choisir la puissance', 'Tracer de niveau', 'Fixer les consoles', 'Équiper le radiateur', 'Accrocher et raccorder', 'Remplir et purger'], 'On équipe au sol, on accroche ensuite.'),
-    q('Quel espace laisser sous le radiateur ?', 'Environ 10 cm', ['1 cm', '50 cm'], 'L’air doit entrer par le bas.'),
+    ordre('Remets la pose dans l’ordre.', ['Choisir la puissance', 'Tracer de niveau', 'Fixer les consoles', 'Équiper le radiateur', 'Accrocher et raccorder', 'Remplir et purger'], 'On trace et on fixe les supports d’abord. On équipe le radiateur au sol, car les écrous sont plus faciles à serrer, puis on accroche.'),
+    q('Quel espace laisser sous le radiateur ?', 'Environ 10 cm', ['1 cm', '50 cm'], 'L’air froid entre par le bas, chauffe et sort par le haut. Trop près du sol, il ne passe plus.'),
   ]),
   fiche('thermostatique', 'chauffage', 'Régulation', 'Le robinet thermostatique', 'Il ferme tout seul quand la pièce est assez chaude.', ['capmit', 'metier'], [
     ['Comment ça marche', 'Dans la tête, un liquide ou un gaz gonfle avec la chaleur et pousse une tige. L’eau passe moins.', '+ Pas de pile, pas de courant.', 'radiateur', ['robinet']],
@@ -36,10 +36,10 @@ export const chauffage2 = [
     ['Pas partout', 'Dans la pièce du thermostat d’ambiance, on laisse le radiateur ouvert, sans tête thermostatique.', 'On n’en met pas là parce que la tête et le thermostat se battraient : la chaudière tournerait sans arrêt, ou la maison resterait froide.'],
     ['Le radiateur reste froid', 'Tête sur 5 mais froid ? La tige est souvent collée après l’été. Enlève la tête et fais bouger la tige doucement.', '+ Ne tire pas dessus : elle peut sortir avec l’eau.'],
   ], [
-    q('Vers quelle température correspond le 3 ?', '20 °C', ['7 °C', '15 °C', '28 °C'], 'C’est une bonne valeur pour le salon.'),
+    q('Vers quelle température correspond le 3 ?', '20 °C', ['7 °C', '15 °C', '28 °C'], 'Les chiffres sont des températures, pas des puissances. 3 correspond à peu près à 20 °C, bien pour le salon.'),
     vf('Mettre la tête sur 5 chauffe la pièce plus vite.', false, 'Non : elle s’ouvre pareil, mais s’arrête plus tard.'),
-    q('En octobre, un radiateur reste froid. Première idée ?', 'La tige est collée', ['La chaudière est trop grande', 'Le mur est humide'], 'Elle n’a pas bougé de l’été.'),
-    q('Où ne met-on pas de tête thermostatique ?', 'Dans la pièce du thermostat', ['Dans la chambre', 'Dans le bureau'], 'Un seul chef par pièce.'),
+    q('En octobre, un radiateur reste froid. Première idée ?', 'La tige est collée', ['La chaudière est trop grande', 'Le mur est humide'], 'Fermée tout l’été, la tige s’est collée. On retire la tête et on la fait bouger doucement.'),
+    q('Où ne met-on pas de tête thermostatique ?', 'Dans la pièce du thermostat', ['Dans la chambre', 'Dans le bureau'], 'La tête fermerait le radiateur avant que le thermostat ait assez chaud. La chaudière tournerait pour rien.'),
   ]),
   fiche('equilibrage', 'chauffage', 'Régulation', 'Équilibrer les radiateurs', 'Le premier est brûlant, le dernier est froid : l’eau prend le chemin le plus facile.', ['xpair-formules', 'capmit', 'metier'], [
     ['Le problème', 'L’eau préfère les radiateurs proches. Les plus loin n’en ont pas assez.'],
@@ -49,10 +49,10 @@ export const chauffage2 = [
     ['Patience', 'Change un réglage, attends une demi-heure, mesure encore. Note les tours.'],
     ['Ne pas confondre', 'Un radiateur froid en haut : c’est de l’air. Froid en bas : c’est de la boue. Froid partout au bout du réseau : c’est l’équilibrage.'],
   ], [
-    paires('Relie chaque signe à sa cause.', [['Froid en haut', 'De l’air'], ['Froid en bas', 'De la boue'], ['Dernier radiateur froid', 'Équilibrage']], 'Le bon signe donne le bon geste.'),
+    paires('Relie chaque signe à sa cause.', [['Froid en haut', 'De l’air'], ['Froid en bas', 'De la boue'], ['Dernier radiateur froid', 'Équilibrage']], 'L’air est léger : il reste en haut. La boue est lourde : elle reste en bas. Le dernier radiateur froid manque de débit.'),
     q('Sur quoi agit-on pour équilibrer ?', 'Le té de réglage', ['Le purgeur', 'La soupape'], 'Il règle le débit de chaque radiateur.'),
-    q('Quel radiateur freine-t-on ?', 'Le plus proche et le plus chaud', ['Le plus loin et le plus froid', 'Aucun'], 'On laisse de l’eau aux autres.'),
-    vf('On peut tout régler en cinq minutes.', false, 'Il faut attendre entre chaque réglage.'),
+    q('Quel radiateur freine-t-on ?', 'Le plus proche et le plus chaud', ['Le plus loin et le plus froid', 'Aucun'], 'L’eau va au plus facile, donc au plus proche. En le freinant, on en laisse aux autres.'),
+    vf('On peut tout régler en cinq minutes.', false, 'Les radiateurs mettent du temps à changer de température. Il faut attendre entre chaque réglage.'),
   ]),
   fiche('plancher-chauffant', 'chauffage', 'Plancher chauffant', 'Le plancher chauffant à eau', 'Des dizaines de mètres de tube sous tes pieds.', ['aqc-plancher', 'rage', 'metier'], [
     ['Le principe', 'De l’eau à 30-40 °C circule dans des tubes noyés dans la chape. Tout le sol chauffe doucement.', '+ La surface du sol ne dépasse pas 28 °C.', 'plancher', ['tube']],
@@ -62,11 +62,11 @@ export const chauffage2 = [
     ['L’essai', 'Avant la chape : essai à 2 fois la pression de service, avec 6 bar au minimum. On garde la pression pendant le coulage.', 'On garde la pression pendant le coulage : si un outil perce un tube, l’aiguille baisse et on le voit tout de suite.'],
     ['La première chauffe', 'On attend le séchage de la chape, puis on monte la température petit à petit.', 'On chauffe petit à petit parce que, trop vite, la chape se fissure.'],
   ], [
-    ordre('De bas en haut, dans quel ordre ?', ['Dalle', 'Isolant', 'Tube', 'Chape', 'Carrelage'], 'L’isolant est dessous : la chaleur monte.'),
+    ordre('De bas en haut, dans quel ordre ?', ['Dalle', 'Isolant', 'Tube', 'Chape', 'Carrelage'], 'L’isolant est sous le tube pour que la chaleur ne parte pas vers le bas. La chape couvre le tube et chauffe la pièce.'),
     q('Température maximum à la surface du sol ?', '28 °C', ['18 °C', '45 °C', '60 °C'], 'Au-dessus, c’est mauvais pour les jambes et le confort.'),
     vf('On peut cacher un raccord de tube dans la chape.', false, 'Non : chaque boucle est d’un seul morceau.'),
-    q('Pression de service 2 bar. À combien fait-on l’essai ?', '6 bar', ['2 bar', '4 bar', '12 bar'], '2 × 2 = 4, mais le minimum est 6 bar.'),
-    q('À quoi sert la bande autour de la pièce ?', 'À laisser la chape bouger', ['À décorer', 'À chauffer les murs'], 'La chape s’allonge en chauffant.'),
+    q('Pression de service 2 bar. À combien fait-on l’essai ?', '6 bar', ['2 bar', '4 bar', '12 bar'], 'On teste à 2 fois la pression de service, avec 6 bar au minimum. Ici 2 × 2 = 4 : on prend donc 6.'),
+    q('À quoi sert la bande autour de la pièce ?', 'À laisser la chape bouger', ['À décorer', 'À chauffer les murs'], 'La chape s’allonge en chauffant. Sans bande souple, elle pousse les murs et se fend.'),
   ]),
   fiche('regulation', 'chauffage', 'Régulation', 'Thermostat, sonde et loi d’eau', 'La régulation, c’est le cerveau du chauffage.', ['capmit', 'rage', 'metier'], [
     ['Le thermostat d’ambiance', 'Il mesure la pièce et dit à la chaudière de marcher ou non. À 1,50 m du sol, loin du soleil, des radiateurs et des courants d’air.', 'On choisit bien sa place parce que c’est lui qui commande : s’il se trompe, toute la maison a trop chaud ou trop froid.'],
@@ -82,15 +82,15 @@ export const chauffage2 = [
     qui(['J’ai trois passages.', 'Je mélange le chaud et le tiède.', 'Un petit moteur me tourne.'], 'La vanne trois voies', ['La soupape', 'Le té de réglage', 'Le clapet'], 'Elle règle la température du départ.'),
   ]),
   fiche('reseaux-chauffage', 'chauffage', 'Comprendre le circuit', 'Monotube, bitube, pieuvre', 'Trois façons de relier les radiateurs.', ['capmit', 'metier'], [
-    ['Monotube', 'Un seul tuyau fait le tour. L’eau passe d’un radiateur au suivant et se refroidit.', '+ Le dernier radiateur doit être plus grand. On le voit dans d’anciennes maisons.'],
-    ['Bitube', 'Un tuyau pour le départ, un pour le retour. Chaque radiateur reçoit de l’eau aussi chaude.', '+ Le plus courant.', 'circuit', ['depart', 'retour']],
-    ['Pieuvre', 'Chaque radiateur a ses deux tubes jusqu’au collecteur.', '+ Pas de raccord caché, réglage facile.'],
-    ['Reconnaître', 'Un seul gros tuyau qui passe sous tous les radiateurs : monotube. Deux tuyaux côte à côte : bitube.', '+ À savoir avant de changer un radiateur ou de poser une pompe à chaleur.'],
+    ['Monotube', 'Un seul tuyau fait le tour. L’eau passe d’un radiateur au suivant et se refroidit.', '+ Le dernier radiateur doit être plus grand. On le voit dans d’anciennes maisons.', 'reseaux', ['mono']],
+    ['Bitube', 'Un tuyau pour le départ, un pour le retour. Chaque radiateur reçoit de l’eau aussi chaude.', '+ Le plus courant.', 'reseaux', ['bi']],
+    ['Pieuvre', 'Chaque radiateur a ses deux tubes jusqu’au collecteur.', '+ Pas de raccord caché, réglage facile.', 'reseaux', ['pieuvre']],
+    ['Reconnaître', 'Un seul gros tuyau qui passe sous tous les radiateurs : monotube. Deux tuyaux côte à côte : bitube.', '+ À savoir avant de changer un radiateur ou de poser une pompe à chaleur.', 'reseaux'],
     ['Points hauts, points bas', 'Purgeur en haut, vidange en bas.', 'Le purgeur est en haut parce que l’air monte. La vidange est en bas parce que l’eau descend.'],
   ], [
-    paires('Relie chaque réseau à sa phrase.', [['Monotube', 'Un tuyau en boucle'], ['Bitube', 'Départ et retour séparés'], ['Pieuvre', 'Tout part du collecteur']], 'Trois dessins à reconnaître.'),
+    paires('Relie chaque réseau à sa phrase.', [['Monotube', 'Un tuyau en boucle'], ['Bitube', 'Départ et retour séparés'], ['Pieuvre', 'Tout part du collecteur']], 'Monotube : un seul tuyau fait le tour. Bitube : un tuyau aller, un tuyau retour. Pieuvre : chaque radiateur a ses deux tubes.'),
     q('En monotube, quel radiateur reçoit l’eau la moins chaude ?', 'Le dernier', ['Le premier', 'Tous pareil'], 'L’eau se refroidit à chaque radiateur.'),
-    q('Où met-on un purgeur ?', 'Au point haut', ['Au point bas', 'Sur le compteur'], 'L’air monte.'),
+    q('Où met-on un purgeur ?', 'Au point haut', ['Au point bas', 'Sur le compteur'], 'L’air est plus léger que l’eau : il monte et se coince en haut. C’est là qu’il faut le faire sortir.'),
     vf('En bitube, tous les radiateurs reçoivent une eau à peu près aussi chaude.', true, 'Oui, le retour ne passe pas par le radiateur suivant.'),
   ]),
   fiche('generateurs', 'chauffage', 'Énergies et combustion', 'Gaz, fioul, bois, électricité : choisir l’énergie', 'Chaque énergie a sa machine, ses avantages et ses contraintes.', ['capmit', 'metier'], [
@@ -102,9 +102,9 @@ export const chauffage2 = [
     ['La condensation', 'Les fumées contiennent de la vapeur. En la refroidissant, on récupère encore de la chaleur. Il faut un retour assez froid, sous 55 °C environ.', '+ Plus l’eau revient froide, mieux ça marche.'],
   ], [
     q('Quand une chaudière à condensation marche-t-elle le mieux ?', 'Avec un retour peu chaud', ['Avec un retour très chaud', 'Fenêtre ouverte'], 'La vapeur des fumées condense sur l’échangeur froid.'),
-    paires('Relie chaque énergie à son stockage.', [['Fioul', 'Cuve'], ['Granulés', 'Silo ou sacs'], ['Gaz naturel', 'Aucun, il vient de la rue']], 'Le stockage compte dans le choix.'),
+    paires('Relie chaque énergie à son stockage.', [['Fioul', 'Cuve'], ['Granulés', 'Silo ou sacs'], ['Gaz naturel', 'Aucun, il vient de la rue']], 'Le fioul est liquide : il lui faut une cuve. Les granulés vont en silo ou en sacs. Le gaz naturel arrive par un tuyau.'),
     vf('Un radiateur électrique donne 3 kWh de chaleur pour 1 kWh d’électricité.', false, 'Non, 1 pour 1. C’est la pompe à chaleur qui en donne environ 3.'),
-    qui(['Je récupère la chaleur des fumées.', 'Je fais de l’eau acide.', 'Mon retour doit être tiède.'], 'La chaudière à condensation', ['Le poêle à bûches', 'Le radiateur électrique', 'Le plancher chauffant'], 'D’où le tuyau des condensats.'),
+    qui(['Je récupère la chaleur des fumées.', 'Je fais de l’eau acide.', 'Mon retour doit être tiède.'], 'La chaudière à condensation', ['Le poêle à bûches', 'Le radiateur électrique', 'Le plancher chauffant'], 'En refroidissant, la vapeur des fumées redevient de l’eau et rend sa chaleur. Cette eau acide part par le tuyau des condensats.'),
   ]),
   fiche('combustion', 'chauffage', 'Énergies et combustion', 'Brûleurs, flamme et fumées', 'Un combustible, de l’air, une étincelle. Et des fumées à sortir.', ['capmit', 'sp-entretien', 'cegibat', 'metier'], [
     ['Le triangle du feu', 'Combustible + air + chaleur. Enlève un côté, et le feu s’arrête.'],
@@ -115,12 +115,12 @@ export const chauffage2 = [
     ['Sortir les fumées', 'Conduit de cheminée (tirage naturel) ou ventouse. Le conduit se ramone.', 'On ramone parce qu’un conduit bouché, même par un nid d’oiseau, fait revenir les fumées. Elles peuvent tuer.', 'ventouse', ['pente']],
   ], [
     q('Quel gaz est un poison ?', 'Le CO', ['Le CO₂', 'La vapeur d’eau', 'L’oxygène'], 'Monoxyde de carbone : invisible et sans odeur.'),
-    paires('Relie chaque côté du triangle du feu.', [['Combustible', 'Gaz ou bois'], ['Comburant', 'Air'], ['Chaleur', 'Étincelle']], 'Comburant est le mot savant pour l’air du feu.'),
+    paires('Relie chaque côté du triangle du feu.', [['Combustible', 'Gaz ou bois'], ['Comburant', 'Air'], ['Chaleur', 'Étincelle']], 'Le combustible brûle, le comburant (l’air) le fait brûler, la chaleur lance le feu. Enlève un des trois : le feu s’arrête.'),
     vf('Un brûleur atmosphérique a un ventilateur.', false, 'Non : c’est le brûleur à air soufflé.'),
     q('Quel appareil contrôle la combustion ?', 'L’analyseur de fumées', ['Le multimètre', 'Le manomètre'], 'Il mesure le CO, le CO₂ et la température.'),
   ], GAZ),
   fiche('reseau-gaz', 'chauffage', 'Énergies et combustion', 'Le gaz dans la maison', 'Du compteur à l’appareil : peu de pièces, beaucoup de règles.', ['cegibat', 'capmis', 'metier'], [
-    ['Les gaz', 'Gaz naturel : plus léger que l’air, il monte. Butane et propane : plus lourds, ils restent au sol.', '+ Une fuite de propane s’accumule dans une cave.'],
+    ['Les gaz', 'Gaz naturel : plus léger que l’air, il monte. Butane et propane : plus lourds, ils restent au sol.', '+ Une fuite de propane s’accumule dans une cave.', 'gaz'],
     ['Les pressions', 'Dans la maison, elles sont très faibles : environ 20 mbar en gaz naturel, 28 en butane, 37 en propane.', '+ 1 bar = 1 000 mbar.'],
     ['Le robinet de coupure', 'Près de l’appareil, visible et facile à atteindre. Un autre près du compteur.'],
     ['Les tuyaux', 'Cuivre ou acier prévus pour le gaz, assemblés selon les règles. Une chaudière se raccorde en rigide ou en flexible métallique à durée illimitée.', '+ Jamais de PER ni de raccord de plomberie ordinaire.'],
@@ -128,9 +128,9 @@ export const chauffage2 = [
     ['Contrôler', 'Essai d’étanchéité, recherche de fuite au produit moussant, certificat de conformité.'],
   ], [
     q('Fuite de propane dans une cave. Où est le gaz ?', 'Au sol', ['Au plafond', 'Nulle part'], 'Il est plus lourd que l’air.'),
-    paires('Relie chaque gaz à sa pression.', [['Gaz naturel', '20 mbar'], ['Butane', '28 mbar'], ['Propane', '37 mbar']], 'Ces valeurs sont sur la plaque de l’appareil.'),
+    paires('Relie chaque gaz à sa pression.', [['Gaz naturel', '20 mbar'], ['Butane', '28 mbar'], ['Propane', '37 mbar']], 'Naturel 20, butane 28, propane 37 mbar. Vérifie toujours la plaque : un appareil réglé pour un gaz ne va pas avec un autre.'),
     vf('On peut alimenter une chaudière gaz avec du PER.', false, 'Jamais. Il n’est pas fait pour le gaz.'),
-    q('0,02 bar, c’est…', '20 mbar', ['2 mbar', '200 mbar', '2 000 mbar'], '0,02 × 1 000 = 20.'),
+    q('0,02 bar, c’est…', '20 mbar', ['2 mbar', '200 mbar', '2 000 mbar'], '1 bar = 1 000 mbar. Donc 0,02 × 1 000 = 20 mbar.'),
   ], GAZ),
   fiche('entretien-chaudiere', 'chauffage', 'Entretien et pannes', 'L’entretien annuel d’une chaudière', 'Une visite par an, un document, et moins de pannes.', ['sp-entretien', 'capmit', 'metier'], [
     ['Une obligation', 'Tous les ans pour une chaudière de 4 à 400 kW : gaz, fioul, bois. Par un professionnel qualifié.', '+ En location, c’est le locataire qui s’en occupe pour une chaudière individuelle, sauf si le bail dit autre chose.'],
@@ -142,7 +142,7 @@ export const chauffage2 = [
   ], [
     q('L’air de la pièce est à 60 ppm de CO. Que fais-tu ?', 'J’arrête l’appareil', ['Je note et je pars', 'Je monte le chauffage'], 'À partir de 50 ppm, danger grave et immédiat.'),
     q('Tous les combien l’entretien ?', 'Tous les ans', ['Tous les 3 ans', 'Tous les 10 ans'], 'C’est obligatoire de 4 à 400 kW.'),
-    ordre('Remets la visite dans l’ordre.', ['Parler au client', 'Couper et laisser refroidir', 'Nettoyer', 'Contrôler les sécurités', 'Rallumer et mesurer', 'Remettre l’attestation'], 'On mesure après le nettoyage, appareil en marche.'),
+    ordre('Remets la visite dans l’ordre.', ['Parler au client', 'Couper et laisser refroidir', 'Nettoyer', 'Contrôler les sécurités', 'Rallumer et mesurer', 'Remettre l’attestation'], 'On nettoie d’abord, puis on mesure appareil en marche : la mesure montre ainsi l’état réel après l’entretien.'),
     q('Délai pour donner l’attestation ?', '15 jours', ['1 an', '3 mois'], 'Quinze jours au plus après la visite.'),
   ], GAZ),
   fiche('panne-chauffage', 'chauffage', 'Entretien et pannes', 'Le chauffage ne marche plus : la méthode', 'Observer, réfléchir, tester une seule chose à la fois.', ['capmit', 'metier'], [
@@ -153,8 +153,8 @@ export const chauffage2 = [
     ['La pression monte et la soupape coule', 'Vase d’expansion dégonflé, ou robinet de remplissage mal fermé.', undefined, 'circuit', ['vase', 'soupape']],
     ['Le code d’erreur', 'La notice donne sa signification. Réarme une fois. S’il revient, n’insiste pas.', 'On n’insiste pas parce qu’une sécurité qui saute signale un vrai danger. Il faut trouver la cause.'],
   ], [
-    paires('Relie chaque signe à une piste.', [['Pression à 0,4 bar', 'Manque d’eau'], ['Soupape qui coule', 'Vase dégonflé'], ['Chaudière chaude, radiateurs froids', 'Circulateur'], ['Glouglou dans les tuyaux', 'Air']], 'Quatre pannes que tu verras souvent.'),
-    ordre('Remets la méthode dans l’ordre.', ['Écouter le client', 'Contrôler courant, gaz et thermostat', 'Lire la pression', 'Lire le code d’erreur', 'Tester une pièce à la fois'], 'Le simple avant le compliqué.'),
+    paires('Relie chaque signe à une piste.', [['Pression à 0,4 bar', 'Manque d’eau'], ['Soupape qui coule', 'Vase dégonflé'], ['Chaudière chaude, radiateurs froids', 'Circulateur'], ['Glouglou dans les tuyaux', 'Air']], '0,4 bar : il manque de l’eau. Soupape qui coule : le vase n’absorbe plus. Radiateurs froids : l’eau ne tourne pas. Glouglou : de l’air.'),
+    ordre('Remets la méthode dans l’ordre.', ['Écouter le client', 'Contrôler courant, gaz et thermostat', 'Lire la pression', 'Lire le code d’erreur', 'Tester une pièce à la fois'], 'On vérifie d’abord ce qui se voit sans outil. Beaucoup de pannes s’arrêtent là.'),
     vf('Si la sécurité saute, on réarme jusqu’à ce que ça tienne.', false, 'Une fois. Ensuite, on cherche la cause.'),
     q('La pression baisse chaque semaine. Que cherches-tu ?', 'Une fuite', ['Un thermostat', 'Une tête thermostatique'], 'L’eau part quelque part : radiateur, raccord, soupape ou échangeur.'),
   ], GAZ),
@@ -165,23 +165,23 @@ export const chauffage2 = [
     ['Rincer', 'Jusqu’à ce que l’eau sorte claire. Le vase est isolé pendant le rinçage.', undefined, 'circuit', ['vase']],
     ['Protéger', 'Ajoute un inhibiteur, qui empêche la corrosion, et pose un pot à boues sur le retour.', '+ Un aimant dans le pot attrape la boue.', 'circuit', ['filtre']],
   ], [
-    ordre('Remets le désembouage dans l’ordre.', ['Injecter le produit', 'Faire circuler', 'Rincer jusqu’à l’eau claire', 'Ajouter l’inhibiteur', 'Purger et refaire la pression'], 'On nettoie, on rince, on protège.'),
+    ordre('Remets le désembouage dans l’ordre.', ['Injecter le produit', 'Faire circuler', 'Rincer jusqu’à l’eau claire', 'Ajouter l’inhibiteur', 'Purger et refaire la pression'], 'Le produit décolle la boue, le rinçage la sort. L’inhibiteur se met après, sinon le rinçage l’emporterait.'),
     q('Radiateur chaud en haut, froid en bas. C’est…', 'De la boue', ['De l’air', 'Un manque de gaz'], 'La boue est lourde et reste au fond.'),
-    q('Où met-on le pot à boues ?', 'Sur le retour', ['Sur le départ', 'Sur l’eau froide'], 'Juste avant la chaudière, pour la protéger.'),
+    q('Où met-on le pot à boues ?', 'Sur le retour', ['Sur le départ', 'Sur l’eau froide'], 'L’eau du retour ramène les saletés des radiateurs. Le pot les arrête juste avant la chaudière.'),
     vf('Ajouter souvent de l’eau neuve est bon pour le circuit.', false, 'Non : elle apporte de l’oxygène et du calcaire.'),
   ]),
   fiche('poele-granules', 'chauffage', 'Bois et solaire', 'Poêles et chaudières à bois', 'Une énergie renouvelable, qui demande un conduit parfait.', ['capmit', 'metier'], [
     ['Bûches ou granulés', 'Bûches : simple, sans courant, à recharger. Granulés : automatique, réglable, mais besoin d’électricité.'],
     ['Bois sec', 'Moins de 20 % d’humidité.', 'On brûle du bois sec parce qu’un bois mouillé fume, encrasse le conduit et chauffe mal.'],
-    ['La distance de sécurité', 'Le conduit et le poêle restent loin de tout ce qui brûle. La plaque de l’appareil et du conduit donne les distances.', 'On garde la distance parce qu’une poutre chauffée longtemps peut prendre feu, même des années plus tard.'],
-    ['Le conduit', 'Adapté au bois, avec une plaque signalétique. La sortie dépasse le toit, en général de 40 cm au-dessus du faîtage.'],
-    ['L’air', 'Prise d’air dehors, directe si possible. Une hotte peut faire refouler les fumées.'],
+    ['La distance de sécurité', 'Le conduit et le poêle restent loin de tout ce qui brûle. La plaque de l’appareil et du conduit donne les distances.', 'On garde la distance parce qu’une poutre chauffée longtemps peut prendre feu, même des années plus tard.', 'poele', ['distance']],
+    ['Le conduit', 'Adapté au bois, avec une plaque signalétique. La sortie dépasse le toit, en général de 40 cm au-dessus du faîtage.', undefined, 'poele', ['sortie']],
+    ['L’air', 'Prise d’air dehors, directe si possible. Une hotte peut faire refouler les fumées.', undefined, 'poele', ['air']],
     ['Ramoner', 'Au moins une fois par an, souvent deux selon les règles locales. Garde le certificat.', 'On ramone parce que les feux de cheminée commencent dans la suie.'],
   ], [
-    q('Humidité maximum d’un bon bois de chauffage ?', '20 %', ['50 %', '80 %'], 'Il faut souvent deux ans de séchage.'),
+    q('Humidité maximum d’un bon bois de chauffage ?', '20 %', ['50 %', '80 %'], 'Au-dessus de 20 %, le feu perd sa chaleur à sécher le bois et encrasse le conduit. Il faut souvent deux ans de séchage.'),
     vf('Un poêle à granulés marche sans électricité.', false, 'La plupart ont une vis et un ventilateur électriques.'),
     q('Pourquoi garder une distance avec une poutre ?', 'Elle peut prendre feu', ['Elle fait du bruit', 'Elle capte la chaleur'], 'Le bois chauffé longtemps s’enflamme plus facilement.'),
-    paires('Relie chaque combustible à sa phrase.', [['Bûches', 'On recharge à la main'], ['Granulés', 'Une vis les amène'], ['Bois humide', 'Encrasse le conduit']], 'Le choix dépend du mode de vie.'),
+    paires('Relie chaque combustible à sa phrase.', [['Bûches', 'On recharge à la main'], ['Granulés', 'Une vis les amène'], ['Bois humide', 'Encrasse le conduit']], 'Les bûches se rechargent à la main. Une vis pousse les granulés vers le feu. Le bois humide fume et salit le conduit.'),
   ], 'Risque d’incendie et d’intoxication. La pose d’un appareil à bois et de son conduit est l’affaire d’un professionnel qualifié.'),
   fiche('solaire', 'chauffage', 'Bois et solaire', 'Le solaire thermique', 'Le soleil chauffe l’eau. Ne pas confondre avec les panneaux qui font du courant.', ['capmit', 'metier'], [
     ['Thermique ou photovoltaïque', 'Thermique : il chauffe un liquide. Photovoltaïque : il fabrique de l’électricité.'],
@@ -192,8 +192,8 @@ export const chauffage2 = [
     ['La sécurité', 'En été, le liquide peut dépasser 100 °C. Vase, soupape et mitigeur sont indispensables.'],
   ], [
     vf('Un panneau thermique fabrique de l’électricité.', false, 'Non : il chauffe un liquide.'),
-    q('Où est le serpentin solaire dans le ballon ?', 'En bas', ['En haut', 'Dehors'], 'Là où l’eau est la plus froide.'),
-    q('Quand la pompe solaire doit-elle tourner ?', 'Quand le capteur est plus chaud que le ballon', ['Toute la nuit', 'Quand il gèle'], 'La régulation compare deux sondes.'),
-    q('Pourquoi un antigel ?', 'Pour que le capteur ne casse pas l’hiver', ['Pour chauffer plus vite', 'Pour éviter le tartre'], 'Le capteur est dehors toute l’année.'),
+    q('Où est le serpentin solaire dans le ballon ?', 'En bas', ['En haut', 'Dehors'], 'L’eau la plus froide est en bas. C’est elle qui prend le mieux la chaleur du soleil.'),
+    q('Quand la pompe solaire doit-elle tourner ?', 'Quand le capteur est plus chaud que le ballon', ['Toute la nuit', 'Quand il gèle'], 'Si le capteur est plus froid, la pompe refroidirait le ballon. La régulation compare donc les deux sondes.'),
+    q('Pourquoi un antigel ?', 'Pour que le capteur ne casse pas l’hiver', ['Pour chauffer plus vite', 'Pour éviter le tartre'], 'Le capteur est dehors toute l’année. Sans antigel, le liquide gèlerait, gonflerait et le casserait.'),
   ]),
 ];

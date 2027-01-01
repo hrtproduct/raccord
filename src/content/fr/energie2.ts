@@ -12,9 +12,9 @@ export const energie2 = [
     ['La résistance', 'En ohms (Ω). Elle freine le courant. U = R × I.', '+ Une résistance de chauffe-eau se mesure en ohms.'],
     ['Alternatif et continu', 'Alternatif : la prise. Continu : la pile.', '+ Le réseau change de sens 50 fois par seconde : 50 Hz.'],
   ], [
-    paires('Relie chaque grandeur à son unité.', [['Tension', 'Volt'], ['Intensité', 'Ampère'], ['Puissance', 'Watt'], ['Résistance', 'Ohm']], 'Quatre mots de base.'),
-    q('Un appareil de 4 600 W sous 230 V. Quelle intensité ?', '20 A', ['2 A', '10 A', '46 A'], '4 600 ÷ 230 = 20 A.'),
-    q('230 V et 16 A. Quelle puissance maximum ?', '3 680 W', ['14 W', '246 W', '36 800 W'], '230 × 16 = 3 680 W.'),
+    paires('Relie chaque grandeur à son unité.', [['Tension', 'Volt'], ['Intensité', 'Ampère'], ['Puissance', 'Watt'], ['Résistance', 'Ohm']], 'La tension pousse le courant : volts. L’intensité est son débit : ampères. La puissance : watts. La résistance le freine : ohms.'),
+    q('Un appareil de 4 600 W sous 230 V. Quelle intensité ?', '20 A', ['2 A', '10 A', '46 A'], 'Intensité = puissance ÷ tension. 4 600 ÷ 230 = 20 A.'),
+    q('230 V et 16 A. Quelle puissance maximum ?', '3 680 W', ['14 W', '246 W', '36 800 W'], 'Puissance = tension × intensité. 230 × 16 = 3 680 W.'),
     vf('La tension est comme le débit de l’eau.', false, 'La tension est comme la pression. L’intensité est comme le débit.'),
   ], ELEC),
   fiche('multimetre', 'electricite', 'Mesurer et dépanner', 'Se servir d’un multimètre', 'Un appareil, trois mesures utiles pour toi.', ['capmis', 'metier'], [
@@ -25,8 +25,8 @@ export const energie2 = [
     ['La pince ampèremétrique', 'Elle entoure un seul fil et mesure l’intensité sans rien débrancher.', 'On n’entoure qu’un seul fil parce qu’avec deux, l’aller et le retour s’annulent : la pince affiche zéro.'],
     ['Lire « OL »', 'OL ou 1 : pas de passage. En résistance : l’élément est coupé.'],
   ], [
-    q('Tu mesures une résistance de chauffe-eau. Le circuit est…', 'Hors tension', ['Sous tension', 'En heures creuses'], 'Toujours couper et vérifier avant.'),
-    paires('Relie chaque position à sa mesure.', [['V~', 'Tension'], ['Ω', 'Résistance'], ['Bip', 'Continuité']], 'La mauvaise position peut griller l’appareil.'),
+    q('Tu mesures une résistance de chauffe-eau. Le circuit est…', 'Hors tension', ['Sous tension', 'En heures creuses'], 'En mesurant une résistance, l’appareil envoie son propre petit courant. Avec le 230 V en plus, il grille et tu risques le choc.'),
+    paires('Relie chaque position à sa mesure.', [['V~', 'Tension'], ['Ω', 'Résistance'], ['Bip', 'Continuité']], 'V~ mesure la tension du secteur. Ω mesure une résistance. Le bip dit que le courant peut passer. Mauvaise position : danger pour l’appareil.'),
     vf('Un multimètre remplace le VAT.', false, 'Non : le VAT est fait pour la sécurité, et on le teste avant et après.'),
     q('L’écran affiche OL sur une résistance. Conclusion ?', 'Elle est coupée', ['Elle est neuve', 'Elle est trop froide'], 'Le courant ne peut plus passer.'),
   ], ELEC),
@@ -37,19 +37,19 @@ export const energie2 = [
     ['Au chauffe-eau', 'Phase et neutre sur le thermostat, terre sur la cuve. Sortie de câble, pas de prise.', undefined, 'ballon', ['resistance']],
     ['Tester', 'Marche forcée : clic, et l’intensité monte. Pas de clic ? Bobine ou signal.'],
   ], [
-    paires('Relie chaque position à son effet.', [['Auto', 'Heures creuses'], ['1', 'Marche forcée'], ['0', 'Arrêt']], 'Laisse sur Auto en temps normal.'),
-    q('Quelles bornes pour la bobine ?', 'A1 et A2', ['L et N du chauffe-eau', 'Terre et neutre'], 'C’est le circuit de commande.'),
+    paires('Relie chaque position à son effet.', [['Auto', 'Heures creuses'], ['1', 'Marche forcée'], ['0', 'Arrêt']], 'Auto : il attend le signal des heures creuses. 1 : il chauffe tout de suite. 0 : il ne chauffe plus. En temps normal, laisse sur Auto.'),
+    q('Quelles bornes pour la bobine ?', 'A1 et A2', ['L et N du chauffe-eau', 'Terre et neutre'], 'Le courant sur A1 et A2 fait coller la bobine, qui ferme les gros contacts. C’est le circuit de commande.'),
     vf('Le contacteur protège contre les surcharges.', false, 'Non : c’est le rôle du disjoncteur.'),
     q('Le client n’a plus d’eau chaude. Premier test au tableau ?', 'Mettre sur marche forcée', ['Changer le compteur', 'Enlever la terre'], 'Si ça chauffe, le problème vient du signal.'),
   ], ELEC),
   fiche('raccorder-chaudiere', 'electricite', 'Raccorder un équipement', 'Raccorder chaudière, thermostat et pompe', 'Le CAP te demande de savoir brancher à partir d’une attente électrique.', ['capmit', 'metier'], [
-    ['Lire le schéma', 'La notice montre les bornes. L : phase. N : neutre. Le symbole à trois traits : terre.'],
-    ['L’alimentation', 'Un circuit à part au tableau, avec différentiel 30 mA. Respecte phase et neutre.', 'On respecte phase et neutre parce que certaines chaudières ne détectent pas la flamme si on les inverse.'],
-    ['Le thermostat', 'Souvent deux fils : un contact qui s’ouvre et se ferme. Lis bien si la borne est en 230 V ou en très basse tension.', 'On lit la borne d’abord parce que 230 V sur une borne prévue pour 24 V détruit la carte.'],
-    ['Les sondes', 'Fils fins, loin des câbles de 230 V.', 'On les éloigne parce que les câbles de 230 V faussent la mesure de la sonde.'],
+    ['Lire le schéma', 'La notice montre les bornes. L : phase. N : neutre. Le symbole à trois traits : terre.', undefined, 'bornes', ['phase', 'neutre', 'terre']],
+    ['L’alimentation', 'Un circuit à part au tableau, avec différentiel 30 mA. Respecte phase et neutre.', 'On respecte phase et neutre parce que certaines chaudières ne détectent pas la flamme si on les inverse.', 'bornes', ['phase', 'neutre']],
+    ['Le thermostat', 'Souvent deux fils : un contact qui s’ouvre et se ferme. Lis bien si la borne est en 230 V ou en très basse tension.', 'On lit la borne d’abord parce que 230 V sur une borne prévue pour 24 V détruit la carte.', 'bornes', ['thermostat']],
+    ['Les sondes', 'Fils fins, loin des câbles de 230 V.', 'On les éloigne parce que les câbles de 230 V faussent la mesure de la sonde.', 'bornes', ['sonde']],
     ['Bien raccorder', 'Dénude juste ce qu’il faut, serre, tire doucement sur le fil. Embout sur les fils souples. Câble bloqué par le serre-câble.', 'On tire sur le fil pour vérifier qu’il tient : un fil mal serré chauffe et peut brûler.'],
   ], [
-    paires('Relie chaque repère à son fil.', [['L', 'Phase'], ['N', 'Neutre'], ['Trois traits', 'Terre']], 'Les mêmes lettres sur toutes les notices.'),
+    paires('Relie chaque repère à son fil.', [['L', 'Phase'], ['N', 'Neutre'], ['Trois traits', 'Terre']], 'L vient de l’anglais « line », la phase. N, c’est le neutre. Les trois traits dessinent une prise de terre dans le sol.'),
     q('Que faire avant de brancher un thermostat ?', 'Lire la tension de la borne', ['Le peindre', 'Purger les radiateurs'], '230 V ou très basse tension : la notice le dit.'),
     vf('On peut faire passer la sonde avec les câbles 230 V.', false, 'Non : la mesure serait fausse.'),
     q('Pourquoi tirer sur le fil après serrage ?', 'Pour vérifier qu’il tient', ['Pour l’allonger', 'Pour le tester sous tension'], 'Un fil mal serré est une cause d’incendie.'),
@@ -63,7 +63,7 @@ export const energie2 = [
   ], [
     q('Que fait la terre ?', 'Elle emmène le courant de fuite au sol', ['Elle apporte le courant', 'Elle économise l’énergie'], 'Le différentiel coupe aussitôt.'),
     vf('On peut utiliser le tuyau de gaz comme terre.', false, 'Jamais : risque d’électrocution et d’explosion.'),
-    q('Tu remplaces du cuivre par du PER en salle de bains. Tu penses à…', 'La liaison équipotentielle', ['La pression', 'La couleur'], 'Le plastique ne conduit pas.'),
+    q('Tu remplaces du cuivre par du PER en salle de bains. Tu penses à…', 'La liaison équipotentielle', ['La pression', 'La couleur'], 'Avant, les tuyaux en cuivre reliaient les masses entre elles. Le plastique ne conduit pas : il faut vérifier la liaison.'),
     q('Où trouve-t-on la liaison équipotentielle locale ?', 'Dans la salle de bains', ['Dans la chambre', 'Dans le garage'], 'Là où l’eau rend le courant plus dangereux.'),
   ], ELEC),
   fiche('panne-elec', 'electricite', 'Mesurer et dépanner', 'Ça disjoncte : trouver le coupable', 'Le tableau te parle. Regarde ce qui a sauté.', ['metier'], [
@@ -74,8 +74,8 @@ export const energie2 = [
     ['Les suspects du plombier', 'Chauffe-eau percé, lave-linge, pompe dans l’eau, câble humide.', 'Ils sont suspects parce qu’ils ont de l’eau tout près. Quand l’eau touche le courant, il fuit vers la terre.'],
     ['S’arrêter à temps', 'Odeur de brûlé, fil noirci, doute : coupe et appelle un électricien.'],
   ], [
-    paires('Relie chaque signe à sa cause.', [['Saute tout de suite', 'Court-circuit'], ['Saute après un moment', 'Surcharge'], ['Le différentiel saute', 'Fuite à la terre']], 'Le moment où ça saute est un indice.'),
-    ordre('Trouve le circuit en fuite.', ['Baisser tous les disjoncteurs', 'Remonter le différentiel', 'Relever un par un', 'Repérer celui qui fait sauter'], 'On élimine un par un.'),
+    paires('Relie chaque signe à sa cause.', [['Saute tout de suite', 'Court-circuit'], ['Saute après un moment', 'Surcharge'], ['Le différentiel saute', 'Fuite à la terre']], 'Court-circuit : énorme courant, ça saute tout de suite. Surcharge : le fil chauffe peu à peu. Différentiel : du courant fuit.'),
+    ordre('Trouve le circuit en fuite.', ['Baisser tous les disjoncteurs', 'Remonter le différentiel', 'Relever un par un', 'Repérer celui qui fait sauter'], 'On coupe tout, puis on remet les circuits un par un. Celui qui fait tout sauter est le coupable.'),
     vf('Si le différentiel saute, on peut l’enlever.', false, 'Jamais : il protège les gens.'),
     q('Le différentiel saute quand le chauffe-eau démarre. Tu suspectes…', 'La résistance', ['Le mousseur', 'La vanne'], 'Une résistance percée laisse fuir le courant dans l’eau.'),
   ], ELEC),
@@ -87,7 +87,7 @@ export const energie2 = [
     ['Monobloc ou bibloc', 'Monobloc : tout le fluide est dehors, on ne raccorde que de l’eau. Bibloc : le fluide passe jusqu’à l’intérieur.', '+ Un monobloc a de l’eau dehors : attention au gel.'],
     ['Hybride', 'Une pompe à chaleur et une chaudière gaz. La machine choisit la moins chère selon le froid.'],
   ], [
-    paires('Relie chaque PAC à sa source.', [['Air/eau', 'L’air dehors'], ['Géothermie', 'Le sol'], ['Eau/eau', 'Une nappe']], 'Premier mot = source de chaleur.'),
+    paires('Relie chaque PAC à sa source.', [['Air/eau', 'L’air dehors'], ['Géothermie', 'Le sol'], ['Eau/eau', 'Une nappe']], 'Le premier mot dit où la chaleur est prise : l’air, l’eau d’une nappe. Le second dit où elle va. « Géo » veut dire la terre.'),
     q('Pour des radiateurs à eau, tu choisis une PAC…', 'Air/eau', ['Air/air', 'Air/sol'], 'Elle chauffe l’eau du circuit.'),
     vf('Une PAC monobloc a son fluide frigorigène uniquement dehors.', true, 'Oui. Entre dehors et dedans, il n’y a que de l’eau.'),
     q('Quel est le danger d’un monobloc en hiver ?', 'Le gel de l’eau dehors', ['Le bruit du vent', 'La couleur'], 'On met de l’antigel, une vanne spéciale, ou on garde la circulation.'),
@@ -113,9 +113,9 @@ export const energie2 = [
     ['L’eau la moins chaude possible', 'Eau à 35 °C : très bon rendement. À 55 °C : bien moins bon.', '+ Baisse la loi d’eau petit à petit tant que la maison reste confortable.'],
     ['Le débit', 'La PAC a besoin de beaucoup d’eau. ΔT d’environ 5 °C, contre 15 à 20 pour une vieille chaudière.', 'Il faut ce débit pour emporter la chaleur. Avec des tuyaux trop fins ou de la boue, l’eau passe mal et la PAC se met en défaut.'],
   ], [
-    qui(['Je démarre, je m’arrête, je démarre.', 'J’use le compresseur.', 'La machine est trop grosse.'], 'Le court-cycle', ['Le dégivrage', 'L’appoint', 'Le bouclage'], 'Un volume tampon peut aider.'),
-    q('Quelle température d’eau donne le meilleur rendement ?', '35 °C', ['55 °C', '65 °C'], 'Moins on demande, moins le compresseur force.'),
-    ordre('Dans quel ordre on améliore une maison ?', ['Isoler', 'Calculer les déperditions', 'Choisir la PAC', 'Régler la loi d’eau'], 'Une maison isolée a besoin d’une machine plus petite.'),
+    qui(['Je démarre, je m’arrête, je démarre.', 'J’use le compresseur.', 'La machine est trop grosse.'], 'Le court-cycle', ['Le dégivrage', 'L’appoint', 'Le bouclage'], 'Trop puissante, la machine chauffe l’eau en quelques minutes et s’arrête. Chaque démarrage use le compresseur.'),
+    q('Quelle température d’eau donne le meilleur rendement ?', '35 °C', ['55 °C', '65 °C'], 'Plus l’eau demandée est tiède, moins le compresseur doit monter en pression. Il consomme donc moins.'),
+    ordre('Dans quel ordre on améliore une maison ?', ['Isoler', 'Calculer les déperditions', 'Choisir la PAC', 'Régler la loi d’eau'], 'On isole d’abord : la maison perd moins de chaleur, et une machine plus petite suffit ensuite.'),
     q('PAC de 5,8 kW avec ΔT de 5 °C. Quel débit ?', '1 m³/h', ['0,1 m³/h', '5 m³/h', '29 m³/h'], '5,8 ÷ (1,16 × 5) = 1 m³/h.'),
   ]),
   fiche('pac-entretien', 'pac', 'Entretien et pannes', 'Dégivrage, entretien et pannes de PAC', 'De la fumée blanche en hiver ? Pas de panique.', ['rage', 'metier'], [
@@ -128,8 +128,8 @@ export const energie2 = [
   ], [
     vf('La vapeur blanche pendant le dégivrage est normale.', true, 'C’est le givre qui fond.'),
     q('L’unité est couverte de glace. Que ne fais-tu jamais ?', 'Casser la glace au marteau', ['Appeler un professionnel', 'Contrôler l’écoulement'], 'L’échangeur est très fragile.'),
-    q('Défaut haute pression en chauffage. Première piste ?', 'Le débit d’eau', ['La couleur du capot', 'La télécommande'], 'Filtre bouché, circulateur, vannes fermées.'),
-    ordre('La PAC chauffe mal. Dans quel ordre ?', ['Lire les codes et les réglages', 'Contrôler l’air dehors', 'Contrôler le filtre et le débit d’eau', 'Appeler le frigoriste'], 'Le circuit de fluide vient en dernier.'),
+    q('Défaut haute pression en chauffage. Première piste ?', 'Le débit d’eau', ['La couleur du capot', 'La télécommande'], 'Si l’eau ne passe pas assez, elle n’emporte plus la chaleur et la pression monte. Regarde filtre, circulateur et vannes.'),
+    ordre('La PAC chauffe mal. Dans quel ordre ?', ['Lire les codes et les réglages', 'Contrôler l’air dehors', 'Contrôler le filtre et le débit d’eau', 'Appeler le frigoriste'], 'On commence par les réglages et l’eau, que tu peux contrôler. Le circuit de fluide vient en dernier : il faut une personne attestée.'),
   ], FLUIDE),
   fiche('clim-types', 'clim', 'Comprendre', 'Mural, console, cassette, gainable', 'La même machine, habillée de façons différentes.', ['capmit', 'metier'], [
     ['Monosplit et multisplit', 'Monosplit : une unité dehors, une dedans. Multisplit : une dehors, plusieurs dedans.', undefined, 'split', ['interieure', 'exterieure']],
@@ -139,23 +139,23 @@ export const energie2 = [
     ['Gainable', 'Cachée dans les combles, elle envoie l’air par des gaines vers plusieurs pièces.', '+ Il faut prévoir une trappe pour l’entretien.'],
     ['Mobile', 'Tout est dans la pièce, avec un tuyau par la fenêtre. Bruyant et peu efficace.', 'Elle est peu efficace parce que l’air chaud de dehors rentre par la fenêtre entrouverte.'],
   ], [
-    paires('Relie chaque unité à sa place.', [['Mural', 'En haut du mur'], ['Console', 'Près du sol'], ['Cassette', 'Dans le faux plafond'], ['Gainable', 'Dans les combles']], 'Quatre modèles à reconnaître.'),
-    q('Une unité dehors et trois dedans, c’est…', 'Un multisplit', ['Un monosplit', 'Un gainable'], 'Multi = plusieurs.'),
+    paires('Relie chaque unité à sa place.', [['Mural', 'En haut du mur'], ['Console', 'Près du sol'], ['Cassette', 'Dans le faux plafond'], ['Gainable', 'Dans les combles']], 'Mural : en haut du mur. Console : au sol, comme un radiateur. Cassette : dans le faux plafond. Gainable : cachée, avec des gaines.'),
+    q('Une unité dehors et trois dedans, c’est…', 'Un multisplit', ['Un monosplit', 'Un gainable'], '« Multi » veut dire plusieurs : une seule unité dehors pour plusieurs pièces. « Mono » : une dehors, une dedans.'),
     vf('Un climatiseur mobile est le plus efficace.', false, 'C’est le moins efficace : de l’air chaud rentre par la fenêtre.'),
     q('Que faut-il prévoir pour un gainable ?', 'Une trappe d’accès', ['Un robinet', 'Un siphon d’évier'], 'Pour les filtres et les réparations.'),
   ], FLUIDE),
   fiche('dudgeon', 'clim', 'Le split', 'Les liaisons frigorifiques et le dudgeon', 'Un petit cône de cuivre décide si ta clim fuit ou non.', ['rage', 'metier'], [
     ['Le bon tube', 'Cuivre « qualité froid », propre, sec, bouché. Souvent 1/4" pour le liquide et 3/8" ou 1/2" pour le gaz.', '+ En froid, 1/4" = 6,35 mm et 3/8" = 9,52 mm, mesurés dehors. Rien à voir avec les 12/17 de la plomberie.', 'split', ['liaisons']],
-    ['Couper et ébavurer', 'Coupe-tube, puis ébavure tube vers le bas.', 'On tourne le tube vers le bas pour que les copeaux tombent dehors. À l’intérieur, ils détruisent le compresseur.'],
-    ['L’écrou d’abord', 'Enfile l’écrou avant de faire le collet.', '+ Tout le monde l’oublie une fois.'],
-    ['Le dudgeon', 'Avec la dudgeonnière, on ouvre le bout en cône à 45°. Il doit être lisse, rond, sans fente.'],
-    ['Serrer', 'À la main d’abord, puis à la clé dynamométrique, à la valeur de la notice.', 'On mesure la force de serrage : pas assez, ça fuit. Trop, le cône se fend.'],
+    ['Couper et ébavurer', 'Coupe-tube, puis ébavure tube vers le bas.', 'On tourne le tube vers le bas pour que les copeaux tombent dehors. À l’intérieur, ils détruisent le compresseur.', 'dudgeon', ['e1']],
+    ['L’écrou d’abord', 'Enfile l’écrou avant de faire le collet.', '+ Tout le monde l’oublie une fois.', 'dudgeon', ['e2']],
+    ['Le dudgeon', 'Avec la dudgeonnière, on ouvre le bout en cône à 45°. Il doit être lisse, rond, sans fente.', undefined, 'dudgeon', ['e3']],
+    ['Serrer', 'À la main d’abord, puis à la clé dynamométrique, à la valeur de la notice.', 'On mesure la force de serrage : pas assez, ça fuit. Trop, le cône se fend.', 'dudgeon', ['e4']],
     ['Contrôler', 'Mise en pression à l’azote, puis tirage au vide. Jamais d’oxygène.', 'On prend de l’azote, jamais de l’oxygène, parce que l’oxygène avec l’huile du compresseur peut exploser.'],
   ], [
-    ordre('Remets le dudgeon dans l’ordre.', ['Couper', 'Ébavurer', 'Enfiler l’écrou', 'Former le cône', 'Serrer à la clé dynamométrique'], 'L’écrou passe avant le cône.'),
+    ordre('Remets le dudgeon dans l’ordre.', ['Couper', 'Ébavurer', 'Enfiler l’écrou', 'Former le cône', 'Serrer à la clé dynamométrique'], 'L’écrou passe avant le cône : une fois le tube évasé, il ne peut plus entrer.'),
     q('Quel gaz pour tester la pression ?', 'L’azote', ['L’oxygène', 'L’air du compresseur', 'Le propane'], 'L’azote est sec et ne brûle pas.'),
     vf('3/8" en froid, c’est la même taille que 3/8" en plomberie.', false, 'En froid, on mesure le diamètre extérieur du tube : 9,52 mm.'),
-    q('Pourquoi une clé dynamométrique ?', 'Pour serrer à la bonne force', ['Pour aller plus vite', 'Pour couper'], 'Ni trop, ni trop peu.'),
+    q('Pourquoi une clé dynamométrique ?', 'Pour serrer à la bonne force', ['Pour aller plus vite', 'Pour couper'], 'Pas assez serré, le raccord fuit. Trop serré, le cône se fend. La clé s’arrête à la bonne force.'),
   ], FLUIDE),
   fiche('fluides', 'clim', 'Comprendre', 'Les fluides frigorigènes et la loi', 'R32, R410A, R290… et des règles strictes.', ['fluides-loi', 'metier'], [
     ['Pourquoi c’est encadré', 'Un kilo de certains fluides réchauffe la planète autant que des centaines de kilos de CO₂, parfois plus de deux tonnes.', '+ Ce chiffre s’appelle le PRG : potentiel de réchauffement global.'],
@@ -165,8 +165,8 @@ export const energie2 = [
     ['Les attestations', 'La personne : attestation d’aptitude. L’entreprise : attestation de capacité.', '+ Le système change en ce moment : vérifie les règles du jour.'],
     ['L’asphyxie', 'Dans un local fermé, le fluide remplace l’air. Aère toujours.'],
   ], [
-    q('Tu démontes une clim. Que fais-tu du fluide ?', 'Une personne attestée le récupère', ['Je le laisse partir', 'Je le verse à l’égout'], 'Le relâcher est interdit.'),
-    paires('Relie chaque fluide à sa phrase.', [['R290', 'Du propane'], ['R32', 'Peu inflammable'], ['R410A', 'PRG élevé']], 'La plaque de l’appareil donne le fluide.'),
+    q('Tu démontes une clim. Que fais-tu du fluide ?', 'Une personne attestée le récupère', ['Je le laisse partir', 'Je le verse à l’égout'], 'Relâché dans l’air, il réchauffe beaucoup la planète : c’est interdit. Une personne attestée le récupère dans une bouteille.'),
+    paires('Relie chaque fluide à sa phrase.', [['R290', 'Du propane'], ['R32', 'Peu inflammable'], ['R410A', 'PRG élevé']], 'Le R290 est du propane : très inflammable. Le R32 brûle difficilement. Le R410A réchauffe beaucoup le climat. Lis toujours la plaque.'),
     vf('Le R290 ne brûle pas.', false, 'C’est du propane : très inflammable.'),
     q('Qui a l’attestation de capacité ?', 'L’entreprise', ['Le client', 'La machine'], 'La personne, elle, a l’attestation d’aptitude.'),
   ], FLUIDE),
@@ -178,9 +178,9 @@ export const energie2 = [
     ['Elle goutte dedans', 'Tuyau de condensats bouché, sans pente ou pincé.', undefined, 'split', ['condensats']],
     ['Bien l’utiliser', 'Pas plus de 5 à 7 °C d’écart avec dehors, fenêtres fermées.', 'On limite l’écart parce que plus froid, c’est plus cher et mauvais pour la santé.'],
   ], [
-    ordre('La clim refroidit mal. Dans quel ordre ?', ['Contrôler le mode et la température', 'Nettoyer les filtres', 'Dégager l’unité dehors', 'Faire contrôler le fluide'], 'Le simple d’abord.'),
+    ordre('La clim refroidit mal. Dans quel ordre ?', ['Contrôler le mode et la température', 'Nettoyer les filtres', 'Dégager l’unité dehors', 'Faire contrôler le fluide'], 'On regarde d’abord réglages et filtres, car c’est le plus fréquent et sans danger. Le fluide vient en dernier.'),
     vf('Il faut remettre du fluide chaque année, c’est normal.', false, 'Non : s’il en manque, il y a une fuite à réparer.'),
-    paires('Relie chaque signe à une piste.', [['Mauvaise odeur', 'Échangeur sale'], ['Eau dans la pièce', 'Condensats bouchés'], ['Givre dedans', 'Filtre sale ou fuite']], 'Trois plaintes très courantes.'),
-    q('Il fait 33 °C dehors. Quel réglage raisonnable ?', '26 °C', ['16 °C', '19 °C'], '5 à 7 °C d’écart.'),
+    paires('Relie chaque signe à une piste.', [['Mauvaise odeur', 'Échangeur sale'], ['Eau dans la pièce', 'Condensats bouchés'], ['Givre dedans', 'Filtre sale ou fuite']], 'Un échangeur sale sent mauvais. Un tuyau de condensats bouché déborde. Avec trop peu d’air ou de fluide, l’échangeur gèle.'),
+    q('Il fait 33 °C dehors. Quel réglage raisonnable ?', '26 °C', ['16 °C', '19 °C'], 'On garde 5 à 7 °C d’écart avec dehors : 33 − 7 = 26 °C. Plus froid, on consomme beaucoup et on supporte mal la sortie.'),
   ], FLUIDE),
 ];

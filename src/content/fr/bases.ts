@@ -4,11 +4,11 @@ export const bases = [
   fiche('risques-epi', 'bases', 'Sécurité', 'Les risques du métier et tes protections', 'Brûlure, coupure, chute, courant : chaque danger a sa protection.', ['capmis', 'capmit', 'metier'], [
     ['Repérer avant de commencer', 'Regarde autour de toi : eau chaude, flamme, câbles, trou, poussière, charge lourde.', 'On prend une minute pour regarder parce que ça évite la plupart des accidents.'],
     ['Supprimer le danger d’abord', 'L’ordre : supprimer le danger, protéger tout le monde, puis se protéger soi.', 'On protège tout le monde d’abord parce qu’un garde-corps protège toute l’équipe. Un harnais ne protège que toi.'],
-    ['Les protections de tous les jours', 'Chaussures de sécurité, gants adaptés, lunettes. Casque s’il peut tomber quelque chose.', '+ Ces protections s’appellent des EPI : équipements de protection individuelle.'],
+    ['Les protections de tous les jours', 'Chaussures de sécurité, gants adaptés, lunettes. Casque s’il peut tomber quelque chose.', '+ Ces protections s’appellent des EPI : équipements de protection individuelle.', 'epi', ['lunettes', 'gants', 'chaussures', 'casque']],
     ['Les protections selon la tâche', 'Meuler : lunettes ou visière, bouchons d’oreilles.\nBraser : gants chaleur, lunettes.\nDécapant ou déboucheur : gants étanches, lunettes.', 'On change de gants selon la tâche parce qu’un gant en tissu laisse passer un produit chimique.'],
     ['Près d’une perceuse', 'Pas de gants larges, pas de manches qui pendent, pas de collier.', 'On enlève ce qui pend parce que le foret l’attrape, l’enroule et entraîne la main.'],
   ], [
-    paires('Relie chaque danger à sa protection.', [['Étincelles de meule', 'Visière'], ['Bruit', 'Bouchons d’oreilles'], ['Tuyau chaud', 'Gants chaleur'], ['Chute d’objet', 'Casque']], 'Une protection par danger.'),
+    paires('Relie chaque danger à sa protection.', [['Étincelles de meule', 'Visière'], ['Bruit', 'Bouchons d’oreilles'], ['Tuyau chaud', 'Gants chaleur'], ['Chute d’objet', 'Casque']], 'Regarde ce qui est menacé : le visage par les étincelles, les oreilles par le bruit, les mains par la chaleur, la tête par une chute.'),
     q('Que veut dire EPI ?', 'Équipement de protection individuelle', ['Entretien périodique des installations', 'Équipe de premiers intervenants'], 'Les EPI protègent la personne qui les porte.'),
     ordre('Remets les priorités dans l’ordre.', ['Supprimer le danger', 'Protéger toute l’équipe', 'Mettre ses protections'], 'La protection de tous passe avant la protection de chacun.'),
     vf('Un gant en tissu protège du déboucheur chimique.', false, 'Non : le liquide traverse. Il faut un gant étanche.'),
@@ -16,14 +16,14 @@ export const bases = [
   ]),
   fiche('porter-hauteur', 'bases', 'Sécurité', 'Porter lourd et travailler en hauteur', 'Un ballon, un radiateur, une échelle : ton dos et ta tête sont précieux.', ['capmis', 'metier'], [
     ['Préparer le trajet', 'Avant de porter : dégage le passage, ouvre les portes, sais où tu poses.', 'On prépare le trajet parce qu’on se blesse surtout quand on est bloqué en route avec la charge.'],
-    ['Bien soulever', 'Pieds écartés, genoux pliés, dos droit, charge contre toi. Pousse avec les jambes.', 'On pousse avec les jambes parce que les cuisses sont bien plus fortes que le dos.'],
+    ['Bien soulever', 'Pieds écartés, genoux pliés, dos droit, charge contre toi. Pousse avec les jambes.', 'On pousse avec les jambes parce que les cuisses sont bien plus fortes que le dos.', 'porter', ['mauvais', 'bon']],
     ['Se faire aider', 'Diable, monte-charge, sangles ou deuxième personne. À deux, une seule voix donne les ordres.'],
-    ['L’échelle', 'Elle sert à monter, pas à travailler longtemps. Pose-la sur un sol stable, inclinée, attachée, et qui dépasse en haut.', '+ La règle : le pied à une distance d’un quart de la hauteur.'],
-    ['L’échafaudage roulant', 'Freins serrés, stabilisateurs sortis, garde-corps en place. Personne dessus quand on le déplace.'],
+    ['L’échelle', 'Elle sert à monter, pas à travailler longtemps. Pose-la sur un sol stable, inclinée, attachée, et qui dépasse en haut.', '+ La règle : le pied à une distance d’un quart de la hauteur.', 'porter', ['echelle']],
+    ['L’échafaudage roulant', 'Freins serrés, stabilisateurs sortis, garde-corps en place. Personne dessus quand on le déplace.', undefined, 'porter', ['roues']],
   ], [
     vf('Pour soulever, on plie le dos et on garde les jambes droites.', false, 'C’est l’inverse : dos droit, jambes pliées.'),
     q('Que fais-tu avant de déplacer un échafaudage roulant ?', 'Je fais descendre tout le monde', ['Je serre les freins', 'Je monte pour guider'], 'Un simple trou peut le faire basculer.'),
-    ordre('Remets les gestes dans l’ordre pour porter un radiateur.', ['Dégager le passage', 'Se placer près de la charge', 'Plier les genoux', 'Pousser avec les jambes'], 'On prépare, on se place, on pousse.'),
+    ordre('Remets les gestes dans l’ordre pour porter un radiateur.', ['Dégager le passage', 'Se placer près de la charge', 'Plier les genoux', 'Pousser avec les jambes'], 'On dégage le passage d’abord, car on ne peut plus le faire les mains pleines. On plie les jambes avant de soulever.'),
     q('Tu montes à une échelle de 4 m. À quelle distance du mur est le pied ?', 'Environ 1 m', ['Environ 10 cm', 'Environ 3 m'], 'Un quart de la hauteur : 4 ÷ 4 = 1 m.'),
   ]),
   fiche('amiante-plomb', 'bases', 'Sécurité', 'Amiante et plomb : savoir s’arrêter', 'On ne les sent pas, on ne les voit pas toujours. Le bon geste, c’est de ne pas toucher.', ['inrs-amiante', 'capmis', 'metier'], [
@@ -46,7 +46,7 @@ export const bases = [
     ['Secourir', 'Brûlure : eau tempérée qui coule, le plus vite possible.\nCoupure qui saigne beaucoup : appuie fort dessus.\nNe donne ni à boire ni à manger.', '+ Une formation SST t’apprend les gestes en vrai.'],
   ], [
     ordre('Un collègue est blessé. Dans quel ordre ?', ['Protéger', 'Alerter', 'Secourir'], 'On évite d’abord un deuxième accident.'),
-    paires('Relie chaque numéro à son service.', [['15', 'SAMU'], ['18', 'Pompiers'], ['112', 'Urgences en Europe'], ['114', 'Urgences par SMS']], 'Apprends-les par cœur.'),
+    paires('Relie chaque numéro à son service.', [['15', 'SAMU'], ['18', 'Pompiers'], ['112', 'Urgences en Europe'], ['114', 'Urgences par SMS']], '15 : un malade ou un blessé. 18 : un feu. 112 : marche partout en Europe. 114 : par SMS, si on ne peut pas parler ou entendre.'),
     q('Ton collègue touche un fil sous tension. Premier geste ?', 'Couper le courant', ['Le tirer par le bras', 'Lui parler', 'Lui jeter de l’eau'], 'Si tu le touches, le courant passe aussi par toi.'),
     vf('Quand la brasure est finie, on peut quitter le chantier tout de suite.', false, 'Non : on surveille, car un feu peut couver.'),
     q('Brûlure au chalumeau sur la main. Que fais-tu ?', 'Eau tempérée qui coule', ['Du beurre', 'De la glace directement', 'Un pansement serré'], 'L’eau refroidit la brûlure et limite les dégâts.'),
@@ -61,7 +61,7 @@ export const bases = [
     q('Une cuve est 20 m au-dessus du robinet. Quelle pression en bas ?', '2 bar', ['0,2 bar', '20 bar', '200 bar'], '10 m = 1 bar, donc 20 m = 2 bar.'),
     q('Tu remplis un seau de 10 litres en 30 secondes. Quel débit ?', '20 L/min', ['5 L/min', '10 L/min', '300 L/min'], '10 litres en une demi-minute, donc 20 litres en une minute.'),
     vf('Un débit de 0,6 m³/h, c’est 10 L/min.', true, '0,6 × 1 000 ÷ 60 = 10.'),
-    paires('Relie chaque grandeur à son unité.', [['Pression', 'bar'], ['Débit', 'L/min'], ['Volume', 'm³'], ['Température', '°C']], 'L’unité te dit de quoi on parle.'),
+    paires('Relie chaque grandeur à son unité.', [['Pression', 'bar'], ['Débit', 'L/min'], ['Volume', 'm³'], ['Température', '°C']], 'Le bar mesure une poussée. Les L/min disent combien d’eau passe. Le m³ dit combien il y en a. Les °C disent si c’est chaud.'),
     q('Qu’est-ce qui augmente les pertes de charge ?', 'Beaucoup de coudes', ['Un tube plus gros', 'Un trajet plus court'], 'Chaque coude freine l’eau.'),
   ]),
   fiche('puissance-chaleur', 'bases', 'Calculs et physique', 'Calculer une puissance de chauffage', 'Une seule formule, et tu comprends les radiateurs, les chaudières et les pompes à chaleur.', ['xpair-formules', 'metier'], [
@@ -85,16 +85,16 @@ export const bases = [
     ['L’eau gonfle aussi', 'C’est pour ça qu’il y a un vase d’expansion au chauffage et un groupe de sécurité au chauffe-eau.', 'Il faut de la place parce que l’eau ne se comprime pas. Enfermée, elle fait monter la pression très vite.', 'circuit', ['vase']],
   ], [
     q('Cuivre de 10 m, écart de 50 °C. De combien s’allonge-t-il ?', '8,5 mm', ['0,85 mm', '85 mm', '850 mm'], '0,017 × 10 × 50 = 8,5 mm.'),
-    paires('Relie chaque matériau à son coefficient.', [['Cuivre', '0,017'], ['Multicouche', '0,025'], ['PER', '0,150']], 'Le PER bouge le plus.'),
+    paires('Relie chaque matériau à son coefficient.', [['Cuivre', '0,017'], ['Multicouche', '0,025'], ['PER', '0,150']], 'Plus le chiffre est grand, plus le tube s’allonge. Le PER (0,150) bouge près de 9 fois plus que le cuivre (0,017).'),
     q('Pourquoi mettre un fourreau quand un tube traverse un mur ?', 'Pour qu’il puisse glisser', ['Pour le chauffer', 'Pour faire la terre'], 'Bloqué dans le béton, le tube s’abîme et fait du bruit.'),
     vf('L’eau chaude prend plus de place que l’eau froide.', true, 'Oui, d’où le vase d’expansion.'),
   ]),
   fiche('lire-plan', 'bases', 'Plans et chantier', 'Lire un plan et une échelle', 'Un plan est une carte. Avec l’échelle, tu retrouves les vraies mesures.', ['capmis', 'capmit', 'metier'], [
-    ['Vue de dessus, coupe, façade', 'Plan : on regarde de dessus, le toit enlevé.\nCoupe : on tranche la maison en deux.\nFaçade : on la regarde de face.', '+ Les hauteurs se lisent sur la coupe.'],
+    ['Vue de dessus, coupe, façade', 'Plan : on regarde de dessus, le toit enlevé.\nCoupe : on tranche la maison en deux.\nFaçade : on la regarde de face.', '+ Les hauteurs se lisent sur la coupe.', 'plan', ['dessus', 'coupe', 'facade']],
     ['L’échelle', 'Au 1/50, 1 cm sur le plan = 50 cm en vrai.\nAu 1/100, 1 cm = 1 m.\nAu 1/20, 1 cm = 20 cm.', '+ Plus le deuxième chiffre est petit, plus c’est détaillé.'],
     ['Calculer une vraie mesure', 'Mesure sur le plan × échelle.\n6 cm au 1/50 : 6 × 50 = 300 cm, donc 3 m.'],
     ['Les cotes d’abord', 'Un chiffre écrit sur le plan passe avant ta règle.', 'La cote passe avant parce qu’une photocopie peut être réduite. Ta règle se trompe alors, pas la cote.'],
-    ['Le cartouche', 'C’est le cadre en bas : nom du projet, échelle, date, version.', 'On regarde la version parce que travailler sur un vieux plan oblige à tout refaire.'],
+    ['Le cartouche', 'C’est le cadre en bas : nom du projet, échelle, date, version.', 'On regarde la version parce que travailler sur un vieux plan oblige à tout refaire.', 'plan', ['cartouche']],
   ], [
     q('4 cm sur un plan au 1/50. En vrai ?', '2 m', ['50 cm', '4 m', '20 m'], '4 × 50 = 200 cm = 2 m.'),
     q('Un mur de 5 m, au 1/100. Combien sur le plan ?', '5 cm', ['5 mm', '50 cm', '1 cm'], '500 cm ÷ 100 = 5 cm.'),
@@ -110,7 +110,7 @@ export const bases = [
     ['Soupape, vase, manomètre', 'La soupape a un ressort. Le vase est un cercle coupé par sa membrane. Le manomètre est un cercle avec une aiguille.', undefined, 'symboles', ['soupape', 'vase', 'mano']],
     ['Les couleurs', 'Rouge : départ ou eau chaude. Bleu : retour ou eau froide.', '+ Regarde toujours la légende : chaque bureau a ses habitudes.'],
   ], [
-    paires('Relie chaque symbole à son nom.', [['Deux triangles pointe à pointe', 'Vanne'], ['Cercle avec un triangle', 'Pompe'], ['Cercle avec une aiguille', 'Manomètre'], ['Cercle coupé en deux', 'Vase d’expansion']], 'Quatre symboles que tu verras partout.'),
+    paires('Relie chaque symbole à son nom.', [['Deux triangles pointe à pointe', 'Vanne'], ['Cercle avec un triangle', 'Pompe'], ['Cercle avec une aiguille', 'Manomètre'], ['Cercle coupé en deux', 'Vase d’expansion']], 'Les deux pointes se ferment : vanne. Le triangle montre le sens : pompe. L’aiguille mesure : manomètre. Le trait au milieu est la membrane : vase.'),
     vf('Sur un schéma, les distances sont exactes.', false, 'Non : pour les distances, il faut le plan.'),
     qui(['Je laisse passer dans un seul sens.', 'On me dessine avec une flèche.', 'À l’envers, je bloque tout.'], 'Le clapet anti-retour', ['La vanne', 'Le purgeur', 'Le filtre'], 'Vérifie toujours la flèche gravée dessus.'),
     q('Sur un schéma de chauffage, le tuyau bleu est en général…', 'Le retour', ['Le départ', 'Le gaz', 'L’évacuation'], 'Bleu pour l’eau qui revient moins chaude.'),
@@ -123,32 +123,32 @@ export const bases = [
     ['Trier les déchets', 'Cuivre et métaux d’un côté, carton, plastique, gravats. Les produits dangereux à part.', 'On trie parce que le cuivre se revend, et que brûler des déchets est interdit.'],
     ['L’autocontrôle', 'Contrôle ton travail avec une fiche : niveau, fixation, fuite, propreté. Coche seulement ce que tu as vérifié.'],
   ], [
-    ordre('Remets la préparation dans l’ordre.', ['Lire le dossier', 'Faire la liste du matériel', 'Contrôler la livraison', 'Protéger la zone', 'Faire le travail', 'Contrôler et ranger'], 'Chaque étape évite une perte de temps à la suivante.'),
+    ordre('Remets la préparation dans l’ordre.', ['Lire le dossier', 'Faire la liste du matériel', 'Contrôler la livraison', 'Protéger la zone', 'Faire le travail', 'Contrôler et ranger'], 'On lit le plan avant de commander, et on contrôle le matériel avant de poser. Une erreur vue tôt coûte moins cher.'),
     q('Un carton est écrasé à la livraison. Que fais-tu ?', 'Je l’écris sur le bon avant de signer', ['Je signe et je verrai', 'Je le cache'], 'La réserve écrite sert de preuve.'),
     vf('Une fiche d’autocontrôle se coche avant de vérifier, pour gagner du temps.', false, 'Non : cocher sans vérifier, c’est mentir au client et à ton équipe.'),
     q('Où vont les chutes de cuivre ?', 'Avec les métaux', ['Avec les gravats', 'Dans un feu', 'Dans le tout-venant'], 'Le cuivre se recycle très bien.'),
   ]),
   fiche('outillage', 'bases', 'Plans et chantier', 'La caisse à outils du plombier-chauffagiste', 'Le bon outil fait la moitié du travail.', ['metier'], [
-    ['Serrer', 'Clé plate ou à molette pour les écrous. Clé à griffe pour les tubes en acier. Pince multiprise pour dépanner.', 'On choisit bien sa clé parce qu’une clé à griffe marque le métal : jamais sur du chrome.'],
+    ['Serrer', 'Clé plate ou à molette pour les écrous. Clé à griffe pour les tubes en acier. Pince multiprise pour dépanner.', 'On choisit bien sa clé parce qu’une clé à griffe marque le métal : jamais sur du chrome.', 'cles', ['plate', 'molette', 'griffe', 'multiprise']],
     ['Couper', 'Coupe-tube pour le cuivre, pince coupe-tube pour PER et multicouche, scie à guide pour le PVC.', 'On prend le bon outil pour couper droit : une coupe droite donne un joint qui tient.'],
     ['Former', 'Cintreuse pour plier, matrice et toupie pour les collets, ébavureur pour nettoyer, calibreur pour redonner la forme ronde.'],
     ['Assembler', 'Chalumeau pour braser, pince à sertir pour sertir, pince à glissement pour le PER.', '+ La mâchoire doit être celle de la marque et du diamètre.'],
     ['Mesurer et tracer', 'Mètre, niveau, laser, équerre, crayon. Manomètre pour la pression, thermomètre pour la température.'],
     ['Entretenir', 'Nettoie, range, change ce qui est cassé. Un câble électrique abîmé : on ne l’utilise plus.'],
   ], [
-    paires('Relie chaque outil à son travail.', [['Coupe-tube', 'Couper le cuivre'], ['Cintreuse', 'Plier un tube'], ['Clé à griffe', 'Tenir un tube acier'], ['Niveau', 'Poser droit']], 'À chaque geste son outil.'),
+    paires('Relie chaque outil à son travail.', [['Coupe-tube', 'Couper le cuivre'], ['Cintreuse', 'Plier un tube'], ['Clé à griffe', 'Tenir un tube acier'], ['Niveau', 'Poser droit']], 'Le nom dit souvent le travail : coupe-tube, cintreuse. La clé à griffe mord l’acier. Le niveau montre si c’est droit.'),
     vf('On peut serrer un robinet chromé avec une clé à griffe.', false, 'Non : elle raye. On prend une clé plate ou à molette, avec un chiffon.'),
     qui(['J’ai des mâchoires.', 'J’écrase une bague pour toujours.', 'Je change selon la marque et le diamètre.'], 'La pince à sertir', ['La pince multiprise', 'La cintreuse', 'Le chalumeau'], 'Le sertissage ne se démonte pas.'),
     q('Le câble de ta perceuse est ouvert. Que fais-tu ?', 'Je ne l’utilise plus', ['Je mets du scotch', 'Je fais attention'], 'Risque d’électrocution : l’outil part en réparation.'),
   ]),
   fiche('murs-fixations', 'bases', 'Plans et chantier', 'Reconnaître un mur et choisir la fixation', 'Un chauffe-eau plein pèse plus de 200 kg. La cheville compte.', ['calepin', 'capmis', 'metier'], [
     ['Taper pour savoir', 'Son plein : béton ou brique pleine. Son creux : plaque de plâtre, brique creuse ou parpaing.', '+ La poussière aide aussi : grise = béton, rouge = brique, blanche = plâtre.'],
-    ['Béton et mur plein', 'Cheville à expansion ou goujon. Perceuse à percussion.', 'On enlève la poussière du trou parce qu’elle fait glisser la cheville.'],
-    ['Brique creuse', 'Cheville longue ou scellement chimique avec tamis.', 'On choisit la résine parce qu’elle remplit les vides de la brique et tient partout.'],
-    ['Plaque de plâtre', 'Cheville métallique à expansion pour du léger. Pour du lourd : renfort en bois ou bâti, prévu avant de fermer la cloison.', 'On ajoute un renfort parce que la plaque seule ne tient ni un chauffe-eau ni un WC suspendu.'],
+    ['Béton et mur plein', 'Cheville à expansion ou goujon. Perceuse à percussion.', 'On enlève la poussière du trou parce qu’elle fait glisser la cheville.', 'chevilles', ['trou', 'beton']],
+    ['Brique creuse', 'Cheville longue ou scellement chimique avec tamis.', 'On choisit la résine parce qu’elle remplit les vides de la brique et tient partout.', 'chevilles', ['brique']],
+    ['Plaque de plâtre', 'Cheville métallique à expansion pour du léger. Pour du lourd : renfort en bois ou bâti, prévu avant de fermer la cloison.', 'On ajoute un renfort parce que la plaque seule ne tient ni un chauffe-eau ni un WC suspendu.', 'chevilles', ['plaque']],
     ['Mur porteur', 'Il tient la maison. On ne fait pas de saignée ni de gros trou sans accord.', '+ Dans une cloison en carreaux de plâtre de 70 mm, une saignée horizontale ne dépasse pas 40 cm.'],
   ], [
-    paires('Relie chaque support à sa fixation.', [['Béton', 'Goujon'], ['Brique creuse', 'Scellement chimique'], ['Plaque de plâtre', 'Cheville métallique à expansion']], 'Le support décide, pas l’habitude.'),
+    paires('Relie chaque support à sa fixation.', [['Béton', 'Goujon'], ['Brique creuse', 'Scellement chimique'], ['Plaque de plâtre', 'Cheville métallique à expansion']], 'Le béton plein retient un goujon qui s’écarte. Dans la brique creuse, la résine remplit les vides. Sur le plâtre, la cheville s’ouvre derrière.'),
     q('Tu perces et il sort une poussière rouge. C’est…', 'De la brique', ['Du béton', 'Du plâtre'], 'Rouge = brique, grise = béton, blanche = plâtre.'),
     vf('Un chauffe-eau de 200 litres peut tenir sur une plaque de plâtre avec de bonnes chevilles.', false, 'Non : il pèse plus de 200 kg plein. Il faut un mur solide ou un trépied.'),
     q('Pourquoi souffler la poussière du trou ?', 'Pour que la cheville accroche', ['Pour faire propre', 'Pour percer plus loin'], 'La poussière fait comme des billes sous la cheville.'),
@@ -163,8 +163,8 @@ export const bases = [
   ], [
     q('Une ligne de devis : 4 radiateurs à 250 €. Total ?', '1 000 €', ['254 €', '625 €', '2 500 €'], '4 × 250 = 1 000 €.'),
     vf('Un devis signé engage le client et l’entreprise.', true, 'Oui : le travail et le prix sont fixés.'),
-    q('Le client pose une question et tu ne sais pas. Tu dis…', '« Je demande et je vous rappelle »', ['« Oui, sûrement »', '« Ce n’est pas mon travail »'], 'Honnête et professionnel.'),
-    ordre('Remets la visite dans l’ordre.', ['Se présenter', 'Écouter le problème', 'Protéger et réparer', 'Montrer et expliquer', 'Faire signer'], 'Le client comprend ce qu’il paie.'),
+    q('Le client pose une question et tu ne sais pas. Tu dis…', '« Je demande et je vous rappelle »', ['« Oui, sûrement »', '« Ce n’est pas mon travail »'], 'Inventer une réponse peut coûter cher au client et à l’entreprise. Dire qu’on vérifie, puis rappeler, donne confiance.'),
+    ordre('Remets la visite dans l’ordre.', ['Se présenter', 'Écouter le problème', 'Protéger et réparer', 'Montrer et expliquer', 'Faire signer'], 'On écoute avant de réparer, pour chercher au bon endroit. On explique avant la signature, pour que le client comprenne ce qu’il signe.'),
   ]),
   fiche('regles-acteurs', 'bases', 'Entreprise et client', 'Normes, DTU et organismes : qui fait les règles ?', 'NF, DTU, OPPBTP… Des sigles que l’examen adore.', ['capmis', 'capmit', 'metier'], [
     ['La loi et l’arrêté', 'Obligatoires pour tout le monde. Exemple : les règles du gaz.'],
@@ -174,9 +174,9 @@ export const bases = [
     ['Les documents de sécurité', 'DUER : tous les risques de l’entreprise.\nPPSPS : la sécurité sur un chantier précis.\nDIUO : les infos pour ceux qui viendront entretenir plus tard.'],
     ['Les corps d’état', 'Maçon, plaquiste, électricien, carreleur… On travaille les uns après les autres, et on se parle.', 'On se parle parce que l’ordre compte : le plombier passe ses tuyaux avant que le plaquiste ferme le mur.'],
   ], [
-    paires('Relie chaque DTU à son sujet.', [['DTU 60.1', 'Plomberie'], ['DTU 65.14', 'Plancher chauffant'], ['DTU 65.16', 'Pompe à chaleur']], '60 pour la plomberie, 65 pour le chauffage.'),
+    paires('Relie chaque DTU à son sujet.', [['DTU 60.1', 'Plomberie'], ['DTU 65.14', 'Plancher chauffant'], ['DTU 65.16', 'Pompe à chaleur']], 'Le numéro aide : 60 pour la plomberie, 65 pour le chauffage. 65.14, c’est le plancher chauffant ; 65.16, la pompe à chaleur.'),
     q('Quel organisme s’occupe de la prévention dans le bâtiment ?', 'L’OPPBTP', ['L’AFNOR', 'La mairie', 'Le CSTB'], 'OPPBTP : organisme de prévention du bâtiment et des travaux publics.'),
-    paires('Relie chaque document à son rôle.', [['DUER', 'Risques de l’entreprise'], ['PPSPS', 'Sécurité d’un chantier'], ['DIUO', 'Entretien futur du bâtiment']], 'Trois sigles classiques à l’examen.'),
+    paires('Relie chaque document à son rôle.', [['DUER', 'Risques de l’entreprise'], ['PPSPS', 'Sécurité d’un chantier'], ['DIUO', 'Entretien futur du bâtiment']], 'Le DUER liste les risques de l’entreprise. Le PPSPS protège un chantier précis. Le DIUO reste avec le bâtiment pour son entretien.'),
     vf('Le plombier passe après que le plaquiste a fermé les cloisons.', false, 'Avant : les tuyaux sont dans les cloisons.'),
   ]),
   fiche('anglais-notice', 'bases', 'Entreprise et client', 'L’anglais des notices', 'Le programme demande de comprendre une notice en anglais. Voici les mots qui reviennent.', ['capmis', 'metier'], [
@@ -186,9 +186,9 @@ export const bases = [
     ['Les ordres', 'Open : ouvrir. Close : fermer. Tighten : serrer. Fill : remplir. Check : contrôler. Switch off : éteindre.'],
     ['Les alertes', 'Warning : attention, danger. Caution : prudence. Leak : fuite. Do not… : ne pas…', '+ « Do not open » : n’ouvre pas !'],
   ], [
-    paires('Relie l’anglais au français.', [['Boiler', 'Chaudière'], ['Pump', 'Pompe'], ['Leak', 'Fuite'], ['Tank', 'Ballon']], 'Quatre mots présents dans toutes les notices.'),
+    paires('Relie l’anglais au français.', [['Boiler', 'Chaudière'], ['Pump', 'Pompe'], ['Leak', 'Fuite'], ['Tank', 'Ballon']], 'Boiler vient de « boil », bouillir. Pump ressemble à pompe. Leak, c’est la fuite. Tank, c’est un réservoir, donc le ballon.'),
     q('« Tighten the screw » veut dire…', 'Serre la vis', ['Enlève la vis', 'Coupe la vis'], 'Tighten = serrer.'),
     q('« Switch off before opening » : que fais-tu en premier ?', 'J’éteins', ['J’ouvre', 'Je remplis'], 'Éteindre avant d’ouvrir.'),
-    paires('Relie ces quatre autres mots.', [['Return', 'Retour'], ['Gasket', 'Joint'], ['Heat pump', 'Pompe à chaleur'], ['Drain', 'Évacuation']], 'Return et drain reviennent sur tous les schémas.'),
+    paires('Relie ces quatre autres mots.', [['Return', 'Retour'], ['Gasket', 'Joint'], ['Heat pump', 'Pompe à chaleur'], ['Drain', 'Évacuation']], 'Return ressemble à retour. Heat veut dire chaleur : heat pump, pompe à chaleur. Gasket, c’est le joint. Drain, c’est l’évacuation.'),
   ]),
 ];

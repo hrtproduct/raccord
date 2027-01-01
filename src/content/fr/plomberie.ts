@@ -11,7 +11,7 @@ export const plomberie: Lesson[] = [
       { title: 'Les quatre tailles à connaître par cœur', fig: 'tubes', hl: ['filete'], text: '3/8" = 12/17\n1/2" = 15/21\n3/4" = 20/27\n1" = 26/34', why: '+ Avec ces quatre-là, tu couvres presque tous les robinets, radiateurs et raccords d’une maison.' },
       { title: 'Le cuivre : diamètre extérieur × épaisseur', fig: 'tubes', hl: ['cuivre'], text: 'Un tube « 14×1 » mesure 14 mm dehors. Sa paroi fait 1 mm. L’eau passe donc dans 12 mm.', why: '+ On enlève l’épaisseur des deux côtés : 14 − 1 − 1 = 12.' },
       { title: 'Le PER et le multicouche', fig: 'tubes', hl: ['per'], text: 'Le PER s’écrit pareil : 16×1,5 veut dire 16 mm dehors et 13 mm dedans. Le multicouche ajoute une couche d’aluminium entre deux couches de plastique.', why: '+ Le multicouche s’allonge beaucoup moins que le PER quand il chauffe.' },
-      { title: 'Mâle ou femelle ?', fig: 'tubes', hl: ['filete'], text: 'Mâle : le filetage est à l’extérieur. Femelle : il est à l’intérieur. Un mâle se visse dans une femelle de même taille.', why: '+ Au comptoir, donne toujours les deux infos : « un 15/21 femelle ».' },
+      { title: 'Mâle ou femelle ?', fig: 'filetages', hl: ['male', 'femelle'], text: 'Mâle : le filetage est à l’extérieur. Femelle : il est à l’intérieur. Un mâle se visse dans une femelle de même taille.', why: '+ Au comptoir, donne toujours les deux infos : « un 15/21 femelle ».' },
       { title: 'Quel tube pour quel appareil ?', text: 'En cuivre, le minimum est de 12×1 pour un lavabo ou un WC, 14×1 pour une douche ou un évier, 16×1 pour une baignoire.', why: 'Une baignoire demande beaucoup d’eau d’un coup, un lavabo très peu. Plus il faut d’eau, plus le tube est gros.' },
     ],
     exercises: [
@@ -31,15 +31,15 @@ export const plomberie: Lesson[] = [
     sources: ['calepin', 'metier'],
     steps: [
       { title: 'Choisir sa méthode', text: 'Brasure : solide et discrète, mais il faut une flamme.\nRaccord à compression : deux clés suffisent, et il se démonte.\nSertissage : rapide, avec une pince et la bonne mâchoire.', why: '+ Près du bois ou d’un isolant, évite la flamme.' },
-      { title: 'Couper et ébavurer', fig: 'brasure', hl: ['tube'], text: 'Coupe droit au coupe-tube. Enlève ensuite les bavures, dedans et dehors.', why: 'On ébavure parce qu’une bavure freine l’eau, fait du bruit et abîme les joints.' },
-      { title: 'Nettoyer et mettre du décapant', fig: 'brasure', hl: ['raccord'], text: 'Frotte le bout du tube et l’intérieur du raccord jusqu’à ce qu’ils brillent. Mets une fine couche de décapant.', why: 'La brasure n’accroche pas sur du cuivre sale. Le décapant garde le cuivre propre pendant la chauffe.' },
+      { title: 'Couper et ébavurer', fig: 'prepaCuivre', hl: ['e1', 'e2'], text: 'Coupe droit au coupe-tube. Enlève ensuite les bavures, dedans et dehors.', why: 'On ébavure parce qu’une bavure freine l’eau, fait du bruit et abîme les joints.' },
+      { title: 'Nettoyer et mettre du décapant', fig: 'prepaCuivre', hl: ['e3', 'e4'], text: 'Frotte le bout du tube et l’intérieur du raccord jusqu’à ce qu’ils brillent. Mets une fine couche de décapant.', why: 'La brasure n’accroche pas sur du cuivre sale. Le décapant garde le cuivre propre pendant la chauffe.' },
       { title: 'Chauffer le raccord, pas la brasure', fig: 'brasure', hl: ['flamme', 'raccord'], text: 'Emboîte à fond. Chauffe le raccord tout autour. Quand le cuivre est assez chaud, la baguette fond toute seule à son contact.', why: 'Un raccord bien chaud aspire la brasure liquide dans le petit espace autour du tube. C’est la capillarité. Si seule la baguette est chaude, elle coule sans accrocher.' },
       { title: 'Tendre ou forte ?', fig: 'brasure', hl: ['baguette'], text: 'Brasure tendre : le métal fond en dessous de 450 °C (étain, vers 250 °C).\nBrasure forte : il fond au-dessus de 450 °C.', why: '+ Pour l’eau potable, le plomb est interdit dans la brasure.' },
       { title: 'Laisser refroidir et essuyer', text: 'Ne bouge rien tant que c’est chaud. Essuie le reste de décapant. Mets en eau et contrôle.', why: 'On essuie le décapant parce qu’il attaque le cuivre avec le temps. Et si tu bouges trop tôt, la brasure se fissure.' },
     ],
     exercises: [
       { id: 'cu-1', type: 'ordre', q: 'Remets la brasure dans l’ordre.', items: ['Couper le tube', 'Ébavurer', 'Nettoyer et mettre le décapant', 'Emboîter', 'Chauffer le raccord', 'Apporter la brasure', 'Laisser refroidir et essuyer'], explain: 'On prépare tout à froid, on chauffe, on apporte la brasure, puis on laisse refroidir sans bouger.' },
-      { id: 'cu-2', type: 'qcm', q: 'Où diriges-tu surtout la flamme ?', good: 'Sur le raccord', bad: ['Sur la baguette', 'Sur le mur', 'À l’intérieur du tube'], explain: 'C’est le cuivre chaud qui doit faire fondre la baguette, pas la flamme.' },
+      { id: 'cu-2', type: 'qcm', q: 'Où diriges-tu surtout la flamme ?', good: 'Sur le raccord', bad: ['Sur la baguette', 'Sur le mur', 'À l’intérieur du tube'], explain: 'On chauffe le raccord parce que c’est le cuivre chaud qui doit faire fondre la baguette, pas la flamme.' },
       { id: 'cu-3', type: 'qcm', q: 'Quelle température sépare la brasure tendre de la brasure forte ?', good: '450 °C', bad: ['100 °C', '250 °C', '900 °C'], explain: 'En dessous de 450 °C : brasure tendre. Au-dessus : brasure forte.' },
       { id: 'cu-4', type: 'devinette', q: 'Qui suis-je ?', clues: ['On me passe juste après la coupe.', 'J’enlève ce qui dépasse.', 'Sans moi, l’eau siffle et les joints s’abîment.'], good: 'L’ébavureur', bad: ['Le coupe-tube', 'La cintreuse', 'La pince à sertir'], explain: 'L’ébavureur nettoie le bord du tube coupé, dedans et dehors.' },
       { id: 'cu-5', type: 'vf', q: 'Un raccord à compression a besoin d’une flamme.', good: false, explain: 'Non : on le serre avec deux clés. C’est pratique près du bois.' },
@@ -59,7 +59,7 @@ export const plomberie: Lesson[] = [
       { title: 'Coller le PVC', text: 'Coupe droit, ébavure, essaie à blanc et trace un repère. Dépolis, dégraisse, encolle les deux pièces. Emboîte d’un coup, sans tourner.', why: 'On va vite parce que la colle fait fondre le plastique en surface : elle prend en quelques secondes.' },
     ],
     exercises: [
-      { id: 'ev-1', type: 'paires', q: 'Relie chaque appareil à son diamètre d’évacuation.', pairs: [['Lavabo', '32'], ['Douche', '40'], ['WC', '100']], explain: 'Lavabo 32, douche 40, WC 100.' },
+      { id: 'ev-1', type: 'paires', q: 'Relie chaque appareil à son diamètre d’évacuation.', pairs: [['Lavabo', '32'], ['Douche', '40'], ['WC', '100']], explain: 'Plus l’appareil envoie d’eau et de matières, plus le tuyau est gros : lavabo 32, douche 40, WC 100.' },
       { id: 'ev-2', type: 'qcm', q: 'Ton évacuation mesure 3 m. Elle doit descendre d’au moins…', good: '3 cm', bad: ['3 mm', '1 cm', '30 cm'], explain: 'Minimum 1 cm par mètre : 3 m × 1 cm = 3 cm.' },
       { id: 'ev-3', type: 'devinette', q: 'Qui suis-je ?', clues: ['Je suis sous le lavabo.', 'Je garde toujours un peu d’eau.', 'Grâce à moi, ça ne sent pas l’égout.'], good: 'Le siphon', bad: ['La bonde', 'Le clapet', 'Le flexible'], explain: 'L’eau gardée dans le siphon fait bouchon contre les odeurs.' },
       { id: 'ev-4', type: 'qcm', q: 'La douche fait « glou-glou » quand on tire la chasse. Première piste ?', good: 'Un manque d’air dans la chute', bad: ['Une eau trop chaude', 'Un joint de robinet usé', 'Une pression trop forte'], explain: 'Sans ventilation, l’eau qui descend aspire l’air par les siphons.' },
@@ -101,7 +101,7 @@ export const plomberie: Lesson[] = [
       { title: 'Fixer et faire l’étanchéité', fig: 'receveur', hl: ['joint'], text: 'Colle ou scelle comme dit la notice. Traite l’étanchéité des murs, puis pose le carrelage et le joint silicone.', why: 'On protège le mur sous le carrelage parce que le joint silicone s’use et ne suffit pas à arrêter l’eau.' },
     ],
     exercises: [
-      { id: 'rc-1', type: 'qcm', q: 'Quel diamètre minimum pour évacuer la douche ?', good: '40', bad: ['20', '32', '100'], explain: 'Une douche s’évacue en 40.' },
+      { id: 'rc-1', type: 'qcm', q: 'Quel diamètre minimum pour évacuer la douche ?', good: '40', bad: ['20', '32', '100'], explain: 'Une douche donne beaucoup d’eau pendant longtemps. En 32, elle s’évacuerait trop lentement : il faut du 40.' },
       { id: 'rc-2', type: 'vf', q: 'On incline le receveur pour que l’eau coule vers la bonde.', good: false, explain: 'Non : on le pose de niveau. La pente est déjà dans sa forme.' },
       { id: 'rc-3', type: 'ordre', q: 'Remets la pose dans l’ordre.', items: ['Prévoir l’évacuation', 'Préparer le support', 'Essayer à blanc', 'Raccorder la bonde et tester', 'Fixer le receveur', 'Faire l’étanchéité et les joints'], explain: 'On teste la bonde avant de fixer : après, on ne peut plus passer la main.' },
       { id: 'rc-4', type: 'qcm', q: 'Il manque de la hauteur pour la pente. Que fais-tu ?', good: 'Je surélève le receveur', bad: ['Je pose sans pente', 'Je réduis le tuyau en 32', 'Je supprime le siphon'], explain: 'La pente et le siphon sont obligatoires. On gagne de la hauteur en surélevant.' },
