@@ -82,19 +82,20 @@ export const approfondi2: Lesson[] = [
     nombre('Un tuyau monte de {a} m, avance de {b} m, puis tourne à droite sur {d} m. Quelle longueur en tout ?', { a: [1, 2, 2.5], b: [1.5, 3], d: [0.5, 1] }, 'm', v => v.a! + v.b! + v.d!, '{a} + {b} + {d} = {r} m, sans compter les coudes.', 1),
   ]),
 
-  fiche('metre-tva', 'bases', 'Entreprise et client', 'Métré, prix et TVA', 'Compter juste, c’est gagner sa vie sans tromper le client.', ['capmis', 'metier', 'calculs'], [
+  fiche('metre-tva', 'bases', 'Entreprise et client', 'Métré, prix et TVA', 'Compter juste, c’est gagner sa vie sans tromper le client.', ['capmis', 'metier', 'capeb-tva', 'calculs'], [
     ['Le métré', 'C’est la liste complète : mètres de tube, raccords, colliers, appareils. On la fait sur le plan, puis on la contrôle sur place.', undefined, 'plan'],
     ['La marge de coupe', 'Ajoute un peu de tube pour les chutes, souvent 5 à 10 %. 40 mètres avec 10 % : on commande 44 mètres.', undefined, '=#40 m:Mesuré + #4 m:Chutes = #44 m:Commandé'],
     ['Le prix HT', 'Main-d’œuvre + fournitures + déplacement + frais de l’entreprise. Le taux horaire paie aussi le camion, l’assurance et les outils.', undefined, '=technicien:Temps + tuyauneuf:Fournitures + maison:Frais'],
     ['Marge et bénéfice', 'Tu achètes 100 €, tu vends 130 €. Les 30 € ne sont pas tous du bénéfice : ils paient d’abord les frais.', undefined, '=#100 €:Achat > #130 €:Vente'],
-    ['La TVA', 'L’entreprise la reçoit puis la reverse à l’État. En rénovation de logement, des taux réduits existent selon les travaux et l’âge du logement. Vérifie la règle du moment.', undefined, '=#HT:Ton prix + #TVA:Pour l’État = #TTC:Le client paie'],
+    ['La TVA', 'L’entreprise la reçoit puis la reverse à l’État. Le client paie le prix TTC : ton prix HT plus la TVA.', undefined, '=#HT:Ton prix + #TVA:Pour l’État = #TTC:Le client paie'],
+    ['Les trois taux', 'Logement de plus de 2 ans : 10 % pour la rénovation, 5,5 % pour certains travaux d’énergie. Logement neuf, local professionnel ou chaudière gaz ou fioul posée : 20 %.', '+ Règles de 2026, d’après une note de la CAPEB. Il y a des exceptions, et les taux changent : vérifie avant chaque devis.', '=#5,5 %:Énergie | #10 %:Rénovation | #20 %:Neuf, chaudière gaz'],
     ['Le stock', 'Note ce qui sort. Recommande avant d’être à zéro. Une pièce oubliée coûte un aller-retour, donc une heure de travail.', undefined, '=crayon:Noter > cible:Seuil bas > certificat:Commander'],
     ['Les déchets', 'Cuivre, gravats, emballages et appareils se trient. Le devis dit qui les enlève et à quel prix.', undefined, '=cube:Gravats | tuyauneuf:Métaux | produits:Produits à part'],
   ], [
     nombre('Il faut {m} m de tube, plus 10 % de chutes. Combien commander ?', { m: [20, 30, 50, 80] }, 'm', v => v.m! * 1.1, '{m} × 1,10 = {r} m.', 0),
     nombre('{h} heures à 50 € et {f} € de fournitures. Quel prix HT ?', { h: [3, 5, 8], f: [120, 200, 350] }, '€', v => v.h! * 50 + v.f!, '{h} × 50 + {f} = {r} €.', 0, 0.001),
     nombre('Un devis de {x} € HT avec 10 % de TVA. Quel prix TTC ?', { x: [300, 500, 850, 1200] }, '€', v => v.x! * 1.1, '{x} + 10 % = {r} €.', 0, 0.001),
-    q('À qui va la TVA ?', 'À l’État', ['Au patron', 'Au fournisseur de tubes'], 'L’entreprise la garde un moment, puis la reverse.'),
+    q('Tu fournis et poses une chaudière gaz dans une maison de 30 ans. Quel taux de TVA, en 2026 ?', '20 %', ['5,5 %', '10 %', '0 %'], 'Depuis 2025, la pose d’une chaudière gaz ou fioul est au taux normal, même dans un logement ancien.'), q('À qui va la TVA ?', 'À l’État', ['Au patron', 'Au fournisseur de tubes'], 'L’entreprise la garde un moment, puis la reverse.'),
     multi('Que paie le taux horaire ?', ['Le salaire', 'L’assurance', 'Le camion et les outils'], ['Les achats personnels du client'], 'Une heure vendue doit couvrir tous les frais de l’entreprise.'),
   ]),
 

@@ -11,4 +11,7 @@ Avant d'agir, lire `docs/PROGRESS.md`, puis selon le sujet `docs/PROJECT_SPEC.md
 - Ne jamais changer l'identifiant d'une fiche ou d'une question : la progression des utilisateurs en dépend.
 - Mise en ligne publique, coût ou suppression : demander l'accord d'abord.
 - Le site est utilisé : tout envoi sur `main` le met à jour pour tous. Ne jamais casser le format de sauvegarde `raccord.v1`.
-- Avant de livrer : `npm test`, `npm run build`, `npm run e2e`. Puis mettre à jour PROGRESS et CHANGELOG.
+- Avant de livrer : `npm test`, `npm run build`, `npm run e2e`. Lancer `npm test` avant les essais navigateur : il exporte le contenu qu'ils lisent. Puis `node scripts/inventaire.mjs`, PROGRESS et CHANGELOG.
+- Compléter une fiche existante : `src/content/fr/complements.ts`, à la fin. Une nouvelle fiche demande une ligne dans `docs/audit/notes-nouvelles.txt`.
+- Notes et audits : ne jamais gonfler une note. Les règles sont dans `scripts/inventaire.mjs`.
+- Règles datées (TVA, fluides, norme électrique) : à revérifier chaque janvier.

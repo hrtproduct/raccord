@@ -8,7 +8,7 @@ export const energie2 = [
     ['La tension', 'En volts (V). C’est la pression du courant. À la maison : 230 V.', undefined, 'eauElec', ['tension']],
     ['L’intensité', 'En ampères (A). C’est le débit du courant.', '+ C’est elle qui chauffe les fils.', 'eauElec', ['intensite']],
     ['La puissance', 'En watts (W). P = U × I\n230 V × 10 A = 2 300 W.', '+ 1 000 W = 1 kW.', 'eauElec', ['puissance']],
-    ['À l’envers', 'I = P ÷ U\nUn chauffe-eau de 2 300 W : 2 300 ÷ 230 = 10 A.', '+ C’est comme ça qu’on choisit le disjoncteur.', 'triangle', ['i']],
+    ['À l’envers', 'I = P ÷ U\nUn chauffe-eau de 2 300 W : 2 300 ÷ 230 = 10 A.', '+ L’intensité sert à choisir le fil. Le disjoncteur, lui, protège ce fil.', 'triangle', ['i']],
     ['La résistance', 'En ohms (Ω). Elle freine le courant. U = R × I.', '+ Une résistance de chauffe-eau se mesure en ohms.', 'eauElec', ['resistance']],
     ['Alternatif et continu', 'Alternatif : la prise. Continu : la pile.', '+ Le réseau change de sens 50 fois par seconde : 50 Hz.', 'courants'],
   ], [
@@ -93,10 +93,10 @@ export const energie2 = [
     q('Quel est le danger d’un monobloc en hiver ?', 'Le gel de l’eau dehors', ['Le bruit du vent', 'La couleur'], 'On met de l’antigel, une vanne spéciale, ou on garde la circulation.'),
   ]),
   fiche('cet', 'pac', 'Installer', 'Le chauffe-eau thermodynamique', 'Une petite pompe à chaleur posée sur un ballon.', ['ffb-pac', 'metier'], [
-    ['Le principe', 'Elle prend la chaleur de l’air et chauffe l’eau du ballon. Une résistance aide si besoin.', '+ 1 kWh payé donne environ 3 kWh de chaleur.', '=vent:Chaleur de l’air > cet:Eau chaude'],
-    ['Air ambiant', 'Elle prend l’air de la pièce et le refroidit. Il faut un local non chauffé et assez grand, souvent 20 m³ ou plus.', 'On choisit un local non chauffé parce que l’appareil refroidit la pièce. Dans une pièce chauffée, tu paies deux fois.', '=garage:Local non chauffé, 20 m³ ou plus'],
+    ['Le principe', 'Une petite pompe à chaleur prend la chaleur de l’air et chauffe l’eau du ballon. Une résistance aide si besoin.', '+ 1 kWh payé donne environ 3 kWh de chaleur.', '=vent:Chaleur de l’air > cet:Eau chaude'],
+    ['Air ambiant', 'L’appareil prend l’air de la pièce et le refroidit. Il faut un local non chauffé et assez grand, souvent 20 m³ ou plus.', 'On choisit un local non chauffé parce que l’appareil refroidit la pièce. Dans une pièce chauffée, tu paies deux fois.', '=garage:Local non chauffé, 20 m³ ou plus'],
     ['Air extérieur ou extrait', 'Avec des gaines vers dehors, ou sur l’air de la VMC.', undefined, '=cetgaine:Gaines vers dehors | bouche:Air de la VMC'],
-    ['Condensats', 'Elle fait de l’eau : évacuation avec siphon et pente.', undefined, '=siphon:Un siphon et une pente'],
+    ['Condensats', 'L’air refroidi laisse de l’eau : évacuation avec siphon et pente.', undefined, '=siphon:Un siphon et une pente'],
     ['Côté eau', 'Comme un chauffe-eau électrique : groupe de sécurité, raccord isolant, remplissage avant courant.', undefined, 'ballon', ['groupe']],
     ['Bruit et entretien', 'Loin des chambres. Nettoie le filtre et contrôle l’écoulement.', '+ Il fait le bruit d’une petite clim.', '=!lit:Pas près des chambres | filtreair:Nettoyer le filtre'],
   ], [
@@ -150,14 +150,14 @@ export const energie2 = [
     ['L’écrou d’abord', 'Enfile l’écrou avant de faire le collet.', '+ Tout le monde l’oublie une fois.', 'dudgeon', ['e2']],
     ['Le dudgeon', 'Avec la dudgeonnière, on ouvre le bout en cône à 45°. Il doit être lisse, rond, sans fente.', undefined, 'dudgeon', ['e3']],
     ['Serrer', 'À la main d’abord, puis à la clé dynamométrique, à la valeur de la notice.', 'On mesure la force de serrage : pas assez, ça fuit. Trop, le cône se fend.', 'dudgeon', ['e4']],
-    ['Contrôler', 'Mise en pression à l’azote, puis tirage au vide. Jamais d’oxygène.', 'On prend de l’azote, jamais de l’oxygène, parce que l’oxygène avec l’huile du compresseur peut exploser.', '=^azote:Azote > videpompe:Tirage au vide | !oxygene:Jamais d’oxygène'],
+    ['Contrôler', 'Mise en pression à l’azote, avec un détendeur réglé, puis tirage au vide. Jamais d’oxygène.', 'On prend de l’azote, jamais de l’oxygène, parce que l’oxygène avec l’huile du compresseur peut exploser.', '=^azote:Azote > videpompe:Tirage au vide | !oxygene:Jamais d’oxygène'],
   ], [
     ordre('Remets le dudgeon dans l’ordre.', ['Couper', 'Ébavurer', 'Enfiler l’écrou', 'Former le cône', 'Serrer à la clé dynamométrique'], 'L’écrou passe avant le cône : une fois le tube évasé, il ne peut plus entrer.'),
     q('Quel gaz pour tester la pression ?', 'L’azote', ['L’oxygène', 'L’air du compresseur', 'Le propane'], 'L’azote est sec et ne brûle pas.'),
     vf('3/8" en froid, c’est la même taille que 3/8" en plomberie.', false, 'En froid, on mesure le diamètre extérieur du tube : 9,52 mm.'),
     q('Pourquoi une clé dynamométrique ?', 'Pour serrer à la bonne force', ['Pour aller plus vite', 'Pour couper'], 'Pas assez serré, le raccord fuit. Trop serré, le cône se fend. La clé s’arrête à la bonne force.'),
   ], FLUIDE),
-  fiche('fluides', 'clim', 'Comprendre', 'Les fluides frigorigènes et la loi', 'R32, R410A, R290… et des règles strictes.', ['fluides-loi', 'metier'], [
+  fiche('fluides', 'clim', 'Comprendre', 'Les fluides frigorigènes et la loi', 'R32, R410A, R290… et des règles strictes.', ['fluides-loi', 'capeb-fluides', 'metier'], [
     ['Pourquoi c’est encadré', 'Un kilo de certains fluides réchauffe la planète autant que des centaines de kilos de CO₂, parfois plus de deux tonnes.', '+ Ce chiffre s’appelle le PRG : potentiel de réchauffement global.', 'prg'],
     ['Les plus courants', 'R410A : dans beaucoup de machines posées, PRG élevé. R32 : plus récent, PRG plus bas. R290 : du propane, PRG très faible.', undefined, 'prg', ['r410', 'r32', 'r290']],
     ['Le feu', 'R32 : peu inflammable. R290 : très inflammable.', '+ Pas de flamme, on aère, on suit la notice.', 'fluideGestes', ['feu']],

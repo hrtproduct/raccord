@@ -72,6 +72,8 @@ export const content: Content = typo({
     'caleffi-h3': { title: 'Pour aller plus loin : Hydraulique n° 3, les séparateurs hydrauliques (Caleffi)', url: 'https://www.caleffi.com/sites/default/files/media/external-file/Hydraulique_3_FR_Les%20s%C3%A9parateurs%20d%27air%20-%20Les%20s%C3%A9parateurs%20de%20boues%20-%20Les%20s%C3%A9parateurs%20hydrauliques.pdf' },
     'clim-eduscol': { title: 'La climatisation : cours (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/11718/11718-climatisation-eduscol-blot-p.pdf' },
     'tp-froid': { title: 'Mesurer les performances d’un équipement frigorifique : travaux pratiques (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18750/18750-tp-mesure-des-performances-dun-equipement-frigorifique-ameliorations.pdf' },
+    'capeb-tva': { title: 'Gros plan sur les taux de TVA (CAPEB, février 2026)', url: 'https://www.capeb.fr/www/capeb/media//herault/document/tva2026.pdf' },
+    'capeb-fluides': { title: 'Quels fluides frigorigènes proposer à vos clients (CAPEB, 2026)', url: 'https://www.capeb.fr/www/capeb/media//landes/document/2026-17%20Note%20technique%20-%20Quels%20fluides%20frigorig%C3%A8nes.pdf' },
     calculs: { title: 'Lois physiques courantes : calculs refaits et testés dans l’application' },
     metier: { title: 'Pratique courante du métier : à confirmer avec ton formateur et la notice du fabricant' },
   },

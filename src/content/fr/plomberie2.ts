@@ -179,7 +179,7 @@ export const plomberie2 = [
     ['Le problème', 'L’eau descend toute seule, mais ne remonte jamais. Sous le niveau de l’égout, il faut pomper.', undefined, 'relevage', ['egout']],
     ['La station de relevage', 'Une cuve reçoit l’eau. Un flotteur monte, la pompe démarre et envoie l’eau plus haut.', undefined, 'relevage', ['flotteur', 'pompe']],
     ['Le clapet anti-retour', 'Il empêche l’eau remontée de redescendre dans la cuve.', 'Sans ce clapet, l’eau retombe dans la cuve à chaque arrêt. La pompe la remonte encore, et elle tourne sans arrêt.', 'relevage', ['clapet']],
-    ['L’air', 'La cuve a une ventilation jusqu’au toit, sinon odeurs et mauvais écoulement.', undefined, 'relevage', ['event']],
+    ['L’air', 'Avec des toilettes, la cuve a une ventilation jusqu’au toit, sinon odeurs et mauvais écoulement.', undefined, 'relevage', ['event']],
     ['Le WC broyeur', 'Il hache et pompe dans un petit tuyau. Pratique, mais bruyant, et il dépend du courant.', '+ On n’y jette que du papier.', '=wc:WC > broyeur:Hache et pompe + eclair:Besoin de courant'],
     ['La panne', 'Coupe le courant, puis regarde : flotteur coincé, pompe bouchée, clapet bloqué.', '+ Mets une alarme de niveau haut : elle prévient avant l’inondation.', 'relevage', ['flotteur', 'pompe', 'clapet']],
   ], [

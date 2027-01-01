@@ -12,5 +12,7 @@ Application web statique installable (PWA) : Vite, TypeScript strict, Preact. Pa
 
 **Données.** `localStorage`, clé `raccord.v1` : fiches (étape, série en cours, meilleur score), erreurs (niveau, date), jours actifs, préférences. `parseState` ignore tout ce qui est invalide.
 **Ajouter une fiche.** Une ligne `fiche(...)` (voir `src/content/build.ts`) dans `src/content/fr`, dans une rubrique déclarée par le thème (`families`). Un encadré qui n'est pas une raison commence par « + » : il s'affiche « Bon à savoir ». Les tests vérifient identifiants, sources, schémas et longueur.
-**Ajouter une langue.** `src/i18n/xx.ts`, `src/content/xx/`, une ligne dans `LOCALES`. Le contenu doit être adapté aux règles du pays, pas seulement traduit.
+**Compléter une fiche.** Dans `complements.ts`, à la fin : les questions y sont numérotées `-p1`, `-p2`… Un schéma à manipuler s'écrit « ~nom » à la place du dessin (`ui/live.tsx`).
+**Outils.** Calculs purs et testés dans `lib/calc.ts`, affichés par `content/fr/calculs.ts`. Pannes : règles dans `lib/diag.ts`, histoires dans `content/fr/pannes.ts`. Prérequis, gestes et oral : `content/fr/parcours.ts`.
+**Ajouter une langue.**  `src/i18n/xx.ts`, `src/content/xx/`, une ligne dans `LOCALES`. Le contenu doit être adapté aux règles du pays, pas seulement traduit.
 **Limite.** Les adresses en `#` ne sont pas référencées une par une par les moteurs. À revoir avant un lancement grand public.

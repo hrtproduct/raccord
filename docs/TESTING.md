@@ -1,3 +1,5 @@
+> Version 0.7.0 : voir `TESTS_ET_VALIDATIONS.md`. Cette page garde les résultats de la 0.2.1.
+
 # Tests et audit (2026-12-30, version 0.2.1)
 | Test | Résultat |
 |---|---|

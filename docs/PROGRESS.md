@@ -7,22 +7,11 @@
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
-Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux, 77 schémas et 226 petites bandes dessinées. Chaque étape a un dessin. Les dessins sont simplifiés, pas à l’échelle, et n’ont pas été relus par un professionnel.
+**En ligne : 0.6.0 (97 fiches). Prête sur la branche `refonte-pedagogique` : 0.7.0, qui attend l'accord du propriétaire.**
 
-| Thème | Fiches |
-|---|---|
-| Plomberie | 35 |
-| Chauffage | 21 |
-| Bases du métier | 15 |
-| Électricité | 9 |
-| Pompe à chaleur | 6 |
-| Ventilation | 6 |
-| Climatisation | 5 |
+Contenu 0.7.0 : 119 fiches, 850 étapes, 676 questions, 164 mots, 17 tableaux, 20 calculateurs, 14 pannes, 6 schémas à manipuler. Rien n'a été relu par un professionnel.
 
-Comparé point par point avec les savoirs S1 à S16 du CAP sanitaire ; pour le CAP thermique, avec les seuls titres des savoirs. Non traités : organisation administrative du bâtiment (S1), environnement au-delà du tri (S2), matériaux de construction en détail (S3.5), outils numériques 3D (S4.2), soudage oxyacétylénique et à l'arc, dimensionnement complet.
-
-## À faire ensuite
-1. Relecture par un professionnel, en commençant par gaz, électricité, fluides, bois et secours. 2. Retours de la bêta. 3. Points non traités ci-dessus. 4. Examen blanc. 5. Sauvegarde exportable ou compte facultatif. 6. Autres langues, une fois le français validé par le propriétaire.
+Suite du travail : `SUIVI_DEVELOPPEMENT.md` et `PLAN_AMELIORATION.md`. Notes : `INVENTAIRE_DES_COURS.md`. Bilan : `AUDIT_FINAL.md`.
 
 ## Idées pour plus tard
-Allemand, néerlandais, arabe ; photos de vrais chantiers ; autres métiers du bâtiment ; stores.
+Autres langues (en pause), photos de vrais chantiers, autres métiers du bâtiment, stores.

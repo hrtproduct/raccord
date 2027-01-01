@@ -14,6 +14,9 @@
 | 2027-01-01 | GitHub Pages (gratuit, HTTPS), site non référencé. L'adresse reste ouverte à qui la connaît | Claude, confirmé par le propriétaire |
 | 2027-01-01 | Dépôt public `hrtproduct/raccord`, sans lien avec les autres projets | Propriétaire |
 | 2027-01-01 | Compléter le cintrage ; « Pourquoi ? » réservé aux vraies raisons, le reste devient « Bon à savoir » | Propriétaire |
+| 2027-01-01 | Traductions en pause | Propriétaire |
+| 2027-01-01 | Audit et refonte pédagogique, sur une branche ; aucune mise en ligne sans accord | Propriétaire |
+| 2027-01-01 | Les notes par fiche sont plafonnées tant que personne n'a relu | Claude |
 
 ## Niveau de vérification des contenus
 - **Documents lus** : calepin CAPEB/FFB/CSTB (diamètres, colliers, dilatation, pente), Cegibat n° 6 (ventouse, gaz, condensats), RAGE PAC (pose, eau, fluide), fiche salle de bain NF C 15-100, référentiel CAP MIT.

@@ -1,0 +1,23 @@
+# Fiches créées pendant la refonte : id|7 notes (mêmes critères)|faiblesse qui reste
+vase-expansion|22,18,13,6,9,9,8|Pas de photo réelle ; vase sanitaire peu traité
+hmt-circulateur|22,17,13,5,9,8,7|Courbes de principe, pas celles d’un fabricant
+melange-trois-voies|21,17,13,5,9,7,7|Autorité de vanne absente
+bouteille-decouplage|21,17,13,5,9,7,7|Dimensionnement absent
+coup-belier|20,16,12,5,7,7,7|Calcul de la surpression absent
+methode-depannage|21,18,13,7,7,7,8|S’apprend surtout dans le simulateur
+deperditions|21,16,13,6,7,8,6|Méthode rapide, pas l’étude par pièce
+bouclage-ecs|20,16,12,5,7,7,8|Dimensionnement absent
+changement-etat|22,15,13,4,8,7,6|Théorie
+transferts-chaleur|22,15,13,4,7,7,6|Théorie
+proportions|22,15,13,6,7,8,6|Peu de cas de chantier
+pythagore-trigo|22,16,13,7,8,8,6|Peu de cas de chantier
+perspective|20,15,12,5,6,6,6|Il faudrait dessiner soi-même
+metre-tva|21,16,12,6,6,8,7|Règles fiscales qui changent chaque année
+dechets-environnement|20,14,12,5,7,6,8|Règles de reprise survolées
+serie-parallele|22,16,13,5,9,7,8|
+relais-schema|20,16,12,6,6,6,8|Un vrai schéma à lire manque
+triphase-moteurs|21,15,12,5,7,7,9|Démarrages de moteur survolés
+pression-temperature|22,16,13,5,8,8,7|
+surchauffe|22,17,13,6,9,8,8|Valeurs cibles à prendre dans la notice
+point-rosee|22,15,13,5,7,8,7|
+cta|20,15,12,4,7,6,7|Survol : réglages et filtration à approfondir

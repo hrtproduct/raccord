@@ -70,7 +70,7 @@ export const chauffage2 = [
   ]),
   fiche('regulation', 'chauffage', 'Régulation', 'Thermostat, sonde et loi d’eau', 'La régulation, c’est le cerveau du chauffage.', ['capmit', 'rage', 'metier'], [
     ['Le thermostat d’ambiance', 'Il mesure la pièce et dit à la chaudière de marcher ou non. À 1,50 m du sol, loin du soleil, des radiateurs et des courants d’air.', 'On choisit bien sa place parce que c’est lui qui commande : s’il se trompe, toute la maison a trop chaud ou trop froid.', '=^thermostat:À 1,50 m du sol | !soleil:Pas au soleil | !radiateur:Pas près du radiateur'],
-    ['La programmation', 'Moins chaud la nuit et quand il n’y a personne.', 'On baisse parce que chauffer moins coûte moins : 1 °C de moins économise autour de 7 %.', '=soleil:Jour : normal | lune:Nuit : moins chaud'],
+    ['La programmation', 'Moins chaud la nuit et quand il n’y a personne.', 'On baisse parce que chauffer moins coûte moins : 1 °C de moins économise environ 7 %, en moyenne.', '=soleil:Jour : normal | lune:Nuit : moins chaud'],
     ['La sonde extérieure', 'Sur un mur au nord, à l’ombre. Elle prévient la chaudière qu’il va faire froid.', undefined, '=sondenord:Mur au nord, à l’ombre'],
     ['La loi d’eau', 'Plus il fait froid dehors, plus l’eau du chauffage est chaude.\nExemple : 10 °C dehors → eau à 35 °C. −5 °C dehors → eau à 50 °C.', 'On règle l’eau selon le froid dehors pour qu’elle soit juste assez chaude : plus de confort, moins d’énergie.', '=soleil:10 °C dehors > radchaud:Eau 35 °C | flocon:−5 °C dehors > radchaud:Eau 50 °C'],
     ['La vanne trois voies', 'Elle mélange le départ chaud et le retour tiède pour donner la bonne température.', undefined, 'melange', ['vanne', 'sortie']],
