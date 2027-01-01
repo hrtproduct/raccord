@@ -11,6 +11,7 @@ import { ToolList, ToolPage } from './pages/tools';
 import { calculs } from './content/fr/calculs';
 import { CaseList, CasePage } from './pages/cases';
 import { ExamPage } from './pages/exam';
+import { Oral, Workshop } from './pages/practice';
 import { pannes } from './content/fr/pannes';
 import { About, Glossary, MemoPage, NoSave, Progress, Review, Settings } from './pages/others';
 
@@ -28,6 +29,8 @@ function route(r: string): { title: string; view: ComponentChildren; focus?: boo
     case 'pannes': return { title: t('casesTitle'), view: <CaseList /> };
     case 'depart': return { title: t('startTitle'), view: <ExamPage key={r} kind="depart" /> };
     case 'examen': return { title: t('examTitle'), view: <ExamPage key={r} kind="examen" /> };
+    case 'oral': return { title: t('oralTitle'), view: <Oral /> };
+    case 'atelier': return { title: t('handsTitle'), view: <Workshop /> };
     case 'calculs': return { title: t('toolsTitle'), view: <ToolList /> };
     case 'accueil': return { title: t('home'), view: <Home /> };
     case 'reviser': return { title: t('review'), view: <Review /> };

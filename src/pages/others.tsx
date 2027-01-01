@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { canSave, localDay, resetProgress, setGoal, setPrefs, useStore, type Mode, type Size } from '../lib/store';
+import { canSave, exportState, localDay, readBackup, resetProgress, restore, type State, setGoal, setPrefs, useStore, type Mode, type Size } from '../lib/store';
 import { dueIds } from '../lib/review';
 import { shuffle, startSession, type Session } from '../lib/session';
 import { levelOf, statusOf, weekCount } from '../lib/progress';
@@ -102,6 +102,15 @@ export function Settings() {
   const { prefs } = useStore();
   const dialog = useRef<HTMLDialogElement>(null);
   const [cleared, setCleared] = useState(false);
+  const ask = useRef<HTMLDialogElement>(null), [copy, setCopy] = useState<State>(), [told, setTold] = useState('');
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([exportState()], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = `raccord-${localDay()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const load = async (input: HTMLInputElement) => {
+    const f = input.files?.[0]; if (!f) return;
+    const s = f.size < 5e6 ? readBackup(await f.text()) : undefined; input.value = ''; setCopy(s); setTold(s ? '' : t('backupBad')); if (s) ask.current?.showModal();
+  };
   const langs = Object.entries(LOCALES);
   return <>
     <h1>{t('settingsTitle')}</h1>
@@ -109,10 +118,17 @@ export function Settings() {
     <Choice<Size> name="size" legend={t('size')} value={prefs.size} options={[['normal', t('sizeNormal')], ['grand', t('sizeBig')], ['tres-grand', t('sizeHuge')]]} onPick={size => setPrefs({ size })} />
     <Choice<string> name="lang" legend={t('language')} value={getLocale()} options={langs.map(([id, l]) => [id, `${l.flag} ${l.name}`])} onPick={async id => { await setLocale(id); setPrefs({ locale: id }); }} />
     {langs.length === 1 && <p class="muted">{t('languageSoon')}</p>}
+    <section class="panel"><h2>{t('backupTitle')}</h2><p>{t('backupText')}</p>
+      <button type="button" class="btn ghost" onClick={save}>{t('backupSave')}</button>
+      <label class="field" for="copie">{t('backupLoad')}</label><input id="copie" type="file" accept=".json,application/json" onChange={e => void load(e.currentTarget)} />
+      <p role="status">{told}</p></section>
     <section class="panel"><h2>{t('data')}</h2><p>{t('dataText')}</p>
       <button type="button" class="btn danger" onClick={() => { setCleared(false); dialog.current?.showModal(); }}>{t('reset')}</button>
       <p role="status">{cleared && t('resetDone')}</p></section>
     <p><a href="#apropos">{t('about')}</a></p>
+    <dialog ref={ask} aria-labelledby="dlg-c"><h2 id="dlg-c">{t('backupAsk')}</h2><p>{t('backupAskText', { n: Object.keys(copy?.lessons ?? {}).length })}</p>
+      <div class="stack"><button type="button" class="btn" onClick={() => ask.current?.close()}>{t('cancel')}</button>
+        <button type="button" class="btn danger" onClick={() => { if (copy) restore(copy); ask.current?.close(); setTold(t('backupOk')); }}>{t('backupYes')}</button></div></dialog>
     <dialog ref={dialog} aria-labelledby="dlg-t"><h2 id="dlg-t">{t('resetConfirm')}</h2><p>{t('resetText')}</p>
       <div class="stack"><button type="button" class="btn" onClick={() => dialog.current?.close()}>{t('cancel')}</button>
         <button type="button" class="btn danger" onClick={() => { resetProgress(); dialog.current?.close(); setCleared(true); }}>{t('resetYes')}</button></div></dialog>

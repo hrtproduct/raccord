@@ -23,7 +23,7 @@ export function CasePage({ c }: { c: Case }) {
   const [run, setRun] = useState<Run>(() => startRun(c, Math.random, getState().cases[c.id]?.last));
   const [step, setStep] = useState<'look' | 'guess' | 'fix' | 'after' | 'end'>('look');
   const [mix, setMix] = useState(0);
-  const title = useRef<HTMLHeadingElement>(null), journal = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (step !== 'look' || mix) { title.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); } }, [step, mix]);
   // Ordre des réponses tiré une fois par partie.
   const [orders, setOrders] = useState(() => order(c));
@@ -32,12 +32,12 @@ export function CasePage({ c }: { c: Case }) {
   const head = <><a class="back" href="#pannes"><Icon n="back" />{t('casesTitle')}</a><p class="kind">{t('caseMinutes', { n: minutes })}</p></>;
 
   if (step === 'look') return <div class={`c-${c.theme}`}>{head}
-    <h1 ref={title} tabIndex={-1}>{c.title}</h1><p class="lead">« {c.call} »</p>
-    <div class="journal" ref={journal}><div role="status">{last ? <p class={`finding ${run.faults.includes(last.id) ? 'danger-line' : ''}`}><b>{last.label}</b>{findingOf(last, run.cause)}{run.faults.includes(last.id) && <strong>{t('caseDanger')}</strong>}</p> : <p class="muted">{t('caseStart')}</p>}</div>
-      {run.done.length > 1 && <details><summary>{t('caseJournal', { n: run.done.length })}</summary><ol>{run.done.map(id => { const a = c.actions.find(x => x.id === id)!; return <li key={id}><b>{a.label}</b> : {findingOf(a, run.cause)}</li>; })}</ol></details>}</div>
-    {GROUPS.map(([k, label]) => { const list = c.actions.filter(a => a.kind === k); return list.length > 0 && <section key={k}><h2 class="h">{t(label)}</h2><div class="choices">{list.map(a =>
-      <button key={a.id} type="button" class={`choice ${run.done.includes(a.id) ? 'linked' : ''}`} disabled={run.done.includes(a.id)} onClick={() => { setRun(act(c, run, a.id)); journal.current?.scrollIntoView({ block: 'center' }); }}>
-        <span>{a.label}</span><small>{t('caseMin', { n: a.min })}</small></button>)}</div></section>; })}
+    <h1 ref={title} tabIndex={-1}>{c.title}</h1><p class="lead">« {c.call} »</p>
+    {!last && <p class="muted">{t('caseStart')}</p>}
+    <p class="vh" role="status">{last && `${findingOf(last, run.cause)} ${run.faults.includes(last.id) ? t('caseDanger') : ''}`}</p>
+    {GROUPS.map(([k, label]) => { const list = c.actions.filter(a => a.kind === k); return list.length > 0 && <section key={k}><h2 class="h">{t(label)}</h2><ul class="checks">{list.map(a => { const done = run.done.includes(a.id), bad = run.faults.includes(a.id); return <li key={a.id}>
+      <button type="button" class={`choice ${done ? 'linked' : ''}`} aria-disabled={done} onClick={() => setRun(act(c, run, a.id))}><span>{a.label}</span><small>{t('caseMin', { n: a.min })}</small></button>
+      {done && <p class={`finding ${a === last ? 'now' : ''}`}>{findingOf(a, run.cause)}{bad && <strong class="ko-text">{t('caseDanger')}</strong>}</p>}</li>; })}</ul></section>; })}
     <div class="actions"><button type="button" class="btn" onClick={() => setStep('guess')}>{t('caseReady')}</button></div>
   </div>;
 

@@ -35,8 +35,8 @@ function Vase() {
   const water = Math.min(0.97, 1 - (gas + 1) / (p + 1)), h = 150 * water, y = 28 + h, a = (-120 + 60 * p) * Math.PI / 180;
   return <Frame name="vase" part={part} setPart={setPart}
     draw={<><defs><clipPath id="lv"><rect x="62" y="28" width="96" height="150" rx="34" /></clipPath></defs>
-      <path class="pipe red" d="M110 28V6" /><g clip-path="url(#lv)"><rect class={on(part, 'gaz', 'glass')} x="62" y="28" width="96" height="150" /><path class={on(part, 'eau', 'hot')} d={`M62 20H158V${y}Q110 ${y + 16} 62 ${y}Z`} /></g>
-      <path class={on(part, 'membrane', 'line')} style="stroke-width:5" d={`M${62} ${y}Q110 ${y + 16} 158 ${y}`} /><rect class="line" x="62" y="28" width="96" height="150" rx="34" /><path class={on(part, 'valve', 'needle')} d="M110 180v14" />
+      <path class="line" d="M110 14H334V153H274M310 70H334" /><path class="pipe red" d="M110 28V6" /><g clip-path="url(#lv)"><rect class={on(part, 'gaz', 'glass')} x="62" y="28" width="96" height="150" /><path class={on(part, 'eau', 'hot')} d={`M62 20H158V${y}Q110 ${y + 16} 62 ${y}Z`} /><path class={on(part, 'membrane', 'line')} style="stroke-width:5" d={`M${62} ${y}Q110 ${y + 16} 158 ${y}`} /></g>
+      <rect class="line" x="62" y="28" width="96" height="150" rx="34" /><path class={on(part, 'valve', 'needle')} d="M110 180v14" />
       <circle class="paper" cx="262" cy="70" r="48" /><path class="line" d={`M262 70L${262 + 36 * Math.sin(a)} ${70 - 36 * Math.cos(a)}`} /><text x="262" y="106" text-anchor="middle">{n(p)} bar</text>
       {[0, 1, 2, 3, 4].map(i => { const b = (-120 + 60 * i) * Math.PI / 180; return <text key={i} x={262 + 36 * Math.sin(b) * (i === 2 ? 1 : 1.05)} y={74 - 37 * Math.cos(b)} text-anchor="middle" style="font-size:10px">{i}</text>; })}
       <path class={on(part, 'soupape', 'brass')} d="M244 142h36l-12 22h-12z" />{open && <path class="line cold" d="M254 172v14M262 176v18M270 172v14" />}<text x="262" y="212" text-anchor="middle">{live.vase.parts.soupape![0]}</text></>}
@@ -96,7 +96,7 @@ function Branchement() {
   return <Frame name="branchement" part={part} setPart={x => { setPart(x); setKind(x); }}
     draw={<><circle class="nut" cx="50" cy="110" r="26" /><text x="50" y="115" text-anchor="middle">230 V</text>
       {serie ? <><path class="line" d="M50 84V40H320V180H50V136" />{lamp(0, 150, 40)}{lamp(1, 250, 40)}</> : <><path class="line" d="M50 84V40H290V180H50V136M180 40V180" />{lamp(0, 180, 110)}{lamp(1, 290, 110)}</>}</>}
-    controls={<><Pick label={w.kind!} value={kind} set={setKind} options={[['serie', w.serie!], ['parallele', w.parallele!]]} /><button type="button" class="chip" aria-pressed={cut} onClick={() => setCut(!cut)}>{w.burnt}</button></>}>
+    controls={<><button type="button" class="chip" aria-pressed={cut} onClick={() => setCut(!cut)}>{w.burnt}</button></>}>
     <p><b>{cut ? (serie ? w.none : w.one) : say(w.each!, serie ? { u: '115', i: n(230 / (2 * R), 2) } : { u: '230', i: n((2 * 230) / R, 2) })}</b></p></Frame>;
 }
 

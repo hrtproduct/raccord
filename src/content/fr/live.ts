@@ -20,5 +20,5 @@ export const live: Record<LiveName, { alt: string; parts: Record<string, [name: 
     w: { p: 'Débit primaire', s: 'Débit secondaire', dep: 'Départ radiateurs : {a} °C. Retour chaudière : {b} °C.', eq: 'Débits égaux : l’eau traverse sans se mélanger.', more: 'Plus de débit côté chaudière : de l’eau chaude redescend et réchauffe le retour.', less: 'Plus de débit côté radiateurs : de l’eau froide remonte et refroidit le départ.' } },
   branchement: { alt: 'Deux lampes branchées en série ou en parallèle sur 230 volts.',
     parts: { serie: ['En série', 'Un seul chemin : le même courant passe partout et la tension se partage.'], parallele: ['En parallèle', 'Chaque appareil a son chemin : chacun reçoit 230 V et les courants s’ajoutent.'] },
-    w: { kind: 'Branchement', serie: 'Série', parallele: 'Parallèle', burnt: 'Une lampe est coupée', each: 'Chaque lampe reçoit {u} V. Courant total : {i} A.', none: 'Le chemin est coupé : plus rien ne marche.', one: 'L’autre lampe reçoit toujours 230 V : elle marche.' } },
+    w: { burnt: 'Une lampe est coupée', each: 'Chaque lampe reçoit {u} V. Courant total : {i} A.', none: 'Le chemin est coupé : plus rien ne marche.', one: 'L’autre lampe reçoit toujours 230 V : elle marche.' } },
 });

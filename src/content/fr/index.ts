@@ -9,13 +9,16 @@ import { chauffage2 } from './chauffage2';
 import { energie2 } from './energie2';
 import { ventilation } from './ventilation';
 import { bases } from './bases';
+import { completer } from '../build';
+import { complements } from './complements';
 import { approfondi } from './approfondi';
 import { approfondi2 } from './approfondi2';
 import { memos } from './memos';
 import { figs } from './figs';
 import { terms } from './lexique';
 
-export const all = [...plomberie, ...plomberie2, ...chauffage, ...chauffage2, ...electricite, ...froid, ...energie2, ...ventilation, ...bases, ...approfondi, ...approfondi2];
+const plus = new Map(complements.map(([id, ...x]) => [id, x]));
+export const all = [...plomberie, ...plomberie2, ...chauffage, ...chauffage2, ...electricite, ...froid, ...energie2, ...ventilation, ...bases, ...approfondi, ...approfondi2].map(l => { const x = plus.get(l.id); return x ? completer(l, ...x) : l; });
 
 const themes: Theme[] = [
   { id: 'plomberie', title: 'Plomberie', blurb: 'Tubes, évacuations, sanitaires, eau chaude', families: ['Tubes et raccords', 'Réseau d’eau', 'Évacuations', 'Sanitaire', 'Eau chaude', 'Traitement et pompage', 'Dépannage'] },

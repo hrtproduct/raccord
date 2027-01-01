@@ -13,6 +13,7 @@ const content = JSON.parse(readFileSync('test-results/content.json', 'utf8'));
 const { nombres } = await import('../test-results/nombres.mjs');
 for (const e of content.lessons.flatMap(l => l.exercises)) if (e.type === 'nombre') e.calc = (x, q) => { const keys = [...x.q.matchAll(/\{(\w+)\}/g)].map(m => m[1]), re = new RegExp(`^${x.q.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '([\\d\\s,]+?)')}$`), m = q.match(re); return nombres[x.id](Object.fromEntries(keys.map((k, i) => [k, Number(m[i + 1].replace(/\s/g, '').replace(',', '.'))]))); };
 const browser = await chromium.launch();
+const nb = id => content.lessons.find(l => l.id === id);
 const must = (c, m) => { if (!c) throw new Error(m); };
 
 async function open(opts = {}, hash = '') {
@@ -68,17 +69,17 @@ const tests = {
     const p = await open({}, '#lecon-radiateur-remplacer');
     await p.locator('.stack .btn').first().click(); for (let i = 0; i < 3; i++) await btn(p, 'Suivant').click();
     await p.reload(); must(await p.locator('.step h1').innerText() === 'Vider le radiateur', 'étape perdue');
-    await p.goto(`${URL_}#accueil`); must((await p.locator('.cta').innerText()).includes('Étape 4 sur 9'), 'accueil : pas de reprise');
-    await p.goto(`${URL_}#lecon-radiateur-remplacer`); await p.waitForSelector('.step'); for (let i = 0; i < 5; i++) await btn(p, 'Suivant').click(); await btn(p, 'Passer aux questions').click();
+    await p.goto(`${URL_}#accueil`); must((await p.locator('.cta').innerText()).includes(`Étape 4 sur ${nb('radiateur-remplacer').steps.length}`), 'accueil : pas de reprise');
+    await p.goto(`${URL_}#lecon-radiateur-remplacer`); await p.waitForSelector('.step'); for (let i = 0; i < nb('radiateur-remplacer').steps.length - 4; i++) await btn(p, 'Suivant').click(); await btn(p, 'Passer aux questions').click();
     await reply(p); await reply(p); const q = await p.locator('.question').innerText();
     await p.reload(); must(await p.locator('.question').innerText() === q, 'question perdue'); await finish(p);
   },
   async 'une erreur revient à la fin, puis dans Réviser, puis le lendemain'() {
     const p = await open(); await p.clock.install({ time: new Date('2026-03-10T10:00:00') }); await p.goto(`${URL_}?x#lecon-elec-couper`); await p.waitForSelector('.intro');
     await btn(p, 'Aller aux questions').click();
-    const missed = await reply(p, false); for (let i = 0; i < 4; i++) await reply(p);
+    const n = nb('elec-couper').exercises.length, missed = await reply(p, false); for (let i = 1; i < n; i++) await reply(p);
     must(await p.locator('.retry').isVisible(), 'pas de deuxième essai'); must(await reply(p) === missed, 'mauvaise question');
-    must((await p.locator('.score').innerText()).startsWith('4 sur 5'), 'score');
+    must((await p.locator('.score').innerText()).startsWith(`${n - 1} sur ${n}`), 'score');
     await p.goto(`${URL_}?x#reviser`); await btn(p, 'Revoir mes erreurs').click(); must(await reply(p) === missed, 'révision');
     await p.goto(`${URL_}?x#accueil`); await p.goto(`${URL_}?x#reviser`); await p.waitForSelector('text=1 question reviendra');
     await p.clock.setSystemTime(new Date('2026-03-11T07:00:00')); await p.reload(); await btn(p, 'Revoir mes erreurs').waitFor(); await finish(p);
@@ -121,7 +122,7 @@ const tests = {
     await p.keyboard.press('Enter'); await p.waitForSelector('.verdict'); must(await p.evaluate(() => document.activeElement?.classList.contains('btn')), 'focus perdu après Vérifier'); await finish(p);
   },
   async 'accessibilité axe et absence de débordement, clair et sombre, 320 à 1920 px'() {
-    const pages = ['accueil', 'theme-chauffage', 'theme-bases', 'memo', 'lecon-chaudiere-2', 'reviser', 'lexique', 'progres', 'reglages', 'apropos'];
+    const pages = ['accueil', 'theme-chauffage', 'theme-bases', 'memo', 'lecon-chaudiere-2', 'reviser', 'lexique', 'progres', 'reglages', 'apropos', 'pannes', 'panne-clim-froid', 'calculs', 'calcul-vase', 'calcul-surchauffe', 'depart', 'examen', 'oral', 'atelier', 'lecon-clim-split'];
     await Promise.all([['light', 320, 640, 'tres-grand'], ['dark', 390, 844, 'normal'], ['light', 820, 1180, 'normal'], ['dark', 1920, 1080, 'grand'], ['light', 740, 360, 'normal']].map(async ([colorScheme, width, height, size]) => {
       const p = await open({ colorScheme, viewport: { width, height }, reducedMotion: 'reduce' });
       await p.evaluate(s => localStorage.setItem('raccord.v1', JSON.stringify({ v: 1, lessons: { evacuations: { step: 0, phase: 'steps', at: 1, best: 4, total: 5 }, 'lavabo-pose': { step: 2, phase: 'steps', at: 2 } }, cards: { 'ev-1': { box: 0, due: 1 } }, days: ['2026-01-01'], answered: 5, prefs: { mode: 'auto', size: s } })), size);
@@ -133,10 +134,53 @@ const tests = {
         const nx = p.locator('.actions .btn'); if (k === 0 && id === 'tubes-raccords') { for (const c of await p.locator('.pairs > div').nth(1).locator('.choice').all()) await c.click(); await nx.click(); await look('correction'); }
         await p.evaluate(() => { const s = JSON.parse(localStorage['raccord.v1']); delete s.lessons['tubes-raccords']; localStorage['raccord.v1'] = JSON.stringify(s); });
       }
+      // Les six schémas à manipuler
+      for (const l of content.lessons) { const i = l.steps.findIndex(x => x.live); if (i < 0 || seenLive.has(`${width}${l.steps[i].live}`)) continue; seenLive.add(`${width}${l.steps[i].live}`);
+        await p.evaluate(([id, step]) => { const s = JSON.parse(localStorage['raccord.v1']); s.lessons[id] = { step, phase: 'steps', at: 9 }; localStorage['raccord.v1'] = JSON.stringify(s); }, [l.id, i]);
+        await p.goto(`${URL_}?live${l.id}#lecon-${l.id}`); if (i === 0) await p.locator('.stack .btn').first().click(); await p.waitForSelector('.live'); await p.locator('.live .chip').last().click(); { const c = await p.locator('.live .chip[aria-pressed=true]').last().evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(document.body).backgroundColor]); must(c[0] !== c[1] && !c[0].endsWith(', 0)'), `bouton choisi invisible : ${c}`); } await p.evaluate(() => scrollTo(0, 0)); await look(`live-${l.steps[i].live}`); }
+      must([...seenLive].filter(x => x.startsWith(String(width))).length === 6, 'six schémas à manipuler');
       await finish(p);
     }));
   },
+  async 'dépannage : la méthode, puis la chance, puis le risque'() {
+    const p = await open({}, '#panne-chauffe-eau'); const press = x => p.locator('.choices .choice, .checks .choice', { has: p.locator(`span:text-is(${JSON.stringify(x)})`) }).click();
+    const causes = { 'infinie': 'La résistance est coupée', 'restent ouverts': 'Le contacteur heures creuses ne colle plus', 'sorti': 'La sécurité du thermostat a sauté' };
+    await press('Demander ce qui s’est passé'); await press('Mettre le contacteur en marche forcée'); await press('Couper, condamner et vérifier l’absence de tension');
+    let all = ''; for (const x of ['Ouvrir le capot et regarder le thermostat', 'Mesurer la résistance à l’ohmmètre', 'Contrôler les contacts du contacteur']) { await press(x); all += await p.locator('.finding.now').innerText(); }
+    must(!all.includes('Danger'), 'faux danger'); const cause = causes[Object.keys(causes).find(k => all.includes(k))]; must(cause, 'mesures sans cause');
+    await btn(p, 'J’ai trouvé la cause').click(); await press(cause);
+    const fix = { 'La résistance est coupée': 'Changer la résistance', 'Le contacteur heures creuses ne colle plus': 'Changer le contacteur', 'La sécurité du thermostat a sauté': 'Changer le thermostat' }[cause];
+    await p.locator('.choice', { hasText: fix }).click(); await press('Remplir, remettre le courant et contrôler qu’il chauffe');
+    const good = parseInt(await p.locator('h1').innerText()); must(good >= 90, `méthode : ${good}`); await a11y(p, 'bilan'); await p.screenshot({ path: `${SHOTS}/bilan.png`, fullPage: true });
+    await p.getByRole('button', { name: /Recommencer/ }).click(); await press('Mesurer la résistance à l’ohmmètre'); must((await p.locator('.finding.now').innerText()).includes('Danger'), 'danger non signalé');
+    await btn(p, 'J’ai trouvé la cause').click(); await p.locator('.choice').first().click(); await p.locator('.choice').first().click(); await p.locator('.choice').first().click();
+    const luck = parseInt(await p.locator('h1').innerText()); must(luck < 60, `chance et risque : ${luck}`);
+    await p.goto(`${URL_}#pannes`); await p.waitForSelector(`text=Meilleure note : ${good} sur 100`); await finish(p);
+  },
+  async 'calculateurs : résultat, virgule, valeur vide ou impossible'() {
+    const p = await open({}, '#calcul-vase'); await p.waitForSelector('.big:has-text("4,7 litres")');
+    await p.fill('#f-volume', '200'); await p.waitForSelector('.big:has-text("9,4 litres")'); await p.fill('#f-height', '2,5'); await p.waitForSelector('.big');
+    await p.fill('#f-volume', ''); await p.waitForSelector('text=Il manque un nombre'); await p.fill('#f-volume', 'abc'); must(await p.locator('.big').count() === 0, 'résultat sur un texte');
+    await p.fill('#f-volume', '100'); await p.fill('#f-height', '40'); await p.waitForSelector('text=ne vont pas ensemble'); await p.fill('#f-height', '400'); await p.waitForSelector('text=choisis entre'); await finish(p);
+  },
+  async 'test de départ, favoris, notes et objectif'() {
+    const p = await open({}, '#depart'); await btn(p, 'Commencer').click(); await reply(p, false); for (let i = 0; i < 13; i++) await reply(p);
+    must((await p.locator('.score').innerText()).startsWith('13 sur 14'), 'note du test'); must(await p.locator('.bars li').count() === 7, 'bilan par thème');
+    await p.goto(`${URL_}#lecon-vase-expansion`); await p.getByRole('button', { name: 'Ajouter aux favoris' }).click(); await p.locator('summary', { hasText: 'Mes notes' }).click(); await p.fill('#note', 'Voir avec mon tuteur'); await p.locator('#note').blur();
+    await p.goto(`${URL_}#accueil`); await p.waitForSelector('text=Mes favoris'); await p.waitForSelector('.advice'); await p.goto(`${URL_}?n#lecon-vase-expansion`); must(await p.inputValue('#note') === 'Voir avec mon tuteur', 'note perdue');
+    await p.goto(`${URL_}#progres`); await btn(p, '20 questions').click(); await p.waitForSelector('text=14 sur 20 questions'); await finish(p);
+  },
+  async 'copie de la progression, gestes, oral et prérequis'() {
+    const p = await open({}, '#atelier'); await p.getByLabel('Faire un dudgeon lisse').check(); await p.waitForSelector('text=1 sur 23 gestes');
+    await p.goto(`${URL_}#reglages`); const [d] = await Promise.all([p.waitForEvent('download'), btn(p, 'Enregistrer une copie').click()]); const file = await d.path();
+    await btn(p, 'Tout effacer').click(); await btn(p, 'Oui, tout effacer').click(); await p.setInputFiles('#copie', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"v":9}') }); await p.waitForSelector('text=Rien n’a changé');
+    await p.setInputFiles('#copie', { name: 'copie.json', mimeType: 'application/json', buffer: readFileSync(file) }); await btn(p, 'Oui, remplacer').click(); await p.waitForSelector('text=Ta progression est reprise');
+    await p.goto(`${URL_}#atelier`); must(await p.getByLabel('Faire un dudgeon lisse').isChecked(), 'copie non reprise');
+    await p.goto(`${URL_}#oral`); await btn(p, 'Voir les points attendus').click(); must(await p.locator('.panel li').count() > 2, 'points'); await btn(p, 'Question suivante').click(); await btn(p, 'Voir les points attendus').waitFor();
+    await p.goto(`${URL_}#lecon-clim-split`); await p.locator('.why a', { hasText: 'dudgeon' }).click(); await p.waitForFunction(() => document.querySelector('.intro h1')?.textContent.includes('dudgeon')); await finish(p);
+  },
 };
+const seenLive = new Set();
 let bad = 0;
 const only = process.argv[2];
 try {

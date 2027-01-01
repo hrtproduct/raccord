@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { answer, isRetry, shuffleDifferent, startSession } from '../src/lib/session';
 import { dayStart, dueIds, grade } from '../src/lib/review';
-import { emptyState, parseState } from '../src/lib/store';
+import { emptyState, parseState, readBackup } from '../src/lib/store';
 import { nextLesson } from '../src/lib/progress';
 import { pickLocale, t } from '../src/i18n';
 import { content } from '../src/content/fr';
@@ -48,6 +48,10 @@ describe('sauvegarde', () => {
     const s = parseState(JSON.stringify({ v: 1, lessons: { a: { step: 2, phase: 'quiz', at: 1, best: 3, total: 5 }, b: { step: 'x' } }, cards: { c: { box: 1, due: 5 }, d: { box: null } }, prefs: { mode: 'dark', size: '<script>' } }));
     expect(s.lessons).toEqual({ a: { step: 2, phase: 'quiz', at: 1, best: 3, total: 5 } });
     expect(s.cards).toEqual({ c: { box: 1, due: 5 } }); expect(s.prefs).toEqual({ mode: 'dark', size: 'normal' });
+  });
+  it('refuse une copie qui ne vient pas de Raccord', () => {
+    for (const x of ['', '{}', '[]', 'abc', '{"v":2,"lessons":{}}', '{"v":1}']) expect(readBackup(x), x).toBeUndefined();
+    const s = { ...emptyState(), hands: ['g-vat'], notes: { a: 'x' } }; expect(readBackup(JSON.stringify(s))).toEqual(s);
   });
   it('relit exactement ce qui a été écrit', () => {
     const s = { ...emptyState(), answered: 4, days: ['2026-01-02'], lessons: { a: { step: 0, phase: 'quiz' as const, at: 2, session: startSession(['x', 'y']) } } };

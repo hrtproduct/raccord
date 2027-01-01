@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { all, content } from '../src/content/fr';
+import { avant, gestes, oral } from '../src/content/fr/parcours';
+import { complements } from '../src/content/fr/complements';
 import { ui } from '../src/i18n/fr';
 import { layout, parseScene } from '../src/lib/scene';
 import { pictos } from '../src/ui/pictos';
@@ -24,6 +26,16 @@ describe('contenus', () => {
       if (s.fig) for (const h of s.hl ?? []) expect(figs[s.fig].labels[h], `${s.fig}.${h}`).toBeDefined();
     }
   });
+  it('donne des prérequis qui existent, sans boucle', () => {
+    const ids = new Set(lessons.map(l => l.id));
+    const walk = (id: string, path: string[]): void => { expect(path, id).not.toContain(id); for (const p of avant[id] ?? []) { expect(ids.has(p), `${id} → ${p}`).toBe(true); walk(p, [...path, id]); } };
+    for (const id of Object.keys(avant)) { expect(ids.has(id), id).toBe(true); expect(avant[id]!.length).toBeLessThan(4); walk(id, []); }
+  });
+  it('relie les oraux et les gestes à des fiches et thèmes connus', () => {
+    for (const o of oral) { expect(lessons.some(l => l.id === o.lesson), o.lesson).toBe(true); expect(o.points.length).toBeGreaterThan(2); }
+    expect(new Set(gestes.map(g => g.id)).size).toBe(gestes.length); for (const x of content.themes) expect(gestes.some(g => g.theme === x.id), x.id).toBe(true);
+  });
+  it('complète des fiches qui existent', () => { for (const [id, s, e] of complements) { expect(lessons.some(l => l.id === id), id).toBe(true); expect(s.length, id).toBeGreaterThan(0); expect(e.length, id).toBeGreaterThan(0); } });
   it('range chaque fiche dans une rubrique de son thème, sans rubrique vide', () => {
     expect(lessons.length).toBe(all.length);
     for (const x of themes) for (const f of x.families) expect(lessons.some(l => l.theme === x.id && l.family === f), `${x.id} ${f}`).toBe(true);
@@ -84,7 +96,7 @@ describe('calculs enseignés', () => {
 
 describe('traductions', () => {
   it('n’a aucune clé inutilisée ni texte vide', () => {
-    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'pages/tools.tsx', 'pages/cases.tsx', 'pages/exam.tsx', 'ui/exercise.tsx', 'ui/listen.tsx', 'ui/strip.tsx', 'ui/live.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
+    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'pages/tools.tsx', 'pages/cases.tsx', 'pages/exam.tsx', 'pages/practice.tsx', 'ui/exercise.tsx', 'ui/listen.tsx', 'ui/strip.tsx', 'ui/live.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
     const parVariable = ['todo', 'doing', 'done']; // appelées par t(état)
     for (const [k, v] of Object.entries(ui)) { if (parVariable.includes(k)) continue; expect(JSON.stringify(v).length, k).toBeGreaterThan(3); expect(code.includes(`'${k}'`), `clé inutilisée : ${k}`).toBe(true); }
   });

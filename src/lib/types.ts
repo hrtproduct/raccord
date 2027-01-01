@@ -22,6 +22,8 @@ export interface Step {
   scene?: string;
   /** Schéma à manipuler. Dans les fiches, on l'écrit à la place de `fig` en commençant par « ~ ». */
   live?: LiveName;
+  /** Étape « Pour aller plus loin ». */
+  more?: boolean;
   /** Repères du schéma à mettre en avant. */
   hl?: string[];
 }

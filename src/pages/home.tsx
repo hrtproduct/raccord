@@ -59,6 +59,8 @@ export function Home() {
       <li><a href="#calculs"><Icon n="calc" /><b>{t('toolsTitle')}</b><small>{t('toolsText')}</small></a></li>
       <li><a href="#depart"><Icon n="target" /><b>{t('startTitle')}</b><small>{t('startShort')}</small></a></li>
       <li><a href="#examen"><Icon n="memo" /><b>{t('examTitle')}</b><small>{t('examShort')}</small></a></li>
+      <li><a href="#oral"><Icon n="sound" /><b>{t('oralTitle')}</b><small>{t('oralShort')}</small></a></li>
+      <li><a href="#atelier"><Icon n="check" /><b>{t('handsTitle')}</b><small>{t('handsShort')}</small></a></li>
     </ul>
     {weak && <p class="advice">{t('advice')} <a href={`#theme-${weak.id}`}>{weak.title}</a></p>}
     {favs.length > 0 && <><h2 class="h">{t('favTitle')}</h2><ul class="found">{favs.map(l => <li key={l.id}><a href={`#lecon-${l.id}`}><b>{l.title}</b><small>{l.family}</small></a></li>)}</ul></>}

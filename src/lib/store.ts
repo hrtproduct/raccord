@@ -26,12 +26,14 @@ export interface State {
   goal: number;
   /** Premières réponses par jour, pour l'objectif. */
   perDay: Record<string, number>;
+  /** Gestes cochés avec un formateur. */
+  hands: string[];
 }
 export interface Known { ok: number; day: string; first: string }
 export interface Exam { kind: 'depart' | 'examen'; at: number; ok: number; total: number; themes: Record<string, [ok: number, total: number]> }
 
 const KEY = 'raccord.v1';
-export const emptyState = (): State => ({ v: 1, lessons: {}, cards: {}, days: [], answered: 0, prefs: { mode: 'auto', size: 'normal' }, fav: [], notes: {}, known: {}, cases: {}, exams: [], goal: 0, perDay: {} });
+export const emptyState = (): State => ({ v: 1, lessons: {}, cards: {}, days: [], answered: 0, prefs: { mode: 'auto', size: 'normal' }, fav: [], notes: {}, known: {}, cases: {}, exams: [], goal: 0, perDay: {}, hands: [] });
 export const NOTE_MAX = 2000;
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -74,6 +76,7 @@ export function parseState(raw: string | null): State {
     s.exams.push({ kind: e.kind, at: e.at, ok: e.ok, total: e.total, themes });
   }
   if (isNum(d.goal) && d.goal >= 0 && d.goal <= 500) s.goal = d.goal;
+  if (isStrs(d.hands)) s.hands = [...new Set(d.hands)];
   if (isObj(d.perDay)) for (const [k, v] of Object.entries(d.perDay)) if (/^\d{4}-\d\d-\d\d$/.test(k) && isNum(v)) s.perDay[k] = v;
   return s;
 }
@@ -127,6 +130,15 @@ export const toggleFav = (id: string) => update(s => ({ ...s, fav: s.fav.include
 export const saveNote = (id: string, text: string) => update(s => { const notes = { ...s.notes }; if (text.trim()) notes[id] = text.slice(0, NOTE_MAX); else delete notes[id]; return { ...s, notes }; });
 export const saveCase = (id: string, total: number, cause: string) => update(s => ({ ...s, cases: { ...s.cases, [id]: { best: Math.max(s.cases[id]?.best ?? 0, total), tries: (s.cases[id]?.tries ?? 0) + 1, last: cause } } }));
 export const saveExam = (e: Exam) => update(s => ({ ...s, exams: [...s.exams, e].slice(-20) }));
+export const toggleHand = (id: string) => update(s => ({ ...s, hands: s.hands.includes(id) ? s.hands.filter(x => x !== id) : [...s.hands, id] }));
+/** Copie de la progression, à garder soi-même. */
+export const exportState = () => JSON.stringify(state);
+/** Une copie doit être lisible et venir de Raccord. Sinon, rien ne change. */
+export const readBackup = (raw: string): State | undefined => {
+  try { const d: unknown = JSON.parse(raw); if (!isObj(d) || d.v !== 1 || !isObj(d.lessons)) return undefined; } catch { return undefined; }
+  return parseState(raw);
+};
+export const restore = (s: State) => update(() => s);
 export const setGoal = (goal: number) => update(s => ({ ...s, goal }));
 export const setPrefs = (p: Partial<State['prefs']>) => update(s => ({ ...s, prefs: { ...s.prefs, ...p } }));
 export const resetProgress = () => update(s => ({ ...emptyState(), prefs: s.prefs }));

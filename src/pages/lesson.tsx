@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Lesson } from '../lib/types';
 import { getState, NOTE_MAX, recordAnswer, saveLesson, saveNote, toggleFav, useStore } from '../lib/store';
 import { answer, isRetry, startSession, type Session } from '../lib/session';
-import { statusOf } from '../lib/progress';
+import { avant } from '../content/fr/parcours';
+import { levelOf, statusOf } from '../lib/progress';
 import { getContent, t } from '../i18n';
 import { ExerciseCard } from '../ui/exercise';
 import { Figure } from '../ui/figures';
@@ -73,6 +74,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   const quiz = () => { const s = startSession(lesson.exercises.map(e => e.id)); setSession(s); setRun(run + 1); setView('quiz'); saveLesson(lesson.id, { phase: 'quiz', session: s }); };
 
   if (view === 'intro') {
+    const first = (avant[lesson.id] ?? []).map(id => lessons.find(l => l.id === id)!).filter(l => { const v = levelOf(store, l); return v !== 'understood' && v !== 'kept'; });
     const st = statusOf(getState(), lesson.id);
     return (
       <article class="intro">
@@ -81,6 +83,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         <h1>{lesson.title}</h1>
         <p class="lead">{lesson.intro}</p>
         {lesson.safety && <aside class="safety"><h2><Icon n="warn" />{t('safetyTitle')}</h2><p>{lesson.safety}</p></aside>}
+        {first.length > 0 && <div class="why"><h2>{t('beforeTitle')}</h2><ul>{first.map(l => <li key={l.id}><a href={`#lecon-${l.id}`}>{l.title}</a></li>)}</ul></div>}
         <div class="stack">
           <button type="button" class="btn" onClick={() => go(0)}>{t(lesson.safety ? 'understood' : st === 'done' ? 'restart' : 'start')}</button>
           <button type="button" class="btn ghost" onClick={quiz}>{t('onlyQuiz')}</button>
@@ -97,6 +100,7 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
     return (
       <article class="step">
         <TopBar to={exit} value={i + 1} max={n} label={t('stepOf', { i: i + 1, n })} />
+        {s.more && <p class="kind">{t('goFurther')}</p>}
         <h1 ref={title} tabIndex={-1}>{s.title}</h1>
         {s.fig && <Figure name={s.fig} hl={s.hl} />}{s.scene && <Strip value={s.scene} />}{s.live && <Live name={s.live} />}
         <p class="body">{s.text}</p>
