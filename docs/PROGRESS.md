@@ -7,7 +7,7 @@
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
-Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux, 55 schémas. Sans schéma : autres réseaux, générateurs, grandeurs électriques, dimensionner une PAC, fluides, amiante et plomb, feu et secours, préparer le chantier, client et devis, règles et acteurs, anglais.
+Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux, 77 schémas. Chaque fiche a au moins un schéma.
 
 | Thème | Fiches |
 |---|---|

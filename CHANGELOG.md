@@ -1,4 +1,6 @@
 # Historique
+## 0.5.0 (2027-01-01)
+22 nouveaux schémas pour les 11 dernières fiches qui n’en avaient pas. Chaque fiche a maintenant au moins un schéma.
 ## 0.4.0 (2027-01-01)
 Explications des quiz : 159 réponses réécrites pour dire pourquoi la réponse est la bonne. 24 nouveaux schémas ; les purgeurs apparaissent sur le circuit de chauffage. Fiches sans aucun schéma : 11, contre 28 avant.
 ## 0.3.0 (2027-01-01)

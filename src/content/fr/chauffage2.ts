@@ -94,12 +94,12 @@ export const chauffage2 = [
     vf('En bitube, tous les radiateurs reçoivent une eau à peu près aussi chaude.', true, 'Oui, le retour ne passe pas par le radiateur suivant.'),
   ]),
   fiche('generateurs', 'chauffage', 'Énergies et combustion', 'Gaz, fioul, bois, électricité : choisir l’énergie', 'Chaque énergie a sa machine, ses avantages et ses contraintes.', ['capmit', 'metier'], [
-    ['Le générateur', 'C’est la machine qui fait la chaleur : chaudière, poêle, pompe à chaleur.'],
-    ['Le gaz', 'Naturel par la rue, ou propane en citerne. Machine compacte, entretien tous les ans.'],
-    ['Le fioul', 'Une cuve, un brûleur. On ne peut plus installer de chaudière à fioul neuve classique en France depuis juillet 2022.', '+ Les anciennes sont encore entretenues, puis remplacées par une autre énergie.'],
-    ['Le bois', 'Bûches, granulés ou plaquettes. Énergie renouvelable, mais il faut stocker et ramoner.'],
-    ['L’électricité', 'Radiateurs électriques : 1 kWh donne 1 kWh. Pompe à chaleur : 1 kWh en donne environ 3.'],
-    ['La condensation', 'Les fumées contiennent de la vapeur. En la refroidissant, on récupère encore de la chaleur. Il faut un retour assez froid, sous 55 °C environ.', '+ Plus l’eau revient froide, mieux ça marche.'],
+    ['Le générateur', 'C’est la machine qui fait la chaleur : chaudière, poêle, pompe à chaleur.', undefined, 'energies'],
+    ['Le gaz', 'Naturel par la rue, ou propane en citerne. Machine compacte, entretien tous les ans.', undefined, 'energies', ['gaz']],
+    ['Le fioul', 'Une cuve, un brûleur. On ne peut plus installer de chaudière à fioul neuve classique en France depuis juillet 2022.', '+ Les anciennes sont encore entretenues, puis remplacées par une autre énergie.', 'energies', ['fioul']],
+    ['Le bois', 'Bûches, granulés ou plaquettes. Énergie renouvelable, mais il faut stocker et ramoner.', undefined, 'energies', ['bois']],
+    ['L’électricité', 'Radiateurs électriques : 1 kWh donne 1 kWh. Pompe à chaleur : 1 kWh en donne environ 3.', undefined, 'rendement', ['radiateur', 'pac']],
+    ['La condensation', 'Les fumées contiennent de la vapeur. En la refroidissant, on récupère encore de la chaleur. Il faut un retour assez froid, sous 55 °C environ.', '+ Plus l’eau revient froide, mieux ça marche.', 'condensation', ['vapeur', 'retour', 'condensats']],
   ], [
     q('Quand une chaudière à condensation marche-t-elle le mieux ?', 'Avec un retour peu chaud', ['Avec un retour très chaud', 'Fenêtre ouverte'], 'La vapeur des fumées condense sur l’échangeur froid.'),
     paires('Relie chaque énergie à son stockage.', [['Fioul', 'Cuve'], ['Granulés', 'Silo ou sacs'], ['Gaz naturel', 'Aucun, il vient de la rue']], 'Le fioul est liquide : il lui faut une cuve. Les granulés vont en silo ou en sacs. Le gaz naturel arrive par un tuyau.'),

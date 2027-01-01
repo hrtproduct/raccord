@@ -5,12 +5,12 @@ const FLUIDE = 'Manipuler un fluide frigorigène demande une attestation d’apt
 
 export const energie2 = [
   fiche('elec-grandeurs', 'electricite', 'Circuits', 'Volt, ampère, watt', 'Compare le courant à l’eau, et tout devient simple.', ['capmis', 'capmit', 'metier'], [
-    ['La tension', 'En volts (V). C’est la pression du courant. À la maison : 230 V.'],
-    ['L’intensité', 'En ampères (A). C’est le débit du courant.', '+ C’est elle qui chauffe les fils.'],
-    ['La puissance', 'En watts (W). P = U × I\n230 V × 10 A = 2 300 W.', '+ 1 000 W = 1 kW.'],
-    ['À l’envers', 'I = P ÷ U\nUn chauffe-eau de 2 300 W : 2 300 ÷ 230 = 10 A.', '+ C’est comme ça qu’on choisit le disjoncteur.'],
-    ['La résistance', 'En ohms (Ω). Elle freine le courant. U = R × I.', '+ Une résistance de chauffe-eau se mesure en ohms.'],
-    ['Alternatif et continu', 'Alternatif : la prise. Continu : la pile.', '+ Le réseau change de sens 50 fois par seconde : 50 Hz.'],
+    ['La tension', 'En volts (V). C’est la pression du courant. À la maison : 230 V.', undefined, 'eauElec', ['tension']],
+    ['L’intensité', 'En ampères (A). C’est le débit du courant.', '+ C’est elle qui chauffe les fils.', 'eauElec', ['intensite']],
+    ['La puissance', 'En watts (W). P = U × I\n230 V × 10 A = 2 300 W.', '+ 1 000 W = 1 kW.', 'eauElec', ['puissance']],
+    ['À l’envers', 'I = P ÷ U\nUn chauffe-eau de 2 300 W : 2 300 ÷ 230 = 10 A.', '+ C’est comme ça qu’on choisit le disjoncteur.', 'triangle', ['i']],
+    ['La résistance', 'En ohms (Ω). Elle freine le courant. U = R × I.', '+ Une résistance de chauffe-eau se mesure en ohms.', 'eauElec', ['resistance']],
+    ['Alternatif et continu', 'Alternatif : la prise. Continu : la pile.', '+ Le réseau change de sens 50 fois par seconde : 50 Hz.', 'courants'],
   ], [
     paires('Relie chaque grandeur à son unité.', [['Tension', 'Volt'], ['Intensité', 'Ampère'], ['Puissance', 'Watt'], ['Résistance', 'Ohm']], 'La tension pousse le courant : volts. L’intensité est son débit : ampères. La puissance : watts. La résistance le freine : ohms.'),
     q('Un appareil de 4 600 W sous 230 V. Quelle intensité ?', '20 A', ['2 A', '10 A', '46 A'], 'Intensité = puissance ÷ tension. 4 600 ÷ 230 = 20 A.'),
@@ -106,12 +106,12 @@ export const energie2 = [
     q('Quelle pièce garde-t-on du chauffe-eau classique ?', 'Le groupe de sécurité', ['Le purgeur', 'La tête thermostatique'], 'L’eau gonfle toujours en chauffant.'),
   ], FLUIDE),
   fiche('pac-dimension', 'pac', 'Installer', 'Bien choisir et régler une PAC', 'Trop petite, on a froid. Trop grosse, elle s’use.', ['rage', 'metier'], [
-    ['Les déperditions', 'C’est la chaleur que la maison perd quand il fait très froid dehors. On les calcule pièce par pièce.', '+ On isole d’abord, on choisit la machine ensuite.'],
-    ['Trop grosse', 'Elle démarre et s’arrête sans arrêt : court-cycle. Le compresseur s’use et consomme.'],
-    ['Le volume tampon', 'Une réserve d’eau qui allonge les cycles et aide pendant le dégivrage.'],
-    ['L’appoint', 'Une résistance ou une chaudière aide les jours les plus froids.', '+ Si elle marche tout le temps, le réglage est mauvais.'],
-    ['L’eau la moins chaude possible', 'Eau à 35 °C : très bon rendement. À 55 °C : bien moins bon.', '+ Baisse la loi d’eau petit à petit tant que la maison reste confortable.'],
-    ['Le débit', 'La PAC a besoin de beaucoup d’eau. ΔT d’environ 5 °C, contre 15 à 20 pour une vieille chaudière.', 'Il faut ce débit pour emporter la chaleur. Avec des tuyaux trop fins ou de la boue, l’eau passe mal et la PAC se met en défaut.'],
+    ['Les déperditions', 'C’est la chaleur que la maison perd quand il fait très froid dehors. On les calcule pièce par pièce.', '+ On isole d’abord, on choisit la machine ensuite.', 'pacTaille', ['pertes']],
+    ['Trop grosse', 'Elle démarre et s’arrête sans arrêt : court-cycle. Le compresseur s’use et consomme.', undefined, 'pacTaille', ['cycles']],
+    ['Le volume tampon', 'Une réserve d’eau qui allonge les cycles et aide pendant le dégivrage.', undefined, 'pacTaille', ['tampon']],
+    ['L’appoint', 'Une résistance ou une chaudière aide les jours les plus froids.', '+ Si elle marche tout le temps, le réglage est mauvais.', 'pacTaille', ['appoint']],
+    ['L’eau la moins chaude possible', 'Eau à 35 °C : très bon rendement. À 55 °C : bien moins bon.', '+ Baisse la loi d’eau petit à petit tant que la maison reste confortable.', 'pacEau', ['tiede', 'chaude']],
+    ['Le débit', 'La PAC a besoin de beaucoup d’eau. ΔT d’environ 5 °C, contre 15 à 20 pour une vieille chaudière.', 'Il faut ce débit pour emporter la chaleur. Avec des tuyaux trop fins ou de la boue, l’eau passe mal et la PAC se met en défaut.', 'pacEau', ['debit']],
   ], [
     qui(['Je démarre, je m’arrête, je démarre.', 'J’use le compresseur.', 'La machine est trop grosse.'], 'Le court-cycle', ['Le dégivrage', 'L’appoint', 'Le bouclage'], 'Trop puissante, la machine chauffe l’eau en quelques minutes et s’arrête. Chaque démarrage use le compresseur.'),
     q('Quelle température d’eau donne le meilleur rendement ?', '35 °C', ['55 °C', '65 °C'], 'Plus l’eau demandée est tiède, moins le compresseur doit monter en pression. Il consomme donc moins.'),
@@ -158,12 +158,12 @@ export const energie2 = [
     q('Pourquoi une clé dynamométrique ?', 'Pour serrer à la bonne force', ['Pour aller plus vite', 'Pour couper'], 'Pas assez serré, le raccord fuit. Trop serré, le cône se fend. La clé s’arrête à la bonne force.'),
   ], FLUIDE),
   fiche('fluides', 'clim', 'Comprendre', 'Les fluides frigorigènes et la loi', 'R32, R410A, R290… et des règles strictes.', ['fluides-loi', 'metier'], [
-    ['Pourquoi c’est encadré', 'Un kilo de certains fluides réchauffe la planète autant que des centaines de kilos de CO₂, parfois plus de deux tonnes.', '+ Ce chiffre s’appelle le PRG : potentiel de réchauffement global.'],
-    ['Les plus courants', 'R410A : dans beaucoup de machines posées, PRG élevé. R32 : plus récent, PRG plus bas. R290 : du propane, PRG très faible.'],
-    ['Le feu', 'R32 : peu inflammable. R290 : très inflammable.', '+ Pas de flamme, on aère, on suit la notice.'],
-    ['Interdit de relâcher', 'On ne laisse jamais partir le fluide dans l’air. On le récupère avec une machine et une bouteille.'],
-    ['Les attestations', 'La personne : attestation d’aptitude. L’entreprise : attestation de capacité.', '+ Le système change en ce moment : vérifie les règles du jour.'],
-    ['L’asphyxie', 'Dans un local fermé, le fluide remplace l’air. Aère toujours.'],
+    ['Pourquoi c’est encadré', 'Un kilo de certains fluides réchauffe la planète autant que des centaines de kilos de CO₂, parfois plus de deux tonnes.', '+ Ce chiffre s’appelle le PRG : potentiel de réchauffement global.', 'prg'],
+    ['Les plus courants', 'R410A : dans beaucoup de machines posées, PRG élevé. R32 : plus récent, PRG plus bas. R290 : du propane, PRG très faible.', undefined, 'prg', ['r410', 'r32', 'r290']],
+    ['Le feu', 'R32 : peu inflammable. R290 : très inflammable.', '+ Pas de flamme, on aère, on suit la notice.', 'fluideGestes', ['feu']],
+    ['Interdit de relâcher', 'On ne laisse jamais partir le fluide dans l’air. On le récupère avec une machine et une bouteille.', undefined, 'fluideGestes', ['recuperer']],
+    ['Les attestations', 'La personne : attestation d’aptitude. L’entreprise : attestation de capacité.', '+ Le système change en ce moment : vérifie les règles du jour.', 'fluideGestes', ['attestations']],
+    ['L’asphyxie', 'Dans un local fermé, le fluide remplace l’air. Aère toujours.', undefined, 'fluideGestes', ['aerer']],
   ], [
     q('Tu démontes une clim. Que fais-tu du fluide ?', 'Une personne attestée le récupère', ['Je le laisse partir', 'Je le verse à l’égout'], 'Relâché dans l’air, il réchauffe beaucoup la planète : c’est interdit. Une personne attestée le récupère dans une bouteille.'),
     paires('Relie chaque fluide à sa phrase.', [['R290', 'Du propane'], ['R32', 'Peu inflammable'], ['R410A', 'PRG élevé']], 'Le R290 est du propane : très inflammable. Le R32 brûle difficilement. Le R410A réchauffe beaucoup le climat. Lis toujours la plaque.'),

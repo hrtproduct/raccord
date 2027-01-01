@@ -24,6 +24,8 @@ const bend = (r: number, ...p: Pt[]) => p.map(([x, y], i) => {
 /** Quatre cases numérotées, pour montrer un geste étape par étape. */
 const grid = <path class="line" d="M180 8v204M8 110h344" opacity=".35" />;
 const P = ({ n, children }: { n: number; children?: ComponentChildren }) => <g transform={`translate(${n % 2 * 180} ${n > 1 ? 108 : 0})`}>{children}</g>;
+const grid6 = <path class="line" d="M120 8v204M240 8v204M8 110h344" opacity=".35" />;
+const Q = ({ n, children }: { n: number; children?: ComponentChildren }) => <g transform={`translate(${n % 3 * 120} ${n > 2 ? 108 : 0})`}>{children}</g>;
 const tube = 'pipe copperline';
 
 const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
@@ -436,6 +438,168 @@ const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
     <P n={1}><g class={c('gants')}><path class="hot" d="M62 76V46l-16-12q-4-10 8-8l14 8V16q0-6 6-6t6 6v-4q0-6 6-6t6 6v4q0-6 6-6t6 6v6q0-5 6-5t6 5v34q0 12-8 20z" /><path class="line" d="M62 64h46M80 16v20M92 16v20M104 18v18" /></g><L k="gants" x={90} y={98} /></P>
     <P n={2}><g class={c('chaussures')}><path class="nut" d="M50 12h34v28q10 10 36 12 16 2 16 18H50z" /><path class="brass" d="M116 51q20 2 20 19h-28q0-12 8-19z" /><path class="needle" d="M48 74h90" /></g><L k="chaussures" x={90} y={100} /></P>
     <P n={3}><g class={c('casque')}><path class="flame2" d="M44 58q0-42 46-42t46 42z" stroke="var(--ink)" stroke-width="2" /><path class="line" d="M78 18v28M102 18v28" /><path class="needle" d="M34 60h112" /></g><L k="casque" x={90} y={96} /></P>
+  </>,
+  pluie: ({ c, L }) => <>
+    <rect class="wood" x="0" y="112" width="360" height="108" opacity=".45" /><path class="line" d="M0 112h360" />
+    <path class="hot" d="M6 48L70 10l64 38z" /><path class="china" d="M18 48h104v64H18z" />
+    <path class="pipe thin grey" d="M136 46v100h44" /><rect class={c('filtre', 'brass')} x="124" y="66" width="24" height="34" rx="4" />
+    <g class={c('cuve')}><rect class="paper" x="176" y="128" width="130" height="82" rx="10" /><path class="glass" d="M178 166h126v34q0 8-8 8H186q-8 0-8-8z" /></g>
+    <g class={c('garde')}><path class="pipe thin blue" d="M250 62v44" /><path class="nut" d="M236 128l6-12h16l6 12z" /><path class="line cold" d="M250 110v4" /></g>
+    <path class="pipe thin green" d="M290 196V76h34v10" /><rect class="brass" x="316" y="72" width="18" height="12" rx="2" />
+    <g class={c('plaque')}><rect class="china" x="304" y="22" width="46" height="36" rx="4" /><path class="glass" d="M319 30h16l-3 20h-10z" /><path class="pipe thin red" d="M310 54l34-28" stroke-width="4" style="stroke-width:4" /></g>
+    <L k="filtre" x={166} y={88} a="start" /><L k="cuve" x={212} y={192} /><L k="garde" x={240} y={54} /><L k="plaque" x={352} y={16} a="end" />
+  </>,
+  autresEaux: ({ c, L }) => <>
+    <path class="line" d="M120 8v204M240 8v204" opacity=".35" />
+    <g class={c('forage')}><rect class="wood" x="8" y="70" width="104" height="108" opacity=".6" /><path class="paper" d="M44 58h32v118H44z" /><path class="glass" d="M44 128h32v48H44z" /><path class="pipe thin blue" d="M60 150V34h46" /><rect class="nut" x="51" y="140" width="18" height="30" rx="4" /></g>
+    <g class={c('air')}><rect class="hot" x="136" y="84" width="88" height="48" rx="22" /><path class="rod" d="M154 132v14M206 132v14" /><path class="line" d="M180 84V66" /><circle class="china" cx="180" cy="50" r="17" /><path class="needle" d="M180 50l8-8" /></g><g class={c('air')}><rect class="brass" x="174" y="132" width="12" height="10" /><path class="glass" d="M180 148q10 14 0 18-10-4 0-18z" /></g>
+    <g class={c('ria')}><circle class="hot" cx="300" cy="90" r="42" /><circle class="paper" cx="300" cy="90" r="32" /><path class="pipe thin red" d="M300 90m-23 0a23 23 0 1 1 46 0a23 23 0 1 1-46 0M322 96v62" /><circle class="nut" cx="300" cy="90" r="9" /><path class="brass" d="M316 156h12l4 20h-20z" /></g>
+    <L k="forage" x={60} y={202} /><L k="air" x={180} y={202} /><L k="ria" x={300} y={202} />
+  </>,
+  energies: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="pipe thin yellow" d="M8 72h76V58" /><g class={c('gaz')}><rect class="china" x="58" y="8" width="52" height="52" rx="6" /><path class="flame2" d="M84 52c-16-10-10-20 0-32 10 12 16 22 0 32z" /></g><L k="gaz" x={90} y={98} /></P>
+    <P n={1}><g class={c('fioul')}><rect class="nut" x="14" y="22" width="70" height="50" rx="10" /><path class="hot" d="M49 32q18 22 0 28-18-6 0-28z" /><path class="line" d="M84 62h34" /><rect class="china" x="118" y="18" width="46" height="56" rx="5" /><rect class="brass" x="106" y="52" width="16" height="16" rx="2" /></g><L k="fioul" x={90} y={98} /></P>
+    <P n={2}><g class={c('bois')}><rect class="wood" x="18" y="52" width="62" height="18" rx="9" stroke="var(--ink)" stroke-width="2" /><rect class="wood" x="26" y="34" width="62" height="18" rx="9" stroke="var(--ink)" stroke-width="2" /><circle class="paper" cx="79" cy="43" r="6" /><circle class="paper" cx="71" cy="61" r="6" />{[[112, 66], [126, 66], [140, 66], [154, 66], [119, 54], [133, 54], [147, 54], [126, 42], [140, 42]].map(([x, y]) => <rect key={`${x}${y}`} class="brass" x={x! - 6} y={y! - 4} width="12" height="8" rx="3" />)}</g><L k="bois" x={90} y={98} /></P>
+    <P n={3}><g class={c('elec')}><path class="flame2" d="M36 8L18 42h14l-8 28 28-38H36z" stroke="var(--ink)" stroke-width="2" /><rect class="china" x="80" y="18" width="84" height="54" rx="6" /><circle class="glass" cx="108" cy="45" r="20" /><path class="line" d="M108 30v30M93 45h30M140 32h16M140 45h16M140 58h16" /></g><L k="elec" x={90} y={98} /></P>
+  </>,
+  rendement: ({ c, L }) => <>
+    <path class="line" d="M8 110h344" opacity=".35" />
+    {[30, 138].map(y => <g key={y}><path class="flame2" d={`M34 ${y}l-16 30h12l-6 24 24-34H34z`} stroke="var(--ink)" stroke-width="2" /><path class="line" d={`M62 ${y + 26}h26m-9-7l9 7-9 7M178 ${y + 26}h26m-9-7l9 7-9 7`} /></g>)}
+    <g class={c('radiateur')}><rect class="china" x="100" y="28" width="66" height="56" rx="5" /><path class="line" d="M116 36v40M133 36v40M150 36v40" /><rect class="hot" x="216" y="42" width="30" height="30" rx="5" /></g>
+    <g class={c('pac')}><rect class="china" x="100" y="136" width="66" height="56" rx="5" /><circle class="glass" cx="133" cy="164" r="21" /><path class="line" d="M133 148v32M117 164h32" />{[216, 254, 292].map(x => <rect key={x} class="hot" x={x} y="150" width="30" height="30" rx="5" />)}</g>
+    <L k="radiateur" x={300} y={62} /><L k="pac" x={268} y={206} />
+  </>,
+  condensation: ({ c, L }) => <>
+    <path class="pipe big grey" d="M262 60V4" /><rect class="china" x="70" y="42" width="214" height="118" rx="10" />
+    <path class="flame2" d="M100 148c-18-14-12-28 0-46 12 18 18 32 0 46z" />
+    <path class="pipe thin red" d="M20 74h110v60h24V74h22" /><g class={c('retour')}><path class="pipe thin blue" d="M350 134H246V74h-24v60h-24V74h-24" /><path class="line cold" d="M344 116h-34m9-7l-9 7 9 7" /></g>
+    <g class={c('vapeur')}>{[[210, 52], [234, 52], [262, 88], [262, 112]].map(([x, y]) => <path key={`${x}${y}`} class="glass" d={`M${x} ${y! - 6}q9 13 0 17-9-4 0-17z`} />)}</g>
+    <g class={c('condensats')}><path class="pipe thin grey" d="M224 160v34h-60v22" /></g>
+    <L k="vapeur" x={160} y={34} /><L k="retour" x={356} y={180} a="end" /><L k="condensats" x={154} y={196} a="end" />
+  </>,
+  eauElec: ({ c, L }) => <>
+    <g class={c('tension')}><path class="china" d="M20 16h84v104H20z" /><path class="glass" d="M20 34h84v86H20z" /><path class="line" d="M118 36v82m-6-74l6-8 6 8m-12 66l6 8 6-8" /></g>
+    <path class="pipe big blue" d="M62 120v44h66M200 164h62" /><g class={c('resistance')}><path class="pipe thin blue" d="M126 164h76" /><path class="nut" d="M128 150h72l-10 9h-52zM128 178h72l-10-9h-52z" /></g>
+    <g class={c('intensite')}><path class="line" d="M206 138h44m-9-7l9 7-9 7" /></g>
+    <g class={c('puissance')}><circle class="brass" cx="304" cy="158" r="32" /><path class="line" d="M304 126v64M272 158h64M281 135l46 46M327 135l-46 46" /><circle class="nut" cx="304" cy="158" r="7" /></g>
+    <L k="tension" x={134} y={74} a="start" /><L k="resistance" x={164} y={202} /><L k="intensite" x={218} y={124} /><L k="puissance" x={304} y={212} />
+  </>,
+  triangle: ({ c, L }) => <>
+    <path class="china" d="M120 18L214 198H26z" /><path class="line" d="M73 108h94M120 108v90" />
+    <text class={c('p', 'label')} x="120" y="88" text-anchor="middle" style="font-size:34px">P</text><text class={c('u', 'label')} x="86" y="168" text-anchor="middle" style="font-size:34px">U</text><text class={c('i', 'label')} x="154" y="168" text-anchor="middle" style="font-size:34px">I</text>
+    <L k="p" x={226} y={60} a="start" /><L k="u" x={226} y={112} a="start" /><L k="i" x={226} y={164} a="start" />
+  </>,
+  courants: ({ c, L }) => <>
+    <path class="line" d="M180 8v204" opacity=".35" />
+    <g class={c('alternatif')}><rect class="china" x="58" y="12" width="64" height="64" rx="10" /><circle class="paper" cx="90" cy="44" r="23" /><circle class="screen" cx="81" cy="46" r="3.5" /><circle class="screen" cx="99" cy="46" r="3.5" /><circle class="screen" cx="90" cy="32" r="3" /><path class="needle" d="M16 138q18-64 37 0t37 0 37 0 37 0" /></g><path class="line" d="M12 138h156M192 138h156" opacity=".5" />
+    <g class={c('continu')}><rect class="brass" x="232" y="24" width="66" height="40" rx="5" /><rect class="nut" x="298" y="36" width="8" height="16" /><path class="line" d="M276 44h12m-6-6v12M240 44h12" /><path class="needle" d="M196 112h148" /></g>
+    <L k="alternatif" x={90} y={204} /><L k="continu" x={270} y={204} />
+  </>,
+  pacTaille: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="china" d="M56 78V38l34-26 34 26v40z" /><g class={c('pertes')}><path class="hot" d="M84 58h12v20H84z" opacity="0" /><path class="line" d="M60 24L44 10m2 11l-2-11 11 1M120 24l16-14m-2 11l2-11-11 1M50 58H24m9-7l-9 7 9 7M130 58h26m-9-7l9 7-9 7" /></g><circle class="hot" cx="90" cy="54" r="11" /><L k="pertes" x={90} y={98} /></P>
+    <P n={1}><path class="line" d="M16 78h150M16 78V10" /><g class={c('cycles')}><path class="needle" d="M20 72h8V24h10v48h12V24h10v48h12V24h10v48h12V24h10v48h12V24h10v48h12V24h10v48" /></g><L k="cycles" x={90} y={98} /></P>
+    <P n={2}><rect class="nut" x="10" y="32" width="38" height="38" rx="5" /><circle class="paper" cx="29" cy="51" r="12" /><path class="pipe thin red" d="M48 42h80" /><path class="pipe thin blue" d="M48 62h80" /><g class={c('tampon')}><rect class="china" x="68" y="8" width="42" height="72" rx="14" /><path class="glass" d="M69 26h40v40q0 13-13 13H82q-13 0-13-13z" /></g><rect class="china" x="128" y="32" width="42" height="40" rx="4" /><path class="line" d="M139 38v28M149 38v28M159 38v28" /><L k="tampon" x={90} y={98} /></P>
+    <P n={3}><path class="line" d="M28 8v56M14 20l28 32M42 20L14 52" /><path class="pipe big red" d="M58 42h112" /><g class={c('appoint')}><rect class="nut" x="76" y="62" width="62" height="14" rx="3" /><path class="needle" d="M88 62V34q0-7 7-7t7 7v16q0 7 7 7t7-7V34q0-7 7-7" /></g><L k="appoint" x={90} y={98} /></P>
+  </>,
+  pacEau: ({ c, L }) => <>
+    <path class="line" d="M180 8v204" opacity=".35" />
+    <g class={c('tiede')}><rect class="china" x="30" y="16" width="20" height="96" rx="10" /><circle class="flame2" cx="40" cy="118" r="17" stroke="var(--ink)" stroke-width="2" /><rect class="flame2" x="35" y="76" width="10" height="32" /><path class="flame2" d="M36 148l-10 18h8l-4 14 15-20h-9z" stroke="var(--ink)" stroke-width="2" /></g><text class="small" x="68" y="82">35°</text>
+    <g class={c('chaude')}><rect class="china" x="112" y="16" width="20" height="96" rx="10" /><circle class="hot" cx="122" cy="118" r="17" /><rect x="117" y="40" width="10" height="66" fill="#e0603f" />{[0, 22].map(d => <path key={d} class="flame2" d={`M${112 + d} 148l-10 18h8l-4 14 15-20h-9z`} stroke="var(--ink)" stroke-width="2" />)}</g><text class="small" x="150" y="46">55°</text>
+    <g class={c('debit')}><rect class="nut" x="194" y="56" width="52" height="82" rx="6" /><circle class="paper" cx="220" cy="97" r="18" /><path class="pipe big red" d="M246 72h98" /><path class="pipe big blue" d="M246 122h98" /><path class="line" d="M268 72h42m-9-7l9 7-9 7M316 122h-42m9-7l-9 7 9 7" /></g><text class="small" x="300" y="50">35°</text><text class="small" x="300" y="154">30°</text>
+    <L k="tiede" x={44} y={204} /><L k="chaude" x={130} y={204} /><L k="debit" x={270} y={204} />
+  </>,
+  prg: ({ c, L }) => <>
+    <path class="line" d="M96 14v180" /><g class={c('r410')}><rect class="hot" x="98" y="30" width="240" height="34" rx="3" /></g><g class={c('r32')}><rect class="brass" x="98" y="88" width="78" height="34" rx="3" /></g><g class={c('r290')}><rect x="98" y="146" width="4" height="34" class="pipe green" style="stroke-width:3" /></g>
+    <L k="r410" x={88} y={52} a="end" always /><L k="r32" x={88} y={110} a="end" always /><L k="r290" x={88} y={168} a="end" always />
+  </>,
+  fluideGestes: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('feu')}><path class="flame2" d="M90 74c-34-16-22-38 0-64 22 26 34 48 0 64z" stroke="var(--ink)" stroke-width="2" /><path class="pipe thin red" d="M56 70L124 14" style="stroke-width:6" /></g><L k="feu" x={90} y={98} /></P>
+    <P n={1}><rect class="china" x="10" y="26" width="46" height="46" rx="5" /><circle class="glass" cx="33" cy="49" r="15" /><g class={c('recuperer')}><path class="line" d="M56 48h18M108 48h22m-9-7l9 7-9 7" /><rect class="brass" x="74" y="32" width="34" height="34" rx="5" /><path class="nut" d="M132 30q0-10 15-10t15 10v46h-30zM142 10h10v10h-10z" /></g><L k="recuperer" x={90} y={98} /></P>
+    <P n={2}><g class={c('attestations')}><rect class="china" x="14" y="16" width="70" height="56" rx="5" /><circle class="hot" cx="34" cy="36" r="8" /><path class="line" d="M22 62q2-14 12-14t12 14M54 34h20M54 46h20" /><rect class="china" x="96" y="16" width="70" height="56" rx="5" /><path class="nut" d="M104 62V40l10-8v8l10-8v30z" /><path class="line" d="M134 34h22M134 46h22" /></g><L k="attestations" x={90} y={98} /></P>
+    <P n={3}><g class={c('aerer')}><path class="glass" d="M58 10h64v64H58z" /><path class="china" d="M58 10l-26 12v64l26-12zM122 10l26 12v64l-26-12z" /><path class="line" d="M66 32q10-8 20 0t24 0M66 52q10-8 20 0t24 0" /></g><L k="aerer" x={90} y={102} /></P>
+  </>,
+  amiante: ({ c, L }) => <>
+    {grid}
+    <P n={0}><path class="pipe big grey" d="M10 44h160" /><g class={c('ou')}><rect class="paper" x="40" y="22" width="100" height="44" rx="8" /><path class="line" d="M62 22l-8 44M86 22l-8 44M110 22l-8 44M134 22l-8 44" /></g><L k="ou" x={90} y={98} /></P>
+    <P n={1}><rect class="wall" x="10" y="8" width="38" height="70" /><path class="rod" d="M48 42h22" /><path class="nut" d="M70 30h42v22H92l4 24H82l-4-24h-8z" /><g class={c('fibres')}><path class="line" d="M54 20l10-8M62 26l12-6M54 62l10 6M58 74l12 2M76 14l10 4M90 22l12-8M108 18l12 4M124 30l10-8M122 52l12 6M134 40l12-2" /></g><L k="fibres" x={90} y={98} /></P>
+    <P n={2}><g class={c('rapport')}><path class="china" d="M50 8h56v70H50z" /><path class="line" d="M60 22h36M60 34h36M60 46h20" /><circle class="glass" cx="112" cy="48" r="17" /><path class="needle" d="M124 60l16 16" /></g><L k="rapport" x={90} y={98} /></P>
+    <P n={3}><g class={c('fermer')}><path class="needle" d="M26 78V26M154 78V26" /><path class="china" d="M26 30h128v16H26zM26 54h128v16H26z" /><path class="hot" d="M36 30h16l-10 16H26zM72 30h16L78 46H62zM108 30h16l-10 16H98zM36 54h16L42 70H26zM72 54h16L78 70H62zM108 54h16l-10 16H98z" /></g><L k="fermer" x={90} y={98} /></P>
+  </>,
+  plomb: ({ c, L }) => <>
+    <path class="line" d="M180 8v204" opacity=".35" />
+    <g class={c('tuyau')}><path class="pipe big grey" d="M12 110q30-50 78-24t78-26" /><path class="nut" d="M76 74q16-12 32 4l-4 24q-16 8-30-4z" /><path d="M30 86l20-14" stroke="#fff" stroke-width="4" stroke-linecap="round" /></g>
+    <g class={c('mains')}><path class="pipe grey" d="M212 30h54q12 0 12 12v10" /><path class="glass" d="M272 58h12v50h-12z" /><path class="hot" d="M212 128q30-26 66-20l46 6q10 4 2 12l-34 2 34 6q8 6-2 12l-62 4q-30 0-50-8z" /></g>
+    <L k="tuyau" x={90} y={196} /><L k="mains" x={270} y={196} />
+  </>,
+  feu: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('permis')}><path class="china" d="M58 6h60v72H58z" /><path class="flame2" d="M88 34c-10-6-6-14 0-24 6 10 10 18 0 24z" /><path class="line" d="M68 44h40M68 54h40M72 68q6-8 10 0t10 0 12-4" /></g><L k="permis" x={90} y={98} /></P>
+    <P n={1}><g class={c('ecarter')}><rect class="wood" x="12" y="36" width="36" height="40" stroke="var(--ink)" stroke-width="2" /><path class="line" d="M64 56h48m-40-7l-8 7 8 7m32-14l8 7-8 7" /></g><path class="flame2" d="M144 76c-22-14-14-28 0-46 14 18 22 32 0 46z" /><L k="ecarter" x={90} y={98} /></P>
+    <P n={2}><g class={c('extincteur')}><rect class="hot" x="72" y="26" width="36" height="52" rx="10" /><path class="nut" d="M82 16h16v10H82z" /><path class="line" d="M98 18l16-8M82 20q-24 0-24 30" /><path class="screen" d="M53 48h10l3 14H50z" /><rect class="china" x="78" y="42" width="24" height="16" /></g><L k="extincteur" x={90} y={98} /></P>
+    <P n={3}><g class={c('revenir')}><circle class="china" cx="62" cy="44" r="32" /><path class="needle" d="M62 44V24M62 44l14 8" /></g><rect class="wall" x="118" y="8" width="44" height="70" /><path class="flame2" d="M140 64c-10-7-7-13 0-22 7 9 10 15 0 22z" /><L k="revenir" x={90} y={98} /></P>
+  </>,
+  secours: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('proteger')}><rect class="china" x="50" y="10" width="80" height="66" rx="8" /><rect class="paper" x="76" y="20" width="28" height="46" rx="4" /><rect class="hot" x="78" y="44" width="24" height="20" rx="3" /><path class="line" d="M144 18v46m-7-9l7 9 7-9" /></g><L k="proteger" x={90} y={98} /></P>
+    <P n={1}><g class={c('alerter')}><rect class="nut" x="16" y="6" width="46" height="74" rx="8" /><rect class="paper" x="21" y="14" width="36" height="52" /><path class="hot" d="M35 28h8v9h9v8h-9v9h-8v-9h-9v-8h9z" /></g>{[['15', 92, 34], ['18', 142, 34], ['112', 92, 66], ['114', 142, 66]].map(([t, x, y]) => <text key={t} x={x} y={y} text-anchor="middle" style="font-size:21px">{t}</text>)}<L k="alerter" x={90} y={98} /></P>
+    <P n={2}><g class={c('brulure')}><path class="pipe thin grey" d="M28 12h54q8 0 8 8v6" /><path class="glass" d="M84 30h12v26H84z" /><path class="hot" d="M26 56h62l44 4q10 4 2 10l-24 2-20 8H26z" /></g><L k="brulure" x={90} y={102} /></P>
+    <P n={3}><path class="hot" d="M8 48h164v24H8z" /><g class={c('saigne')}><rect class="china" x="68" y="40" width="46" height="18" rx="3" /><path class="nut" d="M74 40V26q0-10 16-10t18 10v14z" /><path class="line" d="M130 10v24m-7-9l7 9 7-9M52 10v24m-7-9l7 9 7-9" /></g><L k="saigne" x={90} y={98} /></P>
+  </>,
+  chantier: ({ c, L }) => <>
+    {grid6}
+    <Q n={0}><g class={c('lire')}><path class="china" d="M18 14h84v60H18z" /><path class="line" d="M28 24h40v40H28zM48 24v18M68 50h24M78 28h14M78 38h14" /></g><L k="lire" x={60} y={98} /></Q>
+    <Q n={1}><g class={c('liste')}><path class="china" d="M34 6h52v72H34z" /><path class="line" d="M52 22h26M52 40h26M52 58h26" /><path class="brass" d="M41 18h6v6h-6zM41 36h6v6h-6zM41 54h6v6h-6z" /></g><L k="liste" x={60} y={98} /></Q>
+    <Q n={2}><g class={c('livraison')}><path class="wood" d="M14 30h50v46H14z" stroke="var(--ink)" stroke-width="2" /><path class="line" d="M32 30v14h14V30M50 62l8-8M58 70l6-10" /><path class="china" d="M74 14h34v48H74z" /><path class="line" d="M80 24h22M80 34h22M80 52l10-8 6 6" /></g><L k="livraison" x={60} y={98} /></Q>
+    <Q n={3}><g class={c('bache')}><path class="glass" d="M6 78l16-16h76l16 16z" /><path class="nut" d="M34 44h52v20H34zM26 36h12v28H26zM82 36h12v28H82zM38 24h44v20H38z" /><path class="paper" d="M30 30q30-20 60 0l6 26q-36-12-72 0z" opacity=".8" /></g><L k="bache" x={60} y={98} /></Q>
+    <Q n={4}><g class={c('trier')}><path class="nut" d="M8 42h30l-4 36H12z" /><path class="wood" d="M45 42h30l-4 36H49z" stroke="var(--ink)" stroke-width="2" /><path class="hot" d="M82 42h30l-4 36H86z" /><path class="pipe thin copperline" d="M16 34l14-18" /><path class="brass" d="M50 22h20v12H50z" /><path class="screen" d="M97 12l10 20H87z" /></g><L k="trier" x={60} y={98} /></Q>
+    <Q n={5}><g class={c('controle')}><path class="china" d="M30 8h60v70H30z" /><path class="line" d="M40 22l5 5 8-10M40 42l5 5 8-10M62 24h20M62 44h20M62 64h20M40 58h12v12H40z" /></g><L k="controle" x={60} y={98} /></Q>
+  </>,
+  client: ({ c, L }) => <>
+    {grid6}
+    <Q n={0}><path class="wood" d="M70 8h38v70H70z" stroke="var(--ink)" stroke-width="2" /><circle class="brass" cx="78" cy="46" r="3" /><g class={c('arriver')}><circle class="hot" cx="34" cy="22" r="11" /><path class="needle" d="M34 36v22l-10 20M34 58l10 20M34 42l20-10" /></g><L k="arriver" x={60} y={98} /></Q>
+    <Q n={1}><g class={c('ecouter')}><path class="china" d="M14 10h66q8 0 8 8v24q0 8-8 8H44L30 64V50H14q-8 0-8-8V18q0-8 8-8z" /><text x="46" y="40" text-anchor="middle" style="font-size:26px">?</text><circle class="hot" cx="98" cy="62" r="13" /><path class="line" d="M84 54a16 16 0 0 0 0 18" /></g><L k="ecouter" x={60} y={98} /></Q>
+    <Q n={2}><g class={c('devis')}><path class="china" d="M30 6h60v72H30z" /><path class="line" d="M38 18h28M38 28h28M38 38h28M40 68q5-10 9 0t9 0 10-6" /><text class="small" x="78" y="42">€</text></g><L k="devis" x={60} y={98} /></Q>
+    <Q n={3}><path class={c('ligne', 'pipe thin copperline')} d="M14 20h92" /><text class={c('ligne', 'label')} x="60" y="50" text-anchor="middle" style="font-size:17px">6 × 8 €</text><text class={c('ligne', 'label')} x="60" y="74" text-anchor="middle" style="font-size:17px">= 48 €</text><L k="ligne" x={60} y={98} /></Q>
+    <Q n={4}><g class={c('finir')}><rect class="china" x="10" y="26" width="54" height="44" rx="4" /><path class="line" d="M22 32v32M34 32v32M46 32v32" /><path class="paper" d="M74 30h34v44H74z" /><path class="line" d="M80 40h20M80 50h20M28 14l6 6 12-14" /></g><L k="finir" x={60} y={98} /></Q>
+    <Q n={5}><g class={c('rappeler')}><rect class="nut" x="40" y="6" width="40" height="72" rx="8" /><rect class="paper" x="45" y="14" width="30" height="48" /><path class="line" d="M26 28q-10 14 0 28M94 28q10 14 0 28M54 30h12M54 40h12" /></g><L k="rappeler" x={60} y={98} /></Q>
+  </>,
+  regles: ({ c, L }) => <>
+    {grid6}
+    <Q n={0}><g class={c('loi')}><path class="needle" d="M60 14v58M42 76h36M26 22h68" /><path class="brass" d="M12 46h28q-2 14-14 14T12 46zM80 46h28q-2 14-14 14T80 46z" /><path class="line" d="M26 22L14 46M26 22l12 24M94 22L82 46M94 22l12 24" /></g><L k="loi" x={60} y={98} /></Q>
+    <Q n={1}><g class={c('norme')}><path class="glass" d="M26 10h68v66H26z" /><path class="line" d="M36 10v66" /><text class="small" x="66" y="38">C 15-100</text><path class="flame2" d="M68 46l-10 14h8l-4 12 14-16h-9z" /></g><L k="norme" x={60} y={98} /></Q>
+    <Q n={2}><g class={c('dtu')}>{[['60.1', 12, 'brass'], ['65.14', 46, 'hot'], ['65.16', 80, 'nut']].map(([t, x, k]) => <g key={t}><rect class={String(k)} x={x} y="10" width="30" height="66" rx="3" /><text class="small" transform={`translate(${Number(x) + 19} 43) rotate(-90)`}>{t}</text></g>)}</g><L k="dtu" x={60} y={98} /></Q>
+    <Q n={3}><g class={c('organismes')}><path class="china" d="M60 6l38 12v22q0 26-38 38-38-12-38-38V18z" /><path class="flame2" d="M40 50q0-26 20-26t20 26z" stroke="var(--ink)" stroke-width="2" /><path class="needle" d="M36 52h48" /></g><L k="organismes" x={60} y={98} /></Q>
+    <Q n={4}><g class={c('documents')}>{[['DUER', 4], ['PPSPS', 42], ['DIUO', 80]].map(([t, x]) => <g key={t}><path class="china" d={`M${x} 16h36v58H${x}z`} /><text x={Number(x) + 18} y="36" text-anchor="middle" style="font-size:10.5px">{t}</text><path class="line" d={`M${Number(x) + 8} 48h20M${Number(x) + 8} 60h20`} /></g>)}</g><L k="documents" x={60} y={98} /></Q>
+    <Q n={5}><g class={c('ordre')}><path class="line" d="M10 12h100v64H10zM34 12v64M58 12v64" /><path class="pipe thin copperline" d="M22 76V30h48" /><path class="china" d="M70 12h40v64H70z" /></g><L k="ordre" x={60} y={98} /></Q>
+  </>,
+  anglais: ({ c, L }) => <>
+    <path class={c('flow', 'pipe thin red')} d="M44 62V34h268v30" /><path class={c('return', 'pipe thin blue')} d="M312 118v58H44v-32" /><path class={c('drain', 'pipe thin grey')} d="M84 180v34" />
+    <g class={c('boiler')}><rect class="china" x="14" y="62" width="60" height="84" rx="6" /><path class="flame2" d="M44 128c-14-10-10-22 0-34 10 12 14 24 0 34z" /></g>
+    <g class={c('radiator')}><rect class="china" x="282" y="64" width="62" height="56" rx="5" /><path class="line" d="M297 72v40M313 72v40M329 72v40" /></g>
+    <g class={c('tank')}><rect class="china" x="150" y="58" width="56" height="88" rx="18" /><path class="glass" d="M152 84h52v44q0 16-16 16h-20q-16 0-16-16z" /></g>
+    <path class={c('cold', 'pipe thin blue')} d="M100 128h50" /><path class={c('hot', 'pipe thin red')} d="M206 76h46" />
+    <g class={c('safety')}><rect class="brass" x="90" y="24" width="20" height="16" /><path class="brass" d="M100 10l9 14H91z" /></g>
+    <path class={c('valve', 'brass')} d="M140 166l28 20v-20l-28 20z" /><g class={c('pump')}><circle class="brass" cx="234" cy="176" r="15" /><path class="line" d="M228 168l14 8-14 8z" /></g>
+    <L k="flow" x={206} y={24} /><L k="return" x={292} y={200} /><L k="drain" x={96} y={212} a="start" /><L k="boiler" x={44} y={84} /><L k="radiator" x={312} y={138} /><L k="tank" x={178} y={112} /><L k="cold" x={120} y={114} /><L k="hot" x={232} y={98} /><L k="safety" x={120} y={20} a="start" /><L k="valve" x={154} y={208} /><L k="pump" x={232} y={208} />
+  </>,
+  ordres: ({ c, L }) => <>
+    {grid6}
+    <Q n={0}><path class="pipe blue" d="M8 56h104" /><g class={c('open')}><circle class="brass" cx="60" cy="56" r="14" /><path class="hot" d="M16 26h56v10H16z" transform="translate(16 -4)" /><path class="line" d="M60 42v-8M96 74h16m-7-6l7 6-7 6" /></g><L k="open" x={60} y={100} /></Q>
+    <Q n={1}><path class="pipe blue" d="M8 56h40" /><path class="pipe grey" d="M70 56h42" opacity=".5" /><g class={c('close')}><circle class="brass" cx="60" cy="56" r="14" /><path class="hot" d="M55 6h10v50H55z" /></g><L k="close" x={60} y={98} /></Q>
+    <Q n={2}><g class={c('tighten')}><path class="nut" d="M46 32h28l14 20-14 20H46L32 52z" /><circle class="paper" cx="60" cy="52" r="9" /><path class="line" d="M28 28q30-30 62-4m-11 0l11 0 0-11" /></g><L k="tighten" x={60} y={98} /></Q>
+    <Q n={3}><g class={c('fill')}><path class="pipe thin grey" d="M16 12h40q6 0 6 6" /><path class="glass" d="M58 22h8v32h-8z" /><path class="china" d="M32 36h56l-6 42H38z" /><path class="glass" d="M34 54h52l-4 24H38z" /></g><L k="fill" x={60} y={98} /></Q>
+    <Q n={4}><g class={c('check')}><circle class="china" cx="52" cy="40" r="28" /><path class="line" d="M52 40l12-14M30 40h5M74 40h-5M52 18v5" /><path class="needle" d="M72 60l10 12 24-32" /></g><L k="check" x={60} y={98} /></Q>
+    <Q n={5}><g class={c('off')}><rect class="china" x="34" y="8" width="52" height="68" rx="8" /><rect class="paper" x="46" y="18" width="28" height="48" rx="4" /><rect class="nut" x="48" y="42" width="24" height="22" rx="3" /><circle class="line" cx="60" cy="53" r="5" /></g><L k="off" x={60} y={98} /></Q>
+  </>,
+  alertes: ({ c, L }) => <>
+    {grid}
+    <P n={0}><g class={c('warning')}><path class="hot" d="M90 8l42 70H48z" /><path class="needle" d="M90 32v22M90 66v1" /></g><L k="warning" x={90} y={98} /></P>
+    <P n={1}><g class={c('caution')}><path class="flame2" d="M90 8l42 70H48z" stroke="var(--ink)" stroke-width="2" /><path class="needle" d="M90 32v22M90 66v1" /></g><L k="caution" x={90} y={98} /></P>
+    <P n={2}><path class="pipe big copperline" d="M10 24h160" /><path class="nut" d="M74 10h32v28H74z" /><g class={c('leak')}><path class="glass" d="M90 42q13 18 0 24-13-6 0-24zM112 52q9 13 0 17-9-4 0-17z" /></g><L k="leak" x={90} y={98} /></P>
+    <P n={3}><rect class="china" x="58" y="10" width="64" height="66" rx="5" /><circle class="brass" cx="110" cy="44" r="4" /><g class={c('donot')}><path class="pipe thin red" d="M62 72L118 14M62 14l56 58" style="stroke-width:6" /></g><L k="donot" x={90} y={98} /></P>
   </>,
 };
 

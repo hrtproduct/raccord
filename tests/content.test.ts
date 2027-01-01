@@ -16,6 +16,7 @@ describe('contenus', () => {
   it.each(lessons.map(l => [l.id, l] as const))('%s est complète', (_, l) => {
     expect(l.steps.length).toBeGreaterThanOrEqual(4); expect(l.exercises.length).toBeGreaterThanOrEqual(4);
     expect(l.sources.length).toBeGreaterThan(0); for (const s of l.sources) expect(sources[s], s).toBeDefined();
+    expect(l.steps.some(s => s.fig), 'une fiche a au moins un schéma').toBe(true);
     for (const s of l.steps) {
       expect(s.text.length, s.title).toBeLessThan(260); // étapes courtes : c'est une règle du produit
       if (s.fig) for (const h of s.hl ?? []) expect(figs[s.fig].labels[h], `${s.fig}.${h}`).toBeDefined();

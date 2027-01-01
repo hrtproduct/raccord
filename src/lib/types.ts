@@ -4,7 +4,8 @@ export type FigName =
   | 'ventouse' | 'mano' | 'volumes' | 'tableau' | 'cycle' | 'pac' | 'split'
   | 'ballon' | 'wc' | 'plancher' | 'vmc' | 'pression' | 'symboles' | 'melange' | 'solaire'
   | 'formes' | 'outilsCintrage' | 'cote90' | 'geste90' | 'defauts' | 'coteBaio' | 'gesteBaio' | 'coteGendarme' | 'gesteGendarme'
-  | 'etanche' | 'sertir' | 'glissement' | 'dudgeon' | 'robinets' | 'colliers' | 'chevilles' | 'porter' | 'cles' | 'plan' | 'reseaux' | 'gaz' | 'bornes' | 'poele' | 'cuisine' | 'relevage' | 'surpresseur' | 'adoucisseur' | 'doubleFlux' | 'batiSupport' | 'baignoire' | 'filetages' | 'prepaCuivre' | 'epi';
+  | 'etanche' | 'sertir' | 'glissement' | 'dudgeon' | 'robinets' | 'colliers' | 'chevilles' | 'porter' | 'cles' | 'plan' | 'reseaux' | 'gaz' | 'bornes' | 'poele' | 'cuisine' | 'relevage' | 'surpresseur' | 'adoucisseur' | 'doubleFlux' | 'batiSupport' | 'baignoire' | 'filetages' | 'prepaCuivre' | 'epi'
+  | 'pluie' | 'autresEaux' | 'energies' | 'rendement' | 'condensation' | 'eauElec' | 'triangle' | 'courants' | 'pacTaille' | 'pacEau' | 'prg' | 'fluideGestes' | 'amiante' | 'plomb' | 'feu' | 'secours' | 'chantier' | 'client' | 'regles' | 'anglais' | 'ordres' | 'alertes';
 
 export interface Step {
   title: string;

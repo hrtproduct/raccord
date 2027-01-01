@@ -151,12 +151,12 @@ export const plomberie2 = [
     qui(['Je fais « boum » dans les tuyaux.', 'J’arrive quand on ferme trop vite.', 'Un amortisseur me calme.'], 'Le coup de bélier', ['Le retour d’eau', 'La dilatation', 'La cavitation'], 'On installe un anti-bélier près de l’appareil.'),
   ]),
   fiche('autres-reseaux', 'plomberie', 'Réseau d’eau', 'Eau de pluie, forage et autres réseaux', 'Tous les tuyaux ne transportent pas de l’eau à boire.', ['capmis', 'metier'], [
-    ['L’eau de pluie', 'On la filtre et on la garde dans une cuve, à l’abri de la lumière. Elle sert à arroser et, selon les règles, aux WC.', '+ On ne la boit pas.'],
-    ['Deux réseaux séparés', 'Aucun lien entre l’eau de pluie et l’eau potable. L’appoint se fait avec une garde d’air.'],
-    ['Marquer', 'Une plaque « eau non potable » à chaque robinet, et des tuyaux repérés.', 'On marque tout pour que personne ne boive cette eau par erreur, même dans dix ans.'],
-    ['Le forage', 'L’eau d’un puits est pompée et doit être déclarée. Sa qualité n’est pas garantie.'],
-    ['L’air comprimé', 'Dans un garage ou un atelier. Pression souvent de 6 à 8 bar. On évacue l’eau qui s’y forme.'],
-    ['Le RIA', 'Robinet d’incendie armé : un gros tuyau rouge sur un tambour, toujours en pression.', '+ On ne se branche jamais dessus pour autre chose.'],
+    ['L’eau de pluie', 'On la filtre et on la garde dans une cuve, à l’abri de la lumière. Elle sert à arroser et, selon les règles, aux WC.', '+ On ne la boit pas.', 'pluie', ['cuve', 'filtre']],
+    ['Deux réseaux séparés', 'Aucun lien entre l’eau de pluie et l’eau potable. L’appoint se fait avec une garde d’air.', undefined, 'pluie', ['garde']],
+    ['Marquer', 'Une plaque « eau non potable » à chaque robinet, et des tuyaux repérés.', 'On marque tout pour que personne ne boive cette eau par erreur, même dans dix ans.', 'pluie', ['plaque']],
+    ['Le forage', 'L’eau d’un puits est pompée et doit être déclarée. Sa qualité n’est pas garantie.', undefined, 'autresEaux', ['forage']],
+    ['L’air comprimé', 'Dans un garage ou un atelier. Pression souvent de 6 à 8 bar. On évacue l’eau qui s’y forme.', undefined, 'autresEaux', ['air']],
+    ['Le RIA', 'Robinet d’incendie armé : un gros tuyau rouge sur un tambour, toujours en pression.', '+ On ne se branche jamais dessus pour autre chose.', 'autresEaux', ['ria']],
   ], [
     vf('On peut relier l’eau de pluie au réseau potable avec une simple vanne.', false, 'Jamais. Une vanne peut fuir ou rester ouverte.'),
     q('Quel usage pour l’eau de pluie ?', 'Arroser le jardin', ['Boire', 'Laver la salade'], 'Elle ruisselle sur le toit et se salit : elle n’est pas potable. Mais pour les plantes, elle est très bien.'),
