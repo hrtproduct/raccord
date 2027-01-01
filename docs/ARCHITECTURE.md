@@ -6,11 +6,11 @@ Application web statique installable (PWA) : Vite, TypeScript strict, Preact. Pa
 | `src/lib` | logique pure : séries, révision espacée, sauvegarde, progression |
 | `src/content/fr` | fiches, exercices, lexique, légendes des schémas |
 | `src/i18n` | textes d'interface, choix de langue, pluriels, typographie |
-| `src/ui` | composants : exercices, 22 schémas SVG, tuyau de progression, lecture à voix haute |
+| `src/ui` | composants : exercices, 31 schémas SVG, tuyau de progression, lecture à voix haute |
 | `src/pages` | écrans ; `src/main.tsx` gère les adresses en `#` |
 | `scripts` | service worker, version en une page, icônes |
 
 **Données.** `localStorage`, clé `raccord.v1` : fiches (étape, série en cours, meilleur score), erreurs (niveau, date), jours actifs, préférences. `parseState` ignore tout ce qui est invalide.
-**Ajouter une fiche.** Une ligne `fiche(...)` (voir `src/content/build.ts`) dans `src/content/fr`, dans une rubrique déclarée par le thème (`families`). Les tests vérifient identifiants, sources, schémas et longueur.
+**Ajouter une fiche.** Une ligne `fiche(...)` (voir `src/content/build.ts`) dans `src/content/fr`, dans une rubrique déclarée par le thème (`families`). Un encadré qui n'est pas une raison commence par « + » : il s'affiche « Bon à savoir ». Les tests vérifient identifiants, sources, schémas et longueur.
 **Ajouter une langue.** `src/i18n/xx.ts`, `src/content/xx/`, une ligne dans `LOCALES`. Le contenu doit être adapté aux règles du pays, pas seulement traduit.
 **Limite.** Les adresses en `#` ne sont pas référencées une par une par les moteurs. À revoir avant un lancement grand public.

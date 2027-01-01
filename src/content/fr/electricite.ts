@@ -9,11 +9,11 @@ export const electricite: Lesson[] = [
     intro: 'Quatre gestes, toujours dans le même ordre. Ils sauvent des vies.',
     safety: ELEC, sources: ['inrs', 'metier'],
     steps: [
-      { title: 'Séparer', fig: 'tableau', hl: ['disjoncteur'], text: 'Ouvre le disjoncteur du circuit. Il doit couper tous les fils actifs : la phase et le neutre.', why: 'Un interrupteur ne suffit pas : il coupe souvent un seul fil.' },
-      { title: 'Condamner', fig: 'tableau', hl: ['cadenas'], text: 'Bloque le disjoncteur avec un cadenas et une pancarte. Garde la clé sur toi.', why: 'Quelqu’un pourrait rallumer sans savoir que tu travailles.' },
-      { title: 'Identifier', fig: 'tableau', hl: ['disjoncteur'], text: 'Assure-toi que tu as coupé le bon circuit : repères, schéma, étiquettes.', why: 'Les étiquettes sont parfois fausses. C’est pour ça qu’il y a l’étape d’après.' },
-      { title: 'Vérifier l’absence de tension', fig: 'tableau', hl: ['vat'], text: 'Mesure avec un VAT, à l’endroit où tu travailles, entre tous les fils. Teste l’appareil avant et après.', why: 'Un VAT en panne n’affiche rien… comme un circuit coupé.' },
-      { title: 'Rallumer proprement', text: 'Quand c’est fini : range, préviens tout le monde, retire le cadenas, puis remets le courant.', why: 'Celui qui a posé le cadenas est celui qui l’enlève.' },
+      { title: 'Séparer', fig: 'tableau', hl: ['disjoncteur'], text: 'Ouvre le disjoncteur du circuit. Il doit couper tous les fils actifs : la phase et le neutre.', why: 'On coupe au disjoncteur parce qu’un interrupteur ne coupe souvent qu’un seul fil. L’autre peut rester dangereux.' },
+      { title: 'Condamner', fig: 'tableau', hl: ['cadenas'], text: 'Bloque le disjoncteur avec un cadenas et une pancarte. Garde la clé sur toi.', why: 'On met un cadenas parce que quelqu’un pourrait rallumer sans savoir que tu travailles.' },
+      { title: 'Identifier', fig: 'tableau', hl: ['disjoncteur'], text: 'Assure-toi que tu as coupé le bon circuit : repères, schéma, étiquettes.', why: 'On vérifie que c’est le bon circuit parce que les étiquettes du tableau sont parfois fausses.' },
+      { title: 'Vérifier l’absence de tension', fig: 'tableau', hl: ['vat'], text: 'Mesure avec un VAT, à l’endroit où tu travailles, entre tous les fils. Teste l’appareil avant et après.', why: 'On teste le VAT avant et après parce qu’un VAT en panne n’affiche rien… exactement comme un circuit coupé.' },
+      { title: 'Rallumer proprement', text: 'Quand c’est fini : range, préviens tout le monde, retire le cadenas, puis remets le courant.', why: '+ Celui qui a posé le cadenas est celui qui l’enlève.' },
     ],
     exercises: [
       { id: 'el-1', type: 'ordre', q: 'Remets les quatre gestes dans l’ordre.', items: ['Séparer', 'Condamner', 'Identifier', 'Vérifier l’absence de tension'], explain: 'Séparer, condamner, identifier, vérifier : S-C-I-V.' },
@@ -29,11 +29,11 @@ export const electricite: Lesson[] = [
     intro: 'La couleur dit à quoi sert le fil. La section dit combien il peut porter.',
     safety: ELEC, sources: ['engie', 'legrand', 'metier'],
     steps: [
-      { title: 'Les couleurs', fig: 'tableau', hl: ['terre', 'neutre', 'phase'], text: 'Vert et jaune : la terre, toujours.\nBleu : le neutre.\nRouge, marron ou noir : la phase.', why: 'Dans une vieille maison, les couleurs peuvent mentir. On vérifie toujours.' },
-      { title: 'La section', text: 'C’est la surface de cuivre, en mm². Plus l’appareil est puissant, plus le fil est gros.', why: 'Un fil trop fin chauffe et peut mettre le feu.' },
-      { title: 'Trois couples à retenir', fig: 'tableau', hl: ['disjoncteur'], text: '1,5 mm² → 16 A maximum.\n2,5 mm² → 20 A maximum.\n6 mm² → 32 A maximum.', why: 'Le disjoncteur protège le fil. Trop fort, il laisse le fil brûler.' },
-      { title: 'Le chauffe-eau', text: 'Il a son propre circuit : 2,5 mm² et 20 A. On l’appelle un circuit dédié.', why: 'Il consomme beaucoup, longtemps.' },
-      { title: 'Le différentiel 30 mA', fig: 'tableau', hl: ['ddr'], text: 'Il compare le courant qui part et celui qui revient. S’il en manque, il coupe.', why: 'Le courant qui manque passe peut-être par quelqu’un. Le disjoncteur protège les fils, le différentiel protège les gens.' },
+      { title: 'Les couleurs', fig: 'tableau', hl: ['terre', 'neutre', 'phase'], text: 'Vert et jaune : la terre, toujours.\nBleu : le neutre.\nRouge, marron ou noir : la phase.', why: '+ Dans une vieille maison, les couleurs peuvent mentir. On vérifie toujours.' },
+      { title: 'La section', text: 'C’est la surface de cuivre, en mm². Plus l’appareil est puissant, plus le fil est gros.', why: 'On grossit le fil parce qu’un fil trop fin chauffe et peut mettre le feu.' },
+      { title: 'Trois couples à retenir', fig: 'tableau', hl: ['disjoncteur'], text: '1,5 mm² → 16 A maximum.\n2,5 mm² → 20 A maximum.\n6 mm² → 32 A maximum.', why: 'On respecte ces couples parce que le disjoncteur protège le fil. S’il est trop fort, le fil brûle avant qu’il coupe.' },
+      { title: 'Le chauffe-eau', text: 'Il a son propre circuit : 2,5 mm² et 20 A. On l’appelle un circuit dédié.', why: 'On lui donne son propre circuit parce qu’il consomme beaucoup, et longtemps.' },
+      { title: 'Le différentiel 30 mA', fig: 'tableau', hl: ['ddr'], text: 'Il compare le courant qui part et celui qui revient. S’il en manque, il coupe.', why: 'S’il manque du courant au retour, il passe peut-être par quelqu’un : il faut couper tout de suite. Le disjoncteur protège les fils, le différentiel protège les gens.' },
     ],
     exercises: [
       { id: 'cc-1', type: 'paires', q: 'Relie chaque section à son disjoncteur maximum.', pairs: [['1,5 mm²', '16 A'], ['2,5 mm²', '20 A'], ['6 mm²', '32 A']], explain: '1,5 → 16 A, 2,5 → 20 A, 6 → 32 A.' },
@@ -49,10 +49,10 @@ export const electricite: Lesson[] = [
     intro: 'L’eau et le courant ne vont pas ensemble. La norme découpe la pièce en volumes.',
     safety: ELEC, sources: ['chevrollier', 'legrand'],
     steps: [
-      { title: 'Volume 0 : dans l’eau', fig: 'volumes', hl: ['v0'], text: 'C’est l’intérieur de la baignoire ou du receveur. Seulement de la très basse tension : 12 V.', why: 'Dans l’eau, la peau conduit très bien le courant.' },
+      { title: 'Volume 0 : dans l’eau', fig: 'volumes', hl: ['v0'], text: 'C’est l’intérieur de la baignoire ou du receveur. Seulement de la très basse tension : 12 V.', why: 'On se limite à 12 V parce que dans l’eau, la peau conduit très bien le courant.' },
       { title: 'Volume 1 : au-dessus', fig: 'volumes', hl: ['v1'], text: 'Il monte à 2,25 m au-dessus du fond de la baignoire ou du receveur.' },
-      { title: 'Volume 2 : 60 cm autour', fig: 'volumes', hl: ['v2'], text: 'C’est une bande de 60 cm autour du volume 1. On y met du matériel de classe II protégé par un différentiel 30 mA.', why: 'Classe II = double isolation. Son symbole : un carré dans un carré.' },
-      { title: 'Hors volumes', fig: 'volumes', hl: ['hv'], text: 'Plus loin, les prises sont permises, protégées par un différentiel 30 mA.', why: 'Le chauffe-eau à ballon se place ici, hors volumes.' },
+      { title: 'Volume 2 : 60 cm autour', fig: 'volumes', hl: ['v2'], text: 'C’est une bande de 60 cm autour du volume 1. On y met du matériel de classe II protégé par un différentiel 30 mA.', why: '+ Classe II = double isolation. Son symbole : un carré dans un carré.' },
+      { title: 'Hors volumes', fig: 'volumes', hl: ['hv'], text: 'Plus loin, les prises sont permises, protégées par un différentiel 30 mA.', why: '+ Le chauffe-eau à ballon se place ici, hors volumes.' },
       { title: 'Le code IP', text: 'IPX4, IPX5, IPX7 : plus le dernier chiffre est grand, mieux l’appareil résiste à l’eau. Volume 0 : IPX7. Volume 2 : IPX4 au moins.' },
     ],
     exercises: [

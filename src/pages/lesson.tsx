@@ -97,7 +97,8 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
         {s.fig && <Figure name={s.fig} hl={s.hl} />}
         <p class="body">{s.text}</p>
         {s.why && <div class="why"><h2>{t('why')}</h2><p>{s.why}</p></div>}
-        <Listen text={`${s.title}. ${s.text} ${s.why ?? ''}`} />
+        {s.tip && <div class="why"><h2>{t('tip')}</h2><p>{s.tip}</p></div>}
+        <Listen text={`${s.title}. ${s.text} ${s.why ?? s.tip ?? ''}`} />
         <div class="actions two">
           <button type="button" class="btn ghost" onClick={() => (i ? go(i - 1) : setView('intro'))}>{t('previous')}</button>
           {i < n - 1 ? <button type="button" class="btn" onClick={() => go(i + 1)}>{t('next')}</button> : <button type="button" class="btn" onClick={quiz}>{t('toQuiz')}</button>}

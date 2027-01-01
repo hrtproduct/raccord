@@ -23,4 +23,13 @@ export const figs: Record<FigName, Fig> = {
   symboles: { alt: 'Six symboles : vanne, clapet, pompe, soupape, vase d’expansion et manomètre.', labels: { vanne: 'Vanne', clapet: 'Clapet', pompe: 'Pompe', soupape: 'Soupape', vase: 'Vase', mano: 'Manomètre' } },
   melange: { alt: 'Une vanne qui mélange une arrivée chaude et une arrivée froide.', labels: { chaud: 'Chaud', froid: 'Froid ou tiède', vanne: 'Vanne de mélange', sortie: 'Bonne température' } },
   solaire: { alt: 'Un capteur solaire relié par une boucle et une pompe au serpentin d’un ballon avec appoint.', labels: { capteur: 'Capteur', boucle: 'Circuit solaire', pompe: 'Pompe', ballon: 'Ballon', appoint: 'Appoint' } },
+  formes: { alt: 'Cinq formes de tube : coude à 90°, coude à 45°, épingle, baïonnette et chapeau de gendarme.', labels: { a90: '90°', a45: '45°', epin: 'Épingle 180°', baio: 'Baïonnette', gend: 'Chapeau de gendarme' } },
+  outilsCintrage: { alt: 'Quatre outils : ressort sur un tube, pince à cintrer, cintreuse arbalète et cintreuse d’établi.', labels: { ressort: 'Ressort', pince: 'Pince', arbalete: 'Arbalète', etabli: 'Cintreuse d’établi' } },
+  cote90: { alt: 'Un tube plié à 90°, avec la cote du bout à l’axe, le début du coude et le rayon.', labels: { cote: 'Cote à l’axe', debut: 'Début du coude', rayon: 'Rayon' } },
+  geste90: { alt: 'Quatre dessins : le trait sur le tube, le tube placé dans l’outil, le tube plié, le contrôle à l’équerre.', labels: { e1: '1. Tracer', e2: '2. Placer', e3: '3. Plier', e4: '4. Contrôler' } },
+  defauts: { alt: 'Trois coudes : un bon, un aplati et un avec un pli.', labels: { bon: 'Bon', plat: 'Aplati', pli: 'Plié, écrasé' } },
+  coteBaio: { alt: 'Une baïonnette, avec le déport entre les deux lignes, l’angle et l’écart entre les coudes.', labels: { deport: 'Déport', angle: '45°', ecart: 'Écart' } },
+  gesteBaio: { alt: 'Quatre dessins : deux traits sur le tube, le premier coude, le tube retourné, le second coude.', labels: { e1: '1. Tracer', e2: '2. Premier coude', e3: '3. Retourner', e4: '4. Second coude' } },
+  coteGendarme: { alt: 'Un tube qui passe par-dessus un autre, avec la hauteur, le coude du milieu et les deux coudes des côtés.', labels: { hauteur: 'Hauteur', obstacle: 'Tube à croiser', milieu: 'Milieu : 90°', cotes: 'Côtés : 45°' } },
+  gesteGendarme: { alt: 'Quatre dessins : le dessin sur une planche, le coude du milieu, les repères des côtés, la pièce finie au-dessus de l’obstacle.', labels: { e1: '1. Dessiner', e2: '2. Plier le milieu', e3: '3. Plier les côtés', e4: '4. Contrôler' } },
 };

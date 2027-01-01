@@ -56,6 +56,12 @@ const raw: Record<ThemeId, [string, string][]> = {
     ['PER', 'Tube en plastique souple pour l’eau froide et chaude.'],
     ['Recuit', 'Cuivre mou, vendu en couronne, facile à cintrer.'],
     ['Siphon', 'Coude rempli d’eau qui bloque les odeurs.'],
+    ['Arbalète', 'Cintreuse à main où une forme pousse le tube entre deux appuis.'],
+    ['Baïonnette', 'Deux coudes en sens contraire pour décaler un tube. On dit aussi déport.'],
+    ['Chapeau de gendarme', 'Trois coudes pour passer par-dessus un obstacle.'],
+    ['Épingle', 'Demi-tour d’un tube, à 180°.'],
+    ['Retour élastique', 'Le tube s’ouvre un peu quand on relâche la cintreuse.'],
+    ['Vrillé', 'Tube cintré qui ne reste pas à plat sur une table.'],
   ],
   chauffage: [
     ['Appoint', 'Chauffage qui aide quand le principal ne suffit pas.'],

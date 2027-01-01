@@ -3,9 +3,9 @@ import { fiche, ordre, paires, q, qui, vf } from '../build';
 export const ventilation = [
   fiche('air-interieur', 'ventilation', 'Comprendre', 'Pourquoi une maison doit respirer', 'Une famille rejette des litres d’eau dans l’air chaque jour. Il faut bien qu’elle sorte.', ['capmis', 'aqc', 'metier'], [
     ['Ce qu’il y a dans l’air', 'Vapeur d’eau, gaz de la respiration, odeurs, poussières, produits des meubles et des peintures, monoxyde de carbone si un appareil brûle mal.'],
-    ['Sans ventilation', 'Buée, peinture qui cloque, moisissures, maux de tête.', 'Les moisissures abîment la maison et les poumons.'],
-    ['Le balayage', 'L’air neuf entre par les pièces sèches (salon, chambres). Il sort par les pièces humides (cuisine, bains, WC).', 'L’air propre va vers l’air sale, jamais l’inverse.', 'vmc', ['entree', 'bouche']],
-    ['La ventilation naturelle', 'L’air chaud monte et sort par un conduit ou une grille haute. L’air frais entre par le bas.', 'Elle dépend du vent et de la température : on ne la contrôle pas bien.'],
+    ['Sans ventilation', 'Buée, peinture qui cloque, moisissures, maux de tête.', '+ Les moisissures abîment la maison et les poumons.'],
+    ['Le balayage', 'L’air neuf entre par les pièces sèches (salon, chambres). Il sort par les pièces humides (cuisine, bains, WC).', '+ L’air propre va vers l’air sale, jamais l’inverse.', 'vmc', ['entree', 'bouche']],
+    ['La ventilation naturelle', 'L’air chaud monte et sort par un conduit ou une grille haute. L’air frais entre par le bas.', '+ Elle dépend du vent et de la température : on ne la contrôle pas bien.'],
     ['Ne rien boucher', 'Une grille bouchée, c’est de l’humidité et un danger si un appareil à gaz ou à bois prend son air dans la pièce.'],
   ], [
     q('Par où entre l’air neuf ?', 'Par les chambres et le salon', ['Par les WC', 'Par la cuisine', 'Par la salle de bains'], 'On amène l’air propre dans les pièces de vie.'),
@@ -14,12 +14,12 @@ export const ventilation = [
     paires('Relie chaque pièce à son rôle.', [['Chambre', 'Entrée d’air'], ['WC', 'Sortie d’air'], ['Couloir', 'Passage de l’air']], 'L’air traverse le logement.'),
   ]),
   fiche('vmc-simple', 'ventilation', 'VMC', 'La VMC simple flux', 'Un seul ventilateur qui aspire. Simple et partout.', ['aqc', 'selectra-vmc', 'metier'], [
-    ['Le principe', 'Un moteur, souvent dans les combles, aspire l’air de la cuisine, de la salle de bains et des WC. Il le rejette dehors.', 'VMC = ventilation mécanique contrôlée.', 'vmc', ['caisson']],
+    ['Le principe', 'Un moteur, souvent dans les combles, aspire l’air de la cuisine, de la salle de bains et des WC. Il le rejette dehors.', '+ VMC = ventilation mécanique contrôlée.', 'vmc', ['caisson']],
     ['Les entrées d’air', 'Des petites grilles au-dessus des fenêtres du salon et des chambres. Jamais dans une pièce humide.', undefined, 'vmc', ['entree']],
     ['Autoréglable', 'Le débit est toujours à peu près le même, quel que soit le vent.'],
-    ['Hygroréglable', 'Le débit change avec l’humidité. Tu prends une douche, la bouche s’ouvre.', 'On rejette moins d’air chaud pour rien : on économise le chauffage.', 'vmc', ['bouche']],
-    ['Les débits', 'Exemple, logement de 3 pièces, en vitesse forte : cuisine 105 m³/h, salle de bains 30, WC 15.', 'Ils dépendent du nombre de pièces.'],
-    ['Le passage sous les portes', 'Il faut un espace sous les portes intérieures, environ 1 à 2 cm.', 'Sans lui, l’air ne circule plus.', 'vmc', ['porte']],
+    ['Hygroréglable', 'Le débit change avec l’humidité. Tu prends une douche, la bouche s’ouvre.', 'On règle selon l’humidité pour rejeter moins d’air chaud quand ce n’est pas utile. On économise du chauffage.', 'vmc', ['bouche']],
+    ['Les débits', 'Exemple, logement de 3 pièces, en vitesse forte : cuisine 105 m³/h, salle de bains 30, WC 15.', '+ Ils dépendent du nombre de pièces.'],
+    ['Le passage sous les portes', 'Il faut un espace sous les portes intérieures, environ 1 à 2 cm.', 'On laisse cet espace parce que sans lui, l’air ne passe plus d’une pièce à l’autre.', 'vmc', ['porte']],
   ], [
     qui(['Je m’ouvre quand tu prends ta douche.', 'Je sens l’humidité.', 'Je suis au plafond.'], 'La bouche hygroréglable', ['La bouche autoréglable', 'L’entrée d’air', 'Le caisson'], 'Hygro = humidité.'),
     q('Où met-on les entrées d’air ?', 'Dans le salon et les chambres', ['Dans la cuisine', 'Dans les WC'], 'L’air neuf entre dans les pièces sèches.'),
@@ -28,10 +28,10 @@ export const ventilation = [
   ]),
   fiche('vmc-double', 'ventilation', 'VMC', 'La VMC double flux', 'Elle récupère la chaleur de l’air qu’elle jette.', ['capmis', 'metier'], [
     ['Deux réseaux', 'Un ventilateur aspire l’air sale. Un autre souffle de l’air neuf dans les chambres et le salon.'],
-    ['L’échangeur', 'Les deux airs se croisent sans se mélanger. L’air sortant chauffe l’air entrant.', 'En hiver, l’air neuf arrive déjà tiède.'],
-    ['Les filtres', 'L’air neuf est filtré : poussières et pollen restent dehors.', 'Un filtre plein, c’est du bruit et moins d’air.'],
-    ['Les condensats', 'L’air humide refroidit dans l’échangeur et laisse de l’eau. Il faut une évacuation avec un siphon.', 'Oublié, le caisson fuit dans le plafond.'],
-    ['Pas de grilles aux fenêtres', 'L’air neuf passe par la machine. On supprime les entrées d’air.', 'Elle a surtout de l’intérêt dans une maison bien isolée et bien étanche.'],
+    ['L’échangeur', 'Les deux airs se croisent sans se mélanger. L’air sortant chauffe l’air entrant.', '+ En hiver, l’air neuf arrive déjà tiède.'],
+    ['Les filtres', 'L’air neuf est filtré : poussières et pollen restent dehors.', '+ Un filtre plein, c’est du bruit et moins d’air.'],
+    ['Les condensats', 'L’air humide refroidit dans l’échangeur et laisse de l’eau. Il faut une évacuation avec un siphon.', 'Il faut une évacuation parce que sans elle, l’eau déborde du caisson et coule dans le plafond.'],
+    ['Pas de grilles aux fenêtres', 'L’air neuf passe par la machine. On supprime les entrées d’air.', '+ Elle a surtout de l’intérêt dans une maison bien isolée et bien étanche.'],
   ], [
     q('À quoi sert l’échangeur ?', 'À récupérer la chaleur', ['À filtrer l’eau', 'À faire du froid'], 'L’air sortant donne sa chaleur à l’air entrant.'),
     vf('Dans l’échangeur, l’air sale et l’air neuf se mélangent.', false, 'Non : ils se croisent dans des canaux séparés.'),
@@ -39,12 +39,12 @@ export const ventilation = [
     q('De l’eau coule du caisson double flux. Tu regardes…', 'L’évacuation des condensats', ['Le compteur d’eau', 'La chasse d’eau'], 'L’air humide laisse de l’eau en refroidissant.'),
   ]),
   fiche('vmc-pose', 'ventilation', 'VMC', 'Poser une VMC simple flux', 'Des gaines courtes, bien tendues, et un moteur qui ne vibre pas.', ['aqc', 'metier'], [
-    ['Placer le caisson', 'Dans les combles, au plus près des pièces humides, suspendu ou sur un support souple. Garde un accès.', 'Suspendu, il ne transmet pas ses vibrations au plafond.', 'vmc', ['caisson']],
-    ['Tirer les gaines', 'Le plus court possible, bien tendues, sans pli ni écrasement. En combles froids, gaine isolée.', 'Dans une gaine froide, la vapeur redevient de l’eau et coule par la bouche.', 'vmc', ['gaine']],
+    ['Placer le caisson', 'Dans les combles, au plus près des pièces humides, suspendu ou sur un support souple. Garde un accès.', 'On le suspend pour que ses vibrations ne passent pas dans le plafond.', 'vmc', ['caisson']],
+    ['Tirer les gaines', 'Le plus court possible, bien tendues, sans pli ni écrasement. En combles froids, gaine isolée.', 'On isole en combles froids parce que dans une gaine froide, la vapeur redevient de l’eau et coule par la bouche.', 'vmc', ['gaine']],
     ['Les bons diamètres', 'Souvent 125 mm pour la cuisine et 80 mm pour la salle de bains et les WC. La notice décide.'],
-    ['Rejeter dehors', 'La sortie va en toiture ou en façade. Jamais dans les combles.', 'Sinon toute l’humidité mouille la charpente et l’isolant.', 'vmc', ['rejet']],
+    ['Rejeter dehors', 'La sortie va en toiture ou en façade. Jamais dans les combles.', 'On rejette dehors parce que dans les combles, l’humidité mouillerait le bois et l’isolant.', 'vmc', ['rejet']],
     ['Brancher', 'Circuit à part dans le tableau, courant coupé. La cuisine a en général deux vitesses.'],
-    ['Contrôler', 'Mesure les débits aux bouches, ou au moins vérifie qu’une feuille de papier reste collée.', 'Le papier montre que ça aspire, pas combien.', 'vmc', ['bouche']],
+    ['Contrôler', 'Mesure les débits aux bouches, ou au moins vérifie qu’une feuille de papier reste collée.', '+ Le papier montre que ça aspire, pas combien.', 'vmc', ['bouche']],
   ], [
     ordre('Remets la pose dans l’ordre.', ['Placer le caisson', 'Tirer et raccorder les gaines', 'Poser la sortie en toiture', 'Brancher, courant coupé', 'Mesurer aux bouches'], 'On branche et on mesure à la fin.'),
     vf('L’air de la VMC peut être rejeté dans les combles.', false, 'Jamais : l’humidité abîme le bois et l’isolant.'),
@@ -52,12 +52,12 @@ export const ventilation = [
     q('Pourquoi suspendre le caisson ?', 'Pour éviter le bruit', ['Pour gagner de la chaleur', 'Pour l’éloigner du gaz'], 'Les vibrations ne passent plus dans le plafond.'),
   ]),
   fiche('vmc-panne', 'ventilation', 'Entretien et pannes', 'Entretenir et dépanner une VMC', 'Neuf problèmes sur dix viennent de la saleté.', ['metier'], [
-    ['Tous les trois mois', 'Nettoie les bouches à l’eau savonneuse et dépoussière les entrées d’air.', 'La graisse de la cuisine bouche vite.', 'vmc', ['bouche']],
+    ['Tous les trois mois', 'Nettoie les bouches à l’eau savonneuse et dépoussière les entrées d’air.', 'On nettoie souvent parce que la graisse et la poussière bouchent vite les bouches.', 'vmc', ['bouche']],
     ['Tous les ans', 'Courant coupé : dépoussière le caisson et la turbine. En double flux, change les filtres selon la notice.', undefined, 'vmc', ['caisson']],
     ['Tous les trois ans environ', 'Fais nettoyer tout le réseau par un professionnel.'],
-    ['Elle n’aspire plus', 'Dans l’ordre : disjoncteur, bouche bouchée, gaine débranchée ou écrasée, moteur.', 'On commence toujours par le plus simple.'],
+    ['Elle n’aspire plus', 'Dans l’ordre : disjoncteur, bouche bouchée, gaine débranchée ou écrasée, moteur.', '+ On commence toujours par le plus simple.'],
     ['Elle fait du bruit', 'Bouche sale, gaine pliée, caisson qui touche le bois, roulement usé.'],
-    ['VMC gaz', 'Dans certains immeubles, la VMC évacue aussi les fumées des chaudières. On n’y touche pas sans être qualifié.', 'Si elle s’arrête, les chaudières doivent s’arrêter.'],
+    ['VMC gaz', 'Dans certains immeubles, la VMC évacue aussi les fumées des chaudières. On n’y touche pas sans être qualifié.', '+ Si elle s’arrête, les chaudières doivent s’arrêter.'],
   ], [
     ordre('La VMC n’aspire plus. Dans quel ordre chercher ?', ['Regarder le disjoncteur', 'Nettoyer la bouche', 'Contrôler la gaine', 'Contrôler le moteur'], 'Du plus simple au plus compliqué.'),
     q('Que fais-tu avant d’ouvrir le caisson ?', 'Je coupe le courant', ['Je mets la grande vitesse', 'Je bouche les entrées d’air'], 'La turbine peut démarrer d’un coup.'),
@@ -65,11 +65,11 @@ export const ventilation = [
     q('Dans un immeuble en VMC gaz, tu dois…', 'Laisser faire un professionnel qualifié', ['Boucher la bouche', 'Changer le moteur seul'], 'Elle évacue des fumées : danger de mort.'),
   ]),
   fiche('ventilation-gaz', 'ventilation', 'Entretien et pannes', 'Ventilation et appareils à combustion', 'Une flamme mange de l’air. Sans air, elle fabrique un poison.', ['cegibat', 'sp-entretien', 'metier'], [
-    ['Ce qu’il faut à une flamme', 'De l’air. S’il en manque, elle produit du monoxyde de carbone, le CO.', 'Le CO n’a ni odeur ni couleur. Il tue.'],
-    ['Appareil non étanche', 'Il prend l’air dans la pièce. Il faut une entrée d’air en bas et une sortie en haut, toujours ouvertes.', 'Type B, avec conduit de fumée.'],
-    ['Appareil étanche', 'Il prend l’air dehors par la ventouse. Il peut aller dans une pièce sans grille.', 'Type C.', 'ventouse', ['pente']],
+    ['Ce qu’il faut à une flamme', 'De l’air. S’il en manque, elle produit du monoxyde de carbone, le CO.', '+ Le CO n’a ni odeur ni couleur. Il tue.'],
+    ['Appareil non étanche', 'Il prend l’air dans la pièce. Il faut une entrée d’air en bas et une sortie en haut, toujours ouvertes.', '+ Type B, avec conduit de fumée.'],
+    ['Appareil étanche', 'Il prend l’air dehors par la ventouse. Il peut aller dans une pièce sans grille.', '+ Type C.', 'ventouse', ['pente']],
     ['Les signes de danger', 'Flamme jaune, traces noires, buée, mal de tête, nausée. Aère, arrête l’appareil, sors, appelle les secours.'],
-    ['Attention aux travaux', 'Fenêtres neuves, hotte puissante, grille bouchée : elles peuvent changer le tirage d’un vieil appareil.', 'Une hotte qui aspire trop peut faire revenir les fumées.'],
+    ['Attention aux travaux', 'Fenêtres neuves, hotte puissante, grille bouchée : elles peuvent changer le tirage d’un vieil appareil.', 'Une hotte puissante ou des fenêtres étanches peuvent faire revenir les fumées dans la pièce.'],
   ], [
     qui(['Je n’ai pas d’odeur.', 'Je viens d’une flamme qui manque d’air.', 'Je donne mal à la tête, puis je tue.'], 'Le monoxyde de carbone', ['Le gaz naturel', 'La vapeur d’eau', 'Le propane'], 'Aère, arrête, sors, appelle.'),
     q('De quelle couleur est une bonne flamme de gaz ?', 'Bleue', ['Jaune', 'Orange', 'Rouge'], 'Une flamme jaune manque d’air.'),

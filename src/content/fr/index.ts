@@ -28,7 +28,8 @@ const themes: Theme[] = [
 export const content: Content = typo({
   themes,
   // Les fiches suivent l'ordre des rubriques : « Fiche suivante » reste logique.
-  lessons: themes.flatMap(t => t.families.flatMap(f => all.filter(l => l.theme === t.id && l.family === f))),
+  lessons: themes.flatMap(t => t.families.flatMap(f => all.filter(l => l.theme === t.id && l.family === f)))
+    .map(l => ({ ...l, steps: l.steps.map(s => s.why?.startsWith('+ ') ? { ...s, why: undefined, tip: s.why.slice(2) } : s) })),
   terms,
   memos,
   figs,
@@ -58,6 +59,8 @@ export const content: Content = typo({
     'aqc-plancher': { title: 'Chauffage par le sol à eau chaude : pathologies (AQC, 2024)', url: 'https://qualiteconstruction.com/wp-content/uploads/2024/05/Fiche-Pathologie-Batiment-E04-Chauffage-Sol-Eau-Chaude-AQC.pdf' },
     'ffb-pac': { title: 'Pompes à chaleur et chauffe-eau thermodynamiques (FFB)', url: 'https://www.ffbatiment.fr/techniques-batiment/equipements-techniques/chauffage-ventilation-climatisation/dossier-bam/dimensionnement-et-mise-en-oeuvre-des-pompes-a-chaleur-et-chauffe-eau-thermodynamiques' },
     'fluides-loi': { title: 'Fluides frigorigènes : FAQ du ministère de l’Écologie', url: 'https://www.ecologique-solidaire.gouv.fr/sites/default/files/FAQ%20%20vf.pdf' },
+    faconnages: { title: 'Les façonnages en génie climatique, N. Henry : sommaire (Le Bâtiment performant)', url: 'https://www.lebatimentperformant.fr/upload/edl/product/book/66d9786e00bb3.pdf' },
+    cintreuses: { title: 'Cintreuses pour tubes, notice (REMS)', url: 'https://www.rems.de/dl/10_cat/fra-BEL/sections/REMS-Hydro-Swing-fra-BEL.pdf' },
     metier: { title: 'Pratique courante du métier : à confirmer avec ton formateur et la notice du fabricant' },
   },
 });

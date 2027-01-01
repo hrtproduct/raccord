@@ -1,4 +1,6 @@
 # Historique
+## 0.3.0 (2027-01-01)
+Cintrage : 5 nouvelles fiches (formes, outils, coude à 90°, baïonnette, chapeau de gendarme), 9 schémas, 1 tableau et 6 mots. Les encadrés « Pourquoi ? » qui donnaient un conseil et non une raison s'appellent maintenant « Bon à savoir ». Toutes les raisons restantes sont réécrites pour expliquer clairement le geste.
 ## 0.2.1 (2027-01-01)
 Mise en ligne automatique, annonce des nouvelles versions, site non référencé pendant l'essai. Corrigé : une ancienne page pouvait rester en réserve après une mise à jour.
 ## 0.2.0 (2026-12-30)

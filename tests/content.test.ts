@@ -37,6 +37,7 @@ describe('contenus', () => {
       if (e.type === 'paires') { expect(dup(e.pairs.map(p => p[0])), e.id).toEqual([]); expect(dup(e.pairs.map(p => p[1])), e.id).toEqual([]); }
     }
   });
+  it('sépare les raisons des conseils', () => { for (const s of lessons.flatMap(l => l.steps)) { expect(s.why && s.tip, s.title).toBeFalsy(); expect(s.why ?? s.tip ?? '').not.toMatch(/^\+/); } });
   it('met un avertissement sur le gaz, l’électricité et les fluides', () => {
     for (const l of lessons) if (l.theme === 'electricite' || /^chaudiere|^pac-(pose|entretien)|^clim|^cet$|^dudgeon|^fluides|^combustion|^reseau-gaz|^entretien-chaudiere|^panne-chauff|^chauffe-eau-pose|^ventilation-gaz|^amiante|^poele/.test(l.id)) expect(l.safety, l.id).toBeTruthy();
   });
@@ -59,6 +60,10 @@ describe('calculs enseignés', () => {
   it('échelles de plan', () => { expect(n('lire-plan-1')).toBe(4 * 50 / 100); expect(n('lire-plan-2')).toBe(500 / 100); });
   it('électricité : P = U × I', () => { expect(n('elec-grandeurs-2')).toBe(4600 / 230); expect(n('elec-grandeurs-3')).toBe(230 * 16); });
   it('dureté, cintrage, essai du plancher, devis, COP', () => { expect(n('adoucisseur-2')).toBe(30 * 10); expect(n('cintrer-1')).toBe(7 * 14); expect(n('plancher-chauffant-4')).toBe(Math.max(2 * 2, 6)); expect(n('client-devis-1')).toBe(4 * 250); expect(n('cet-3')).toBe(6 / 2); expect(n('reseau-gaz-4')).toBe(0.02 * 1000); });
+  it('cintrage : début du coude, longueur, écart de la baïonnette, hauteur du chapeau', () => {
+    expect(n('cintrer-90-2')).toBe(250 - 60); expect(n('cintrer-90-4')).toBe(Math.round(Math.PI / 2 * 100)); expect(150 + 1.57 * 50 + 250).toBeCloseTo(478.5);
+    expect(n('cintrer-baionnette-1')).toBe(Math.round(100 / Math.sin(Math.PI / 4))); expect(n('cintrer-baionnette-5')).toBe(Math.round(40 / Math.sin(Math.PI / 6))); expect(Math.round(60 * 1.41)).toBe(85); expect(n('chapeau-gendarme-3')).toBe(8 + 10 + 8);
+  });
   it('le PER s’allonge près de 9 fois plus que le cuivre', () => expect(Math.round(0.15 / 0.017)).toBe(9));
 });
 

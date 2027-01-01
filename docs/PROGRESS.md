@@ -7,11 +7,11 @@
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
-Contenu actuel : 92 fiches, 523 étapes, 397 questions, 158 mots, 16 tableaux.
+Contenu actuel : 97 fiches, 556 étapes, 421 questions, 164 mots, 17 tableaux.
 
 | Thème | Fiches |
 |---|---|
-| Plomberie | 30 |
+| Plomberie | 35 |
 | Chauffage | 21 |
 | Bases du métier | 15 |
 | Électricité | 9 |

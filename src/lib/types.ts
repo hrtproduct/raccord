@@ -2,13 +2,16 @@ export type ThemeId = 'plomberie' | 'chauffage' | 'electricite' | 'pac' | 'clim'
 export type FigName =
   | 'tubes' | 'brasure' | 'evacuation' | 'receveur' | 'radiateur' | 'circuit' | 'chaudiere'
   | 'ventouse' | 'mano' | 'volumes' | 'tableau' | 'cycle' | 'pac' | 'split'
-  | 'ballon' | 'wc' | 'plancher' | 'vmc' | 'pression' | 'symboles' | 'melange' | 'solaire';
+  | 'ballon' | 'wc' | 'plancher' | 'vmc' | 'pression' | 'symboles' | 'melange' | 'solaire'
+  | 'formes' | 'outilsCintrage' | 'cote90' | 'geste90' | 'defauts' | 'coteBaio' | 'gesteBaio' | 'coteGendarme' | 'gesteGendarme';
 
 export interface Step {
   title: string;
   text: string;
   /** Pourquoi on le fait : aide à retenir. */
   why?: string;
+  /** Conseil ou information, quand ce n'est pas une raison. Dans les fiches, on l'écrit à la place du pourquoi en commençant par « + ». */
+  tip?: string;
   fig?: FigName;
   /** Repères du schéma à mettre en avant. */
   hl?: string[];

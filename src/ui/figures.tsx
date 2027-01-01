@@ -10,6 +10,21 @@ interface Kit {
   L: (p: { k: string; x: number; y: number; a?: 'start' | 'middle' | 'end'; always?: boolean }) => ComponentChildren;
 }
 
+type Pt = [number, number];
+/** Tracé d'un tube cintré : lignes droites entre les points, coudes arrondis de rayon r. */
+const bend = (r: number, ...p: Pt[]) => p.map(([x, y], i) => {
+  if (!i) return `M${x} ${y}`;
+  const n = p[i + 1]; if (!n) return `L${x} ${y}`;
+  const [a, b] = p[i - 1]!;
+  const ux = a - x, uy = b - y, vx = n[0] - x, vy = n[1] - y, u = Math.hypot(ux, uy), v = Math.hypot(vx, vy);
+  const d = r / Math.tan(Math.acos((ux * vx + uy * vy) / (u * v)) / 2); // du sommet au début du coude
+  const f = (q: number) => Math.round(q * 10) / 10;
+  return `L${f(x + ux / u * d)} ${f(y + uy / u * d)}A${r} ${r} 0 0 ${ux * vy - uy * vx > 0 ? 0 : 1} ${f(x + vx / v * d)} ${f(y + vy / v * d)}`;
+}).join('');
+/** Quatre cases numérotées, pour montrer un geste étape par étape. */
+const grid = <path class="line" d="M180 8v204M8 110h344" opacity=".35" />;
+const tube = 'pipe copperline';
+
 const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
   tubes: ({ c, L }) => <>
     <g class={c('filete')}>
@@ -190,6 +205,70 @@ const DRAW: Record<FigName, (k: Kit) => ComponentChildren> = {
     <g class={c('ballon')}><rect class="china" x="232" y="30" width="88" height="160" rx="20" /></g><path class="pipe thin copperline" d="M242 146h56v14h-48v16h48" /><path class={c('appoint', 'pipe thin red')} d="M318 62h-52v18h52" />
     <g class={c('pompe')}><circle class="brass" cx="150" cy="194" r="14" /><path class="line" d="M156 187l-12 7 12 7z" /></g>
     <L k="capteur" x={66} y={62} a="end" /><L k="boucle" x={170} y={50} /><L k="ballon" x={276} y={22} /><L k="appoint" x={276} y={104} /><L k="pompe" x={150} y={172} />
+  </>,
+  formes: ({ c, L }) => <>
+    <path class={c('a90', tube)} d={bend(22, [24, 88], [24, 24], [92, 24])} /><path class={c('a45', tube)} d={bend(30, [132, 88], [132, 54], [172, 14])} />
+    <path class={c('epin', tube)} d="M340 30h-76a20 20 0 0 0 0 40h76" />
+    <path class={c('baio', tube)} d={bend(18, [14, 182], [56, 182], [98, 140], [140, 140])} /><path class={c('gend', tube)} d={bend(14, [170, 182], [214, 182], [258, 138], [302, 182], [346, 182])} />
+    <L k="a90" x={62} y={72} /><L k="a45" x={170} y={72} /><L k="epin" x={290} y={98} /><L k="baio" x={78} y={212} /><L k="gend" x={258} y={212} />
+  </>,
+  outilsCintrage: ({ c, L }) => <>
+    {grid}
+    <path class={tube} d={bend(40, [14, 70], [86, 70], [160, 14])} /><g class={c('ressort')}>{[[34, 70, 0], [43, 70, 0], [52, 70, 0], [61, 70, -4], [70, 68, -12], [79, 65, -20], [88, 60, -28], [96, 55, -34], [103, 50, -36], [110, 45, -37], [117, 39, -37]].map(([x, y, r]) => <ellipse key={x} class="line" cx={x} cy={y} rx="4" ry="11" transform={`rotate(${r} ${x} ${y})`} />)}</g>
+    <g class={c('pince')}><path class="rod" d="M262 42L204 78M262 42l70-22" /><circle class="nut" cx="262" cy="42" r="20" /></g><path class={tube} d="M218 14h44a28 28 0 0 1 28 28v34" /><path class={c('pince', 'line')} d="M262 32v-8M269 35l6-6M272 42h8" />
+    <g class={c('arbalete')}><path class="rod" d="M88 180l58 14" /><rect class="nut" x="75" y="164" width="18" height="26" /><path class="brass" d="M58 166a26 26 0 0 1 52 0z" /><circle class="nut" cx="32" cy="146" r="8" /><circle class="nut" cx="136" cy="146" r="8" /></g><path class={tube} d={bend(30, [16, 178], [84, 128], [152, 178])} />
+    <g class={c('etabli')}><path class="rod" d="M252 168l84-44M252 168v32M232 200h40" /><circle class="brass" cx="252" cy="162" r="24" /><circle class="nut" cx="294" cy="146" r="8" /></g><path class={tube} d="M196 130h56a32 32 0 0 1 32 32v28" />
+    <L k="ressort" x={86} y={102} /><L k="pince" x={316} y={102} /><L k="arbalete" x={84} y={210} /><L k="etabli" x={292} y={212} />
+  </>,
+  cote90: ({ c, L }) => <>
+    <path class="pipe big copperline" d={bend(70, [30, 60], [250, 60], [250, 206])} /><path class="dash" d="M30 60h240M250 40v166" />
+    <path class={c('cote', 'line')} d="M30 22h220m-212-6l-8 6 8 6m204-12l8 6-8 6M30 16v30M250 16v22" />
+    <g class={c('debut')}><path class="needle" d="M180 44v32" /></g><g class={c('rayon')}><path class="line" d="M180 130v-54M180 130h54" /><circle class="hot" cx="180" cy="130" r="5" /></g>
+    <L k="cote" x={140} y={16} /><L k="debut" x={128} y={96} /><L k="rayon" x={180} y={154} />
+  </>,
+  geste90: ({ c, L }) => <>
+    {grid}
+    <path class={tube} d="M20 52h140" /><g class={c('e1')}><path class="needle" d="M92 42v20" /><path class="rod" d="M94 36l22-24" /></g>
+    <path class={tube} d="M200 34h140" /><g class={c('e2')}><circle class="nut" cx="270" cy="64" r="22" /><path class="needle" d="M270 26v16" /><text class="small" x="270" y="68">0</text></g>
+    <g class={c('e3')}><circle class="nut" cx="80" cy="166" r="18" /><path class="line" d="M128 134a52 52 0 0 1 2 46m-9-5l9 5 3-10" /></g><path class={tube} d="M18 142h62a24 24 0 0 1 24 24v36" />
+    <path class={tube} d={bend(24, [204, 142], [304, 142], [304, 204])} /><path class={c('e4', 'glass')} d="M214 123h109v81h-12v-69h-97z" />
+    <L k="e1" x={60} y={92} /><L k="e2" x={320} y={92} /><L k="e3" x={46} y={204} /><L k="e4" x={232} y={204} />
+  </>,
+  defauts: ({ c, L }) => <>
+    <path class={c('bon', 'copper')} d="M14 60h44a46 46 0 0 1 46 46v60H82v-60a24 24 0 0 0-24-24H14z" />
+    <path class={c('plat', 'copper')} d="M130 60h40q28 4 40 24 10 16 10 82h-22q0-52-2-66-4-14-18-18h-48z" />
+    <path class={c('pli', 'copper')} d="M246 60h54l12 20 22 10v76h-22v-62l-10 2 2-12-10-12h-48z" /><path class={c('pli', 'line')} d="M304 92l8-12M310 96l10-8" />
+    <path class="line" d="M88 40l8 8 14-18" /><path class={c('plat', 'line')} d="M206 30l16 16m0-16l-16 16" /><path class={c('pli', 'line')} d="M326 30l16 16m0-16l-16 16" />
+    <L k="bon" x={60} y={196} /><L k="plat" x={184} y={196} /><L k="pli" x={300} y={196} />
+  </>,
+  coteBaio: ({ c, L }) => <>
+    <path class="pipe big copperline" d={bend(40, [14, 170], [120, 170], [220, 70], [346, 70])} /><path class="dash" d="M14 170h330M120 170L220 70M120 70h226" />
+    <path class={c('deport', 'line')} d="M320 88v78m-6-70l6-8 6 8m-12 62l6 8 6-8" /><path class={c('angle', 'line')} d="M168 170a48 48 0 0 0-14-34" />
+    <path class={c('ecart', 'line')} d="M92 142L192 42m-90 84l-10 16 16-6m70-80l14-14-6 16" /><circle class={c('ecart', 'hot')} cx="120" cy="170" r="5" /><circle class={c('ecart', 'hot')} cx="220" cy="70" r="5" />
+    <L k="deport" x={308} y={132} a="end" /><L k="angle" x={172} y={156} a="start" /><L k="ecart" x={130} y={78} a="end" />
+  </>,
+  gesteBaio: ({ c, L }) => <>
+    {grid}
+    <path class={tube} d="M20 48h140" /><path class={c('e1', 'needle')} d="M66 38v20M112 38v20" /><path class="dash" d="M20 48h140" />
+    <path class={tube} d={bend(22, [200, 70], [250, 70], [312, 8])} /><g class={c('e2')}><circle class="nut" cx="243" cy="40" r="15" /><path class="needle" d="M276 36l14 14" /></g>
+    <path class={tube} d={bend(22, [20, 134], [70, 134], [126, 190])} /><g class={c('e3')}><path class="line" d="M30 156a9 20 0 1 0 8-40m-2 10l2-10 10 2" /><path class="needle" d="M93 171l14-14" /></g>
+    <path class={tube} d={bend(22, [196, 178], [238, 178], [284, 132], [346, 132])} /><g class={c('e4')}><circle class="nut" cx="292" cy="162" r="15" /><path class="dash" d="M240 178h106M196 132h86" /></g>
+    <L k="e1" x={90} y={92} /><L k="e2" x={296} y={96} /><L k="e3" x={58} y={206} /><L k="e4" x={270} y={206} />
+  </>,
+  coteGendarme: ({ c, L }) => <>
+    <path class="pipe big copperline" d={bend(28, [10, 164], [90, 164], [180, 74], [270, 164], [350, 164])} /><path class="dash" d="M10 164h340" />
+    <g class={c('obstacle')}><circle class="glass" cx="180" cy="164" r="22" /><circle class="paper" cx="180" cy="164" r="15" /></g>
+    <path class={c('milieu', 'hot')} d="M180 78l-8-14h16z" /><path class={c('cotes', 'hot')} d="M90 180l-8 14h16zM270 180l-8 14h16z" />
+    <path class={c('hauteur', 'line')} d="M330 90v68m-6-60l6-8 6 8m-12 52l6 8 6-8M206 86h130" />
+    <L k="hauteur" x={318} y={124} a="end" /><L k="obstacle" x={180} y={206} /><L k="milieu" x={180} y={52} /><L k="cotes" x={48} y={140} />
+  </>,
+  gesteGendarme: ({ c, L }) => <>
+    {grid}
+    <rect class="paper" x="14" y="12" width="152" height="62" rx="4" /><path class={c('e1', 'line')} d={bend(10, [24, 62], [54, 62], [90, 26], [126, 62], [156, 62])} /><circle class="glass" cx="90" cy="62" r="9" /><path class="dash" d="M20 62h140" />
+    <path class={tube} d={bend(16, [214, 80], [270, 24], [326, 80])} /><g class={c('e2')}><circle class="nut" cx="270" cy="62" r="14" /><path class="needle" d="M270 20v20" /></g>
+    <path class={tube} d={bend(14, [12, 176], [48, 176], [90, 134], [158, 202])} /><g class={c('e3')}><path class="dash" d="M12 176h156" /><path class="needle" d="M125 183l14-14" /></g>
+    <path class={tube} d={bend(12, [194, 176], [228, 176], [270, 134], [312, 176], [348, 176])} /><g class={c('e4')}><circle class="glass" cx="270" cy="172" r="12" /><path class="dash" d="M194 176h154" /></g>
+    <L k="e1" x={90} y={98} /><L k="e2" x={270} y={102} /><L k="e3" x={62} y={210} /><L k="e4" x={270} y={210} />
   </>,
 };
 

@@ -21,7 +21,7 @@ export const ui = typo({
   safetyTitle: 'Avant de commencer',
   understood: 'J’ai compris, on y va', start: 'Commencer', restart: 'Refaire la fiche', onlyQuiz: 'Aller aux questions',
   stepOf: 'Étape {i} sur {n}', next: 'Suivant', previous: 'Précédent', toQuiz: 'Passer aux questions',
-  why: 'Pourquoi ?', listen: 'Écouter', stopListen: 'Arrêter',
+  why: 'Pourquoi ?', tip: 'Bon à savoir', listen: 'Écouter', stopListen: 'Arrêter',
   questionOf: 'Question {i} sur {n}', retryTag: 'Deuxième essai',
   check: 'Vérifier', continue: 'Continuer', finish: 'Voir le résultat',
   right: 'Bien vu !', wrong: 'Pas tout à fait', wrongBack: 'Cette question reviendra à la fin.',

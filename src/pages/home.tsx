@@ -16,7 +16,7 @@ function Found({ q }: { q: string }) {
     const has = (x: string) => { const p = plain(x); return words.every(w => p.includes(w)); };
     const inTitle = lessons.filter(l => has(l.title));
     return {
-      ls: [...inTitle, ...lessons.filter(l => !inTitle.includes(l) && has([l.title, l.family, l.intro, ...l.steps.flatMap(s => [s.title, s.text, s.why ?? ''])].join(' ')))],
+      ls: [...inTitle, ...lessons.filter(l => !inTitle.includes(l) && has([l.title, l.family, l.intro, ...l.steps.flatMap(s => [s.title, s.text, s.why ?? s.tip ?? ''])].join(' ')))],
       ts: terms.filter(x => has(`${x.term} ${x.def}`)), ms: memos.filter(m => has([m.title, ...m.head, ...m.rows.flat()].join(' '))),
     };
   }, [q, lessons, terms, memos]);
