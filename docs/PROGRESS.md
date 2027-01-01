@@ -7,7 +7,7 @@
 | 8 Mise en ligne publique | attend : relecture professionnelle, mentions légales, accord |
 | 9 Évolution | à venir |
 
-**En ligne : 0.6.0 (97 fiches). Prête sur la branche `refonte-pedagogique` : 0.7.0, qui attend l'accord du propriétaire.**
+**En ligne : 0.7.0 (119 fiches), pour la dizaine de testeurs.**
 
 Contenu 0.7.0 : 119 fiches, 850 étapes, 676 questions, 164 mots, 17 tableaux, 20 calculateurs, 14 pannes, 6 schémas à manipuler. Rien n'a été relu par un professionnel.
 

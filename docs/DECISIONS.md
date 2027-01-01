@@ -17,6 +17,7 @@
 | 2027-01-01 | Application en français seulement : ne plus traduire | Propriétaire |
 | 2027-01-01 | Audit et refonte pédagogique, sur une branche ; aucune mise en ligne sans accord | Propriétaire |
 | 2027-01-01 | Les notes par fiche sont plafonnées tant que personne n'a relu | Claude |
+| 2027-01-01 | Mise en ligne de la 0.7.0 pour les testeurs, sans traduction | Propriétaire |
 
 ## Niveau de vérification des contenus
 - **Documents lus** : calepin CAPEB/FFB/CSTB (diamètres, colliers, dilatation, pente), Cegibat n° 6 (ventouse, gaz, condensats), RAGE PAC (pose, eau, fluide), fiche salle de bain NF C 15-100, référentiel CAP MIT.

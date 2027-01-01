@@ -1,5 +1,5 @@
 # Historique
-## 0.7.0 (pas encore en ligne)
+## 0.7.0 (2027-01-01)
 Sécurité : dans « fuites », on coupe le courant avant l’eau. 22 nouvelles fiches, 97 fiches complétées, 20 calculateurs, 14 pannes à résoudre, 6 schémas à manipuler, calculs à valeurs changeantes, test de départ, examen blanc, oral, gestes d’atelier, prérequis, favoris, notes, objectif, copie de la progression. Règles 2026 sur la TVA et les fluides.
 ## 0.6.0 (2027-01-01)
 Un dessin pour chaque étape : les 228 étapes sans image en ont un (226 petites bandes dessinées, 2 schémas existants). Un test refuse maintenant une étape sans dessin.

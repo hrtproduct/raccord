@@ -1,5 +1,5 @@
 # Suivi du développement
-Branche `refonte-pedagogique`. **Rien n'est en ligne** : le site public reste en 0.6.0 tant que le propriétaire n'a pas dit oui.
+Mise en ligne de la 0.7.0 autorisée par le propriétaire le 2027-01-01.
 
 | Lot | Contenu | État |
 |---|---|---|
@@ -10,8 +10,7 @@ Branche `refonte-pedagogique`. **Rien n'est en ligne** : le site public reste en
 | 5 | relecture professionnelle | À faire valider par un professionnel |
 
 ## Prochaine tâche précise
-1. Après accord : fusionner la branche dans `main` (cela met le site à jour), puis ouvrir le site en ligne et vérifier une ancienne progression.
-2. Reprendre les sept fiches sous 70, dans l'ordre de `INVENTAIRE_DES_COURS.md`, en commençant par `pac-types` et `clim-types`.
-3. Ajouter les fiches de composants manquantes, sur le modèle de `vase-expansion`.
+1. Reprendre les sept fiches sous 70, dans l'ordre de `INVENTAIRE_DES_COURS.md`, en commençant par `pac-types` et `clim-types`.
+2. Ajouter les fiches de composants manquantes, sur le modèle de `vase-expansion`.
 
 Pour ajouter : étapes et questions dans `src/content/fr/complements.ts`, **toujours à la fin** ; puis `npm test` et `node scripts/inventaire.mjs`.

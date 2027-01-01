@@ -1,4 +1,4 @@
-# Audit final (version 0.7.0, pas encore en ligne)
+# Audit final (version 0.7.0)
 ## Note : 75 sur 100 (60 au départ). Objectif 95 : **non atteint**
 Auto-évaluation de Claude, avec les mêmes critères qu'au départ.
 
@@ -30,4 +30,4 @@ Auto-évaluation de Claude, avec les mêmes critères qu'au départ.
 - **Reste à faire** : voir `PLAN_AMELIORATION.md`.
 - **À valider par une personne** : toutes les fiches, d'abord gaz, électricité et fluides.
 
-**Avis.** Meilleure que la version en ligne, notamment parce qu'elle corrige une consigne dangereuse. Convenable pour la dizaine de testeurs. Pas pour le grand public.
+**Avis.** Meilleure que la 0.6.0, notamment parce qu'elle corrige une consigne dangereuse. Convenable pour la dizaine de testeurs. Pas pour le grand public.
