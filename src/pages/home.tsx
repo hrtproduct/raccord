@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import { useStore } from '../lib/store';
 import { dueIds } from '../lib/review';
-import { nextLesson, statusOf } from '../lib/progress';
+import { levelOf, nextLesson, statusOf, weakest } from '../lib/progress';
 import { getContent, t } from '../i18n';
 import { Icon } from '../ui/icons';
 import { Pipe } from '../ui/pipe';
@@ -36,6 +36,8 @@ export function Home() {
   const { themes, lessons } = getContent();
   const next = nextLesson(s, lessons);
   const st = next && s.lessons[next.id];
+  const low = weakest(s)[0], weak = low && low.rate < 0.8 ? themes.find(x => x.id === low.id) : undefined;
+  const favs = lessons.filter(l => s.fav.includes(l.id));
   const due = dueIds(s.cards, Date.now()).length;
   return <>
     <section class="hero">
@@ -52,6 +54,14 @@ export function Home() {
       <input id="tout" type="search" autocomplete="off" aria-describedby="tout-aide" value={q} onInput={e => setQ(e.currentTarget.value)} />
       <p id="tout-aide" class="note">{t('searchHint')}</p>
       {q.trim().length > 1 && <Found q={q.trim()} />}</div>
+    <ul class="tools">
+      <li><a href="#pannes"><Icon n="search" /><b>{t('casesTitle')}</b><small>{t('casesText')}</small></a></li>
+      <li><a href="#calculs"><Icon n="calc" /><b>{t('toolsTitle')}</b><small>{t('toolsText')}</small></a></li>
+      <li><a href="#depart"><Icon n="target" /><b>{t('startTitle')}</b><small>{t('startShort')}</small></a></li>
+      <li><a href="#examen"><Icon n="memo" /><b>{t('examTitle')}</b><small>{t('examShort')}</small></a></li>
+    </ul>
+    {weak && <p class="advice">{t('advice')} <a href={`#theme-${weak.id}`}>{weak.title}</a></p>}
+    {favs.length > 0 && <><h2 class="h">{t('favTitle')}</h2><ul class="found">{favs.map(l => <li key={l.id}><a href={`#lecon-${l.id}`}><b>{l.title}</b><small>{l.family}</small></a></li>)}</ul></>}
     <h2 class="h">{t('themes')}</h2>
     <ul class="themes">
       {themes.map(th => {
@@ -80,7 +90,7 @@ export function ThemePage({ theme }: { theme: Theme }) {
         <ol class="line-list">{mine.filter(l => l.family === f).map(l => {
           const x = statusOf(s, l.id), b = s.lessons[l.id];
           return <li key={l.id} class={x}><a href={`#lecon-${l.id}`}><span class="valve">{x === 'done' && <Icon n="check" />}</span>
-            <span class="txt"><b>{l.title}</b><small>{t('minutes', { n: l.minutes })} · {x === 'done' ? t('bestScore', { ok: b!.best!, n: b!.total! }) : t(x)}</small></span></a></li>;
+            <span class="txt"><b>{l.title}</b><small>{t('minutes', { n: l.minutes })} · {x === 'done' ? `${t(levelOf(s, l) === 'kept' ? 'levelKept' : levelOf(s, l) === 'understood' ? 'levelUnderstood' : 'levelRead')} · ${t('bestScore', { ok: b!.best!, n: b!.total! })}` : t(x)}</small></span></a></li>;
         })}</ol></section>)}
     </div>
   );

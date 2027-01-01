@@ -7,6 +7,11 @@ import { getState, useStore } from './lib/store';
 import { Icon } from './ui/icons';
 import { Home, ThemePage } from './pages/home';
 import { LessonPage } from './pages/lesson';
+import { ToolList, ToolPage } from './pages/tools';
+import { calculs } from './content/fr/calculs';
+import { CaseList, CasePage } from './pages/cases';
+import { ExamPage } from './pages/exam';
+import { pannes } from './content/fr/pannes';
 import { About, Glossary, MemoPage, NoSave, Progress, Review, Settings } from './pages/others';
 
 const NAV: [string, string, UiKey][] = [['accueil', 'home', 'home'], ['reviser', 'review', 'review'], ['lexique', 'glossary', 'glossary'], ['progres', 'progress', 'progress']];
@@ -17,7 +22,13 @@ function route(r: string): { title: string; view: ComponentChildren; focus?: boo
   if (r.startsWith('theme-')) { const x = themes.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <ThemePage theme={x} /> }; }
   if (r.startsWith('memo-')) { const x = themes.find(y => y.id === r.slice(5)); if (x) return { title: `${t('memoTitle')} · ${x.title}`, view: <MemoPage theme={x} /> }; }
   if (r.startsWith('lecon-')) { const x = lessons.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <LessonPage key={x.id} lesson={x} />, focus: true }; }
+  if (r.startsWith('calcul-')) { const x = calculs.find(y => y.id === r.slice(7)); if (x) return { title: x.title, view: <ToolPage key={x.id} calc={x} /> }; }
+  if (r.startsWith('panne-')) { const x = pannes.find(y => y.id === r.slice(6)); if (x) return { title: x.title, view: <CasePage key={x.id} c={x} /> }; }
   switch (r) {
+    case 'pannes': return { title: t('casesTitle'), view: <CaseList /> };
+    case 'depart': return { title: t('startTitle'), view: <ExamPage key={r} kind="depart" /> };
+    case 'examen': return { title: t('examTitle'), view: <ExamPage key={r} kind="examen" /> };
+    case 'calculs': return { title: t('toolsTitle'), view: <ToolList /> };
     case 'accueil': return { title: t('home'), view: <Home /> };
     case 'reviser': return { title: t('review'), view: <Review /> };
     case 'memo': return { title: t('memoTitle'), view: <MemoPage /> };

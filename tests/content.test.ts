@@ -19,7 +19,7 @@ describe('contenus', () => {
     expect(l.steps.length).toBeGreaterThanOrEqual(4); expect(l.exercises.length).toBeGreaterThanOrEqual(4);
     expect(l.sources.length).toBeGreaterThan(0); for (const s of l.sources) expect(sources[s], s).toBeDefined();
     for (const s of l.steps) {
-      expect(!!s.fig !== !!s.scene, `${s.title} : un dessin, et un seul`).toBe(true);
+      expect([s.fig, s.scene, s.live].filter(Boolean).length, `${s.title} : un dessin, et un seul`).toBe(1);
       expect(s.text.length, s.title).toBeLessThan(260); // étapes courtes : c'est une règle du produit
       if (s.fig) for (const h of s.hl ?? []) expect(figs[s.fig].labels[h], `${s.fig}.${h}`).toBeDefined();
     }
@@ -84,7 +84,7 @@ describe('calculs enseignés', () => {
 
 describe('traductions', () => {
   it('n’a aucune clé inutilisée ni texte vide', () => {
-    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'ui/exercise.tsx', 'ui/listen.tsx', 'ui/strip.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
+    const code = ['main.tsx', 'pages/home.tsx', 'pages/lesson.tsx', 'pages/others.tsx', 'pages/tools.tsx', 'pages/cases.tsx', 'pages/exam.tsx', 'ui/exercise.tsx', 'ui/listen.tsx', 'ui/strip.tsx', 'ui/live.tsx'].map(f => readFileSync(`src/${f}`, 'utf8')).join();
     const parVariable = ['todo', 'doing', 'done']; // appelées par t(état)
     for (const [k, v] of Object.entries(ui)) { if (parVariable.includes(k)) continue; expect(JSON.stringify(v).length, k).toBeGreaterThan(3); expect(code.includes(`'${k}'`), `clé inutilisée : ${k}`).toBe(true); }
   });
@@ -94,4 +94,8 @@ describe('traductions', () => {
 it('exporte les contenus pour les tests de parcours', async () => {
   const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync('test-results', { recursive: true }); writeFileSync('test-results/content.json', JSON.stringify(content));
+  // Toutes les valeurs possibles de chaque calcul, avec leur résultat.
+  const table: Record<string, Record<string, number>> = {};
+  for (const e of exercises) if (e.type === 'nombre') { let list: Record<string, number>[] = [{}]; for (const [k, xs] of Object.entries(e.vars)) list = list.flatMap(o => xs.map(x => ({ ...o, [k]: x }))); table[e.id] = Object.fromEntries(list.map(v => [JSON.stringify(v), e.calc(v)])); }
+  writeFileSync('test-results/nombres.mjs', `const t = ${JSON.stringify(table)};\nexport const nombres = Object.fromEntries(Object.entries(t).map(([id, x]) => [id, v => Object.entries(x).find(([k]) => { const o = JSON.parse(k); return Object.keys(v).every(y => o[y] === v[y]); })[1]]));\n`);
 });

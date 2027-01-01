@@ -9,11 +9,13 @@ import { chauffage2 } from './chauffage2';
 import { energie2 } from './energie2';
 import { ventilation } from './ventilation';
 import { bases } from './bases';
+import { approfondi } from './approfondi';
+import { approfondi2 } from './approfondi2';
 import { memos } from './memos';
 import { figs } from './figs';
 import { terms } from './lexique';
 
-export const all = [...plomberie, ...plomberie2, ...chauffage, ...chauffage2, ...electricite, ...froid, ...energie2, ...ventilation, ...bases];
+export const all = [...plomberie, ...plomberie2, ...chauffage, ...chauffage2, ...electricite, ...froid, ...energie2, ...ventilation, ...bases, ...approfondi, ...approfondi2];
 
 const themes: Theme[] = [
   { id: 'plomberie', title: 'Plomberie', blurb: 'Tubes, évacuations, sanitaires, eau chaude', families: ['Tubes et raccords', 'Réseau d’eau', 'Évacuations', 'Sanitaire', 'Eau chaude', 'Traitement et pompage', 'Dépannage'] },
@@ -61,6 +63,13 @@ export const content: Content = typo({
     'fluides-loi': { title: 'Fluides frigorigènes : FAQ du ministère de l’Écologie', url: 'https://www.ecologique-solidaire.gouv.fr/sites/default/files/FAQ%20%20vf.pdf' },
     faconnages: { title: 'Les façonnages en génie climatique, N. Henry : sommaire (Le Bâtiment performant)', url: 'https://www.lebatimentperformant.fr/upload/edl/product/book/66d9786e00bb3.pdf' },
     cintreuses: { title: 'Cintreuses pour tubes, notice (REMS)', url: 'https://www.rems.de/dl/10_cat/fra-BEL/sections/REMS-Hydro-Swing-fra-BEL.pdf' },
+    'xpair-vase': { title: 'Expansion, conception : livret d’exercices n° 15 (Greta Créteil, Xpair)', url: 'https://media.xpair.com/pdf/formation/formation/questions-expansion_niveau_2.pdf' },
+    iccer: { title: 'Bac pro installateur en chauffage, climatisation et énergies renouvelables : compétences (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/formations/64593-bac-pro-installateur-en-chauffage-climatisation-et-energies-renouvelables-iccer/fichiers/64593-bac-pro-iccer-competences-et-activites-professionnelles.pdf' },
+    'caleffi-h2': { title: 'Pour aller plus loin : Hydraulique n° 2, les pertes de charge (Caleffi)', url: 'https://www.caleffi.com/sites/default/files/media/external-file/Hydraulique_2_FR_Les%20pertes%20de%20charge%20dans%20les%20installations.pdf' },
+    'caleffi-h3': { title: 'Pour aller plus loin : Hydraulique n° 3, les séparateurs hydrauliques (Caleffi)', url: 'https://www.caleffi.com/sites/default/files/media/external-file/Hydraulique_3_FR_Les%20s%C3%A9parateurs%20d%27air%20-%20Les%20s%C3%A9parateurs%20de%20boues%20-%20Les%20s%C3%A9parateurs%20hydrauliques.pdf' },
+    'clim-eduscol': { title: 'La climatisation : cours (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/11718/11718-climatisation-eduscol-blot-p.pdf' },
+    'tp-froid': { title: 'Mesurer les performances d’un équipement frigorifique : travaux pratiques (Éduscol)', url: 'https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18750/18750-tp-mesure-des-performances-dun-equipement-frigorifique-ameliorations.pdf' },
+    calculs: { title: 'Lois physiques courantes : calculs refaits et testés dans l’application' },
     metier: { title: 'Pratique courante du métier : à confirmer avec ton formateur et la notice du fabricant' },
   },
 });

@@ -9,6 +9,9 @@ const URL_ = 'http://localhost:4173/'; const SHOTS = 'test-results'; mkdirSync(S
 const server = spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'], { stdio: 'ignore', detached: true });
 for (let i = 0; i < 50; i++) { try { await fetch(URL_); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
 const content = JSON.parse(readFileSync('test-results/content.json', 'utf8'));
+// Les calculs sont des fonctions : on les recharge depuis les fiches compilées pour les tests.
+const { nombres } = await import('../test-results/nombres.mjs');
+for (const e of content.lessons.flatMap(l => l.exercises)) if (e.type === 'nombre') e.calc = (x, q) => { const keys = [...x.q.matchAll(/\{(\w+)\}/g)].map(m => m[1]), re = new RegExp(`^${x.q.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '([\\d\\s,]+?)')}$`), m = q.match(re); return nombres[x.id](Object.fromEntries(keys.map((k, i) => [k, Number(m[i + 1].replace(/\s/g, '').replace(',', '.'))]))); };
 const browser = await chromium.launch();
 const must = (c, m) => { if (!c) throw new Error(m); };
 
@@ -23,13 +26,16 @@ const btn = (p, name) => p.getByRole('button', { name, exact: true });
 async function reply(p, right = true) {
   const q = await p.locator('.question').innerText();
   const texts = await p.locator('.choice span, .clues li').allInnerTexts();
-  const e = content.lessons.flatMap(l => l.exercises).find(x => x.q === q && texts.every(t => JSON.stringify(x).includes(JSON.stringify(t).slice(1, -1)) || ['Vrai', 'Faux'].includes(t)) );
+  const same = x => x.q === q || (x.type === 'nombre' && new RegExp(`^${x.q.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '[\\d\\s,.]+')}$`).test(q));
+  const e = content.lessons.flatMap(l => l.exercises).find(x => same(x) && texts.every(t => JSON.stringify(x).includes(JSON.stringify(t).slice(1, -1)) || ['Vrai', 'Faux'].includes(t)) );
   must(e, `question inconnue : ${q}`);
   must(await btn(p, 'Vérifier').isDisabled(), 'Vérifier doit être bloqué sans réponse');
   const pick = t => p.locator('.choice', { has: p.locator(`span:text-is(${JSON.stringify(t)})`) }).first().click();
   if (e.type === 'vf') await pick(e.good === right ? 'Vrai' : 'Faux');
   else if (e.type === 'ordre') for (const i of right ? e.items : [...e.items].reverse()) await p.locator('.choices .choice', { has: p.locator(`span:text-is(${JSON.stringify(i)})`) }).first().click();
   else if (e.type === 'paires') { const r = p.locator('.pairs > div').nth(1); const v = e.pairs.map(x => x[1]); for (const b of right ? v : [...v.slice(1), v[0]]) await r.locator('.choice', { has: p.locator(`span:text-is(${JSON.stringify(b)})`) }).click(); }
+  else if (e.type === 'multi') for (const g of right ? e.good : [e.bad[0]]) await pick(g);
+  else if (e.type === 'nombre') await p.fill('#rep', right ? String(e.calc(e, q)) : '999999');
   else await pick(right ? e.good : e.bad[0]);
   await btn(p, 'Vérifier').click();
   const v = await p.locator('.verdict').innerText();

@@ -13,10 +13,26 @@ export interface State {
   days: string[];
   answered: number;
   prefs: { mode: Mode; size: Size; locale?: string };
+  /** Fiches gardées en favoris. */
+  fav: string[];
+  notes: Record<string, string>;
+  /** Réussites par question : nombre de fois juste du premier coup, et dernier jour. Sert à mesurer ce qui tient dans le temps. */
+  known: Record<string, Known>;
+  /** Pannes résolues : meilleure note sur 100 et nombre d'essais. */
+  cases: Record<string, { best: number; tries: number; last?: string }>;
+  /** Derniers examens blancs et test de départ. */
+  exams: Exam[];
+  /** Questions visées par semaine. 0 : pas d'objectif. */
+  goal: number;
+  /** Premières réponses par jour, pour l'objectif. */
+  perDay: Record<string, number>;
 }
+export interface Known { ok: number; day: string; first: string }
+export interface Exam { kind: 'depart' | 'examen'; at: number; ok: number; total: number; themes: Record<string, [ok: number, total: number]> }
 
 const KEY = 'raccord.v1';
-export const emptyState = (): State => ({ v: 1, lessons: {}, cards: {}, days: [], answered: 0, prefs: { mode: 'auto', size: 'normal' } });
+export const emptyState = (): State => ({ v: 1, lessons: {}, cards: {}, days: [], answered: 0, prefs: { mode: 'auto', size: 'normal' }, fav: [], notes: {}, known: {}, cases: {}, exams: [], goal: 0, perDay: {} });
+export const NOTE_MAX = 2000;
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -48,6 +64,17 @@ export function parseState(raw: string | null): State {
     if (p.size === 'grand' || p.size === 'tres-grand') s.prefs.size = p.size;
     if (typeof p.locale === 'string') s.prefs.locale = p.locale;
   }
+  if (isStrs(d.fav)) s.fav = [...new Set(d.fav)];
+  if (isObj(d.notes)) for (const [id, x] of Object.entries(d.notes)) if (typeof x === 'string' && x) s.notes[id] = x.slice(0, NOTE_MAX);
+  if (isObj(d.known)) for (const [id, k] of Object.entries(d.known)) if (isObj(k) && isNum(k.ok) && typeof k.day === 'string' && typeof k.first === 'string') s.known[id] = { ok: k.ok, day: k.day, first: k.first };
+  if (isObj(d.cases)) for (const [id, c] of Object.entries(d.cases)) if (isObj(c) && isNum(c.best) && isNum(c.tries)) s.cases[id] = { best: c.best, tries: c.tries, ...(typeof c.last === 'string' && { last: c.last }) };
+  if (Array.isArray(d.exams)) for (const e of d.exams.slice(-20)) if (isObj(e) && (e.kind === 'depart' || e.kind === 'examen') && isNum(e.at) && isNum(e.ok) && isNum(e.total) && e.total > 0 && isObj(e.themes)) {
+    const themes: Exam['themes'] = {};
+    for (const [k, v] of Object.entries(e.themes)) if (Array.isArray(v) && isNum(v[0]) && isNum(v[1]) && v[1] > 0) themes[k] = [v[0], v[1]];
+    s.exams.push({ kind: e.kind, at: e.at, ok: e.ok, total: e.total, themes });
+  }
+  if (isNum(d.goal) && d.goal >= 0 && d.goal <= 500) s.goal = d.goal;
+  if (isObj(d.perDay)) for (const [k, v] of Object.entries(d.perDay)) if (/^\d{4}-\d\d-\d\d$/.test(k) && isNum(v)) s.perDay[k] = v;
   return s;
 }
 
@@ -90,9 +117,16 @@ export const recordAnswer = (exId: string, correct: boolean, first: boolean) => 
     const c = grade(cards[exId], correct, Date.now());
     if (c) cards[exId] = c; else delete cards[exId];
   }
-  const day = localDay();
-  return { ...s, cards, answered: s.answered + (first ? 1 : 0), days: s.days.includes(day) ? s.days : [...s.days, day].slice(-90) };
+  const day = localDay(), known = { ...s.known }, k = known[exId];
+  if (first) { if (correct) known[exId] = { ok: (k?.ok ?? 0) + 1, day, first: k?.first ?? day }; else delete known[exId]; }
+  const perDay = first ? Object.fromEntries(Object.entries({ ...s.perDay, [day]: (s.perDay[day] ?? 0) + 1 }).sort().slice(-60)) : s.perDay;
+  return { ...s, known, perDay, cards, answered: s.answered + (first ? 1 : 0), days: s.days.includes(day) ? s.days : [...s.days, day].slice(-90) };
 });
 
+export const toggleFav = (id: string) => update(s => ({ ...s, fav: s.fav.includes(id) ? s.fav.filter(x => x !== id) : [...s.fav, id] }));
+export const saveNote = (id: string, text: string) => update(s => { const notes = { ...s.notes }; if (text.trim()) notes[id] = text.slice(0, NOTE_MAX); else delete notes[id]; return { ...s, notes }; });
+export const saveCase = (id: string, total: number, cause: string) => update(s => ({ ...s, cases: { ...s.cases, [id]: { best: Math.max(s.cases[id]?.best ?? 0, total), tries: (s.cases[id]?.tries ?? 0) + 1, last: cause } } }));
+export const saveExam = (e: Exam) => update(s => ({ ...s, exams: [...s.exams, e].slice(-20) }));
+export const setGoal = (goal: number) => update(s => ({ ...s, goal }));
 export const setPrefs = (p: Partial<State['prefs']>) => update(s => ({ ...s, prefs: { ...s.prefs, ...p } }));
 export const resetProgress = () => update(s => ({ ...emptyState(), prefs: s.prefs }));

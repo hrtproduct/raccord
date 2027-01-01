@@ -7,6 +7,9 @@ export type FigName =
   | 'etanche' | 'sertir' | 'glissement' | 'dudgeon' | 'robinets' | 'colliers' | 'chevilles' | 'porter' | 'cles' | 'plan' | 'reseaux' | 'gaz' | 'bornes' | 'poele' | 'cuisine' | 'relevage' | 'surpresseur' | 'adoucisseur' | 'doubleFlux' | 'batiSupport' | 'baignoire' | 'filetages' | 'prepaCuivre' | 'epi'
   | 'pluie' | 'autresEaux' | 'energies' | 'rendement' | 'condensation' | 'eauElec' | 'triangle' | 'courants' | 'pacTaille' | 'pacEau' | 'prg' | 'fluideGestes' | 'amiante' | 'plomb' | 'feu' | 'secours' | 'chantier' | 'client' | 'regles' | 'anglais' | 'ordres' | 'alertes';
 
+/** Schémas à manipuler (src/ui/live.tsx). */
+export type LiveName = 'vase' | 'frigo' | 'pompe' | 'v3v' | 'decouplage' | 'branchement';
+
 export interface Step {
   title: string;
   text: string;
@@ -17,6 +20,8 @@ export interface Step {
   fig?: FigName;
   /** Bande de petits dessins propre à l'étape (voir lib/scene.ts). Dans les fiches courtes, on l'écrit à la place de `fig` en commençant par « = ». */
   scene?: string;
+  /** Schéma à manipuler. Dans les fiches, on l'écrit à la place de `fig` en commençant par « ~ ». */
+  live?: LiveName;
   /** Repères du schéma à mettre en avant. */
   hl?: string[];
 }
@@ -29,7 +34,11 @@ export interface Riddle extends Base { type: 'devinette'; clues: string[]; good:
 /** `items` est écrit dans le bon ordre. */
 export interface Order extends Base { type: 'ordre'; items: string[] }
 export interface Pairs extends Base { type: 'paires'; pairs: [string, string][] }
-export type Exercise = Qcm | TrueFalse | Riddle | Order | Pairs;
+/** Plusieurs bonnes réponses : il faut les trouver toutes. */
+export interface Multi extends Base { type: 'multi'; good: string[]; bad: string[] }
+/** Calcul à valeurs tirées au hasard. Dans les textes, {a} est remplacé par la valeur de a, et {r} par le résultat. */
+export interface Num extends Base { type: 'nombre'; vars: Record<string, number[]>; unit: string; /** Écart accepté, en part du résultat. */ tol: number; calc: (v: Record<string, number>) => number; digits: number }
+export type Exercise = Qcm | TrueFalse | Riddle | Order | Pairs | Multi | Num;
 
 export interface Lesson {
   id: string;

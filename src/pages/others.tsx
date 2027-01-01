@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { canSave, resetProgress, setPrefs, useStore, type Mode, type Size } from '../lib/store';
+import { canSave, localDay, resetProgress, setGoal, setPrefs, useStore, type Mode, type Size } from '../lib/store';
 import { dueIds } from '../lib/review';
 import { shuffle, startSession, type Session } from '../lib/session';
-import { statusOf } from '../lib/progress';
+import { levelOf, statusOf, weekCount } from '../lib/progress';
 import type { Theme, ThemeId } from '../lib/types';
 import { plain } from '../lib/search';
 import { getContent, getLocale, LOCALES, setLocale, t } from '../i18n';
@@ -80,6 +80,12 @@ export function Progress() {
       <ul class="stats">
         <li><b>{done}</b>{t('statLessons', { n: lessons.length })}</li><li><b>{s.answered}</b>{t('statAnswers', { n: s.answered })}</li><li><b>{s.days.length}</b>{t('statDays', { n: s.days.length })}</li>
       </ul>
+      <h2 class="h">{t('levelsTitle')}</h2>
+      <ul class="points">{(['read', 'understood', 'kept'] as const).map(k => <li key={k}><span><b>{t(k === 'read' ? 'levelRead' : k === 'understood' ? 'levelUnderstood' : 'levelKept')}</b><small>{t(k === 'read' ? 'levelReadWhat' : k === 'understood' ? 'levelUnderstoodWhat' : 'levelKeptWhat')}</small></span><b>{lessons.filter(l => levelOf(s, l) === k).length}</b></li>)}</ul>
+      <p class="note">{t('levelHands')}</p>
+      <h2 class="h">{t('goalTitle')}</h2>
+      <div class="chips" role="group" aria-label={t('goalTitle')}>{[0, 20, 50, 100].map(g => <button key={g} type="button" class="chip c-plomberie" aria-pressed={s.goal === g} onClick={() => setGoal(g)}>{g ? t('goalN', { n: g }) : t('goalNone')}</button>)}</div>
+      {s.goal > 0 && <><p>{t('goalNow', { n: weekCount(s, localDay()), g: s.goal })}</p><Pipe value={Math.min(s.goal, weekCount(s, localDay()))} max={s.goal} label={t('goalNow', { n: weekCount(s, localDay()), g: s.goal })} /></>}
       <h2 class="h">{t('byTheme')}</h2>
       <ul class="bars">{themes.map(x => { const m = lessons.filter(l => l.theme === x.id), d = m.filter(l => statusOf(s, l.id) === 'done').length;
         return <li key={x.id} class={`c-${x.id}`}><a href={`#theme-${x.id}`}>{x.title}</a><span>{d}/{m.length}</span><Pipe value={d} max={m.length} label={t('lessonsDone', { n: m.length, done: d })} /></li>; })}</ul>
